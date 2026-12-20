@@ -23,16 +23,19 @@
 	const wide = $derived(
 		page.route.id === '/app' || page.route.id === '/app/projects/[id]'
 	);
+	// Only `main` changes width between pages; the header always uses the wide width so the
+	// brand and nav stay put when switching tabs.
 	const width = $derived(wide ? 'max-w-[1100px]' : 'max-w-[720px]');
 	const links = $derived([
-		{ href: '/app', label: 'Board', active: path === '/app' },
+		{ href: '/app', label: 'Board', icon: 'board', active: path === '/app' },
 		{
 			href: '/app/list',
 			label: 'List',
+			icon: 'list',
 			active: path === '/app/list' || path.startsWith('/app/ideas')
 		},
-		{ href: '/app/inbox', label: 'Inbox', active: path === '/app/inbox' },
-		{ href: '/app/projects', label: 'Projects', active: path.startsWith('/app/projects') }
+		{ href: '/app/inbox', label: 'Inbox', icon: 'inbox', active: path === '/app/inbox' },
+		{ href: '/app/projects', label: 'Projects', icon: 'projects', active: path.startsWith('/app/projects') }
 	]);
 
 	async function signOut() {
@@ -55,7 +58,7 @@
 
 <div class="bg-base-100 text-base-content min-h-screen overflow-x-clip text-[17px] leading-[1.47]">
 	<header class="border-base-300 border-b">
-		<div class="mx-auto flex {width} flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
+		<div class="mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
 			<a class="rounded-lg text-sm font-semibold tracking-tight" href="/app">Notes Tracker</a>
 			<nav
 				class="order-last -my-1 flex w-full items-center gap-1 overflow-x-auto py-1 text-sm sm:order-none sm:w-auto"
@@ -63,12 +66,38 @@
 			>
 				{#each links as link (link.href)}
 					<a
-						class="rounded-full px-3 py-1 whitespace-nowrap {link.active
-							? 'bg-base-200 font-semibold'
-							: 'text-secondary'}"
+						class="relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 whitespace-nowrap transition-colors {link.active
+							? 'text-base-content font-semibold after:bg-primary after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full'
+							: 'text-secondary hover:bg-base-200 hover:text-base-content'}"
 						href={link.href}
-						aria-current={link.active ? 'page' : undefined}>{link.label}</a
+						aria-current={link.active ? 'page' : undefined}
 					>
+						<svg
+							viewBox="0 0 24 24"
+							class="size-4 shrink-0"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							{#if link.icon === 'board'}
+								<rect x="3" y="4" width="5" height="16" rx="1.5" />
+								<rect x="10" y="4" width="5" height="10" rx="1.5" />
+								<rect x="17" y="4" width="4" height="13" rx="1.5" />
+							{:else if link.icon === 'list'}
+								<path d="M9 6h11M9 12h11M9 18h11" />
+								<path d="M4 6h.01M4 12h.01M4 18h.01" />
+							{:else if link.icon === 'inbox'}
+								<path d="M22 12h-6l-2 3h-4l-2-3H2" />
+								<path d="M5.5 5.5 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.5A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.5z" />
+							{:else}
+								<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+							{/if}
+						</svg>
+						{link.label}
+					</a>
 				{/each}
 			</nav>
 			<div class="ml-auto flex items-center gap-3">
@@ -83,7 +112,7 @@
 			</div>
 		</div>
 		{#if signOutError}
-			<p role="alert" class="text-error mx-auto {width} px-5 pb-2 text-sm">
+			<p role="alert" class="text-error mx-auto max-w-[1100px] px-5 pb-2 text-sm">
 				Couldn't sign out. Try again.
 			</p>
 		{/if}
