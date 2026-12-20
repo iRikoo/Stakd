@@ -11,7 +11,9 @@
 </script>
 
 <select
-	class="select select-sm bg-base-100 rounded-full border-0 {compact ? 'ps-2.5 pe-7 text-xs' : ''}"
+	class="select {compact
+		? 'select-xs w-auto shrink-0 text-secondary hover:bg-base-300 hover:text-base-content h-6 min-h-0 rounded-lg border-0 bg-transparent ps-1.5 pe-5 text-xs shadow-none transition-colors'
+		: 'select-sm bg-base-100 rounded-full border-0'}"
 	{name}
 	{disabled}
 	aria-label="Stage"

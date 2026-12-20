@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
+	import { onMount } from 'svelte';
+	import { MediaQuery } from 'svelte/reactivity';
 	import { crossfade } from 'svelte/transition';
 	import { page } from '$app/state';
 	import { STAGES, STAGE_LABELS } from '#lib/stages.ts';
@@ -14,26 +16,49 @@
 		showProject = true
 	}: { ideas: Idea[]; projectNames?: Map<string, string>; showProject?: boolean } = $props();
 
+	// Cards rise in on first load only; a card that moves to Shipped gets a short ring pulse.
+	let firstLoad = $state(true);
+	onMount(() => {
+		const t = setTimeout(() => (firstLoad = false), 1000);
+		return () => clearTimeout(t);
+	});
+
+	let pulsing = $state<Set<string>>(new Set());
+	const lastStage = new Map<string, string>();
+	$effect(() => {
+		for (const idea of ideas) {
+			const before = lastStage.get(idea.id);
+			if (before !== undefined && before !== 'shipped' && idea.stage === 'shipped') {
+				pulsing = new Set(pulsing).add(idea.id);
+				const id = idea.id;
+				setTimeout(() => {
+					const next = new Set(pulsing);
+					next.delete(id);
+					pulsing = next;
+				}, 700);
+			}
+			lastStage.set(idea.id, idea.stage);
+		}
+	});
+
 	const stageAction = $derived(actionHref(page.url, 'stage'));
 	const columns = $derived(
 		STAGES.map((stage) => ({ stage, items: ideas.filter((i) => i.stage === stage) }))
 	);
 
-	// Cards glide to their new column when the stage changes; reduced motion turns it off.
-	const reduced =
-		typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-	const duration = reduced ? 0 : 260;
-	const [send, receive] = crossfade({ duration });
+	// Cards glide to their new column when the stage changes; reduced motion (read live) turns it off.
+	const reduced = new MediaQuery('prefers-reduced-motion: reduce');
+	const duration = $derived(reduced.current ? 0 : 260);
+	const [send, receive] = crossfade({ duration: () => (reduced.current ? 0 : 260) });
 </script>
 
 <div
-	class="grid snap-x auto-cols-[260px] grid-flow-col gap-3 overflow-x-auto pb-2 md:grid-flow-row md:auto-cols-auto md:grid-cols-6 md:overflow-x-visible"
+	class="grid snap-x auto-cols-[260px] grid-flow-col gap-3 overflow-x-auto pb-2 md:grid-flow-row md:auto-cols-auto md:grid-cols-6 md:items-start md:overflow-x-visible"
 	data-testid="board-strip"
 >
 	{#each columns as col (col.stage)}
 		<section
-			class="snap-start rounded-2xl p-2.5"
-			style:background-color="color-mix(in oklab, {stageColor[col.stage]} 7%, transparent)"
+			class="bg-base-200/60 border-base-content/10 snap-start self-start rounded-2xl border p-3"
 			aria-labelledby="col-{col.stage}"
 		>
 			<div class="mb-2.5 flex items-center gap-2 px-1">
@@ -43,26 +68,27 @@
 					aria-hidden="true"
 				></span>
 				<h2 id="col-{col.stage}" class="text-sm font-semibold">{STAGE_LABELS[col.stage]}</h2>
-				<span
-					class="bg-base-100/70 text-secondary ml-auto rounded-full px-2 py-0.5 text-xs tabular-nums"
-					data-testid="count-{col.stage}">{col.items.length}</span
+				<span class="text-secondary ml-auto text-xs tabular-nums" data-testid="count-{col.stage}"
+					>{col.items.length}</span
 				>
 			</div>
 			{#if col.items.length === 0}
 				<p
-					class="text-secondary border-base-300 rounded-xl border border-dashed px-3 py-5 text-center text-sm"
+					class="text-secondary border-base-content/15 rounded-xl border border-dashed px-3 py-4 text-center text-[13px]"
 				>
 					Nothing here
 				</p>
 			{:else}
 				<ul class="flex flex-col gap-2 {col.stage === 'parked' ? 'opacity-70' : ''}">
-					{#each col.items as idea (idea.id)}
+					{#each col.items as idea, i (idea.id)}
 						<li
 							in:receive={{ key: idea.id }}
 							out:send={{ key: idea.id }}
 							animate:flip={{ duration }}
 						>
+							<div class={firstLoad ? 'card-in' : ''} style:--i={i}>
 							<BoardCard
+								pulse={pulsing.has(idea.id)}
 								{idea}
 								projectName={showProject
 									? idea.projectId
@@ -71,6 +97,7 @@
 									: undefined}
 								{stageAction}
 							/>
+							</div>
 						</li>
 					{/each}
 				</ul>

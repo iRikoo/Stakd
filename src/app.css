@@ -27,6 +27,8 @@
 	--color-warning-content: #000000;
 	--color-error: #ff3b30;
 	--color-error-content: #ffffff;
+	--card-surface: #ffffff;
+	--card-hover-shadow: 0 6px 16px rgb(0 0 0 / 0.07);
 	--radius-selector: 9999px;
 	--radius-field: 9999px;
 	--radius-box: 18px;
@@ -59,6 +61,8 @@
 	--color-warning-content: #000000;
 	--color-error: #ff3b30;
 	--color-error-content: #ffffff;
+	--card-surface: #1a1a1f;
+	--card-hover-shadow: none;
 	--radius-selector: 9999px;
 	--radius-field: 9999px;
 	--radius-box: 18px;
@@ -99,5 +103,30 @@
 	h6 {
 		letter-spacing: -0.015em;
 		font-weight: 600;
+	}
+}
+
+/* Board cards: fade and rise in on first load, and a short ring pulse when one ships. */
+@media (prefers-reduced-motion: no-preference) {
+	@keyframes card-in {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
+	}
+	@keyframes ship-pulse {
+		from {
+			box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-primary) 55%, transparent);
+		}
+		to {
+			box-shadow: 0 0 0 8px color-mix(in oklab, var(--color-primary) 0%, transparent);
+		}
+	}
+	.card-in {
+		animation: card-in 0.35s ease-out backwards;
+		animation-delay: calc(var(--i, 0) * 35ms);
+	}
+	.ship-pulse {
+		animation: ship-pulse 0.6s ease-out;
 	}
 }

@@ -26,7 +26,7 @@
 >
 	{#if projectId}<input type="hidden" name="projectId" value={projectId} />{/if}
 	<div
-		class="bg-base-200 focus-within:ring-primary/50 flex h-14 items-center gap-3 rounded-full pr-2 pl-5 shadow-sm transition-shadow focus-within:ring-2"
+		class="bg-base-200 focus-within:ring-primary flex h-14 items-center gap-3 rounded-full pr-2 pl-5 shadow-sm transition-shadow focus-within:ring-2"
 	>
 		<svg
 			viewBox="0 0 24 24"

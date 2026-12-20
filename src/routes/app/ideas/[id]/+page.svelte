@@ -43,7 +43,7 @@
 </svelte:head>
 
 <a class="text-secondary text-sm" href="/app">Back to ideas</a>
-<h1 class="mt-3 mb-6 text-[32px] leading-[1.1] font-bold tracking-[-0.03em]">Edit idea</h1>
+<h1 class="mt-3 mb-6 text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">Edit idea</h1>
 
 <form
 	method="POST"

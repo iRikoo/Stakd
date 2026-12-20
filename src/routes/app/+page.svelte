@@ -18,7 +18,7 @@
 	<title>Board · StackNote</title>
 </svelte:head>
 
-<PageHeader title="Board" subtitle={boardSummary(data.ideas)} testId="board-summary" />
+<PageHeader title="Board" subtitle={boardSummary(data.ideas)} testId="board-summary" inline />
 
 <div class="mb-6">
 	<QuickAdd action={actionHref(page.url, 'create')} error={createError} />

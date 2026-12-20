@@ -9,6 +9,10 @@
 	let input: HTMLInputElement | undefined = $state();
 	const error = $derived(form?.action === 'create' ? String(form.message) : undefined);
 
+	// The bar divides by its own total, so it can never pass 100% or divide by zero.
+	const total = (stages: Partial<Record<(typeof STAGES)[number], number>>) =>
+		STAGES.reduce((n, s) => n + (stages[s] ?? 0), 0);
+
 	// "2 Idea · 1 Building", in stage order.
 	function stageText(stages: Partial<Record<(typeof STAGES)[number], number>>): string {
 		const parts = STAGES.filter((s) => stages[s]).map((s) => `${stages[s]} ${STAGE_LABELS[s]}`);
@@ -20,7 +24,7 @@
 	<title>Projects · StackNote</title>
 </svelte:head>
 
-<h1 class="mb-6 text-[32px] leading-[1.1] font-bold tracking-[-0.03em]">Projects</h1>
+<h1 class="mb-6 text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">Projects</h1>
 
 <form
 	method="POST"
@@ -36,7 +40,7 @@
 >
 	<input
 		bind:this={input}
-		class="input bg-base-200 focus-visible:ring-primary/50 h-12 min-w-0 flex-1 rounded-full border-0 px-5 transition-shadow focus-visible:ring-2 focus-visible:outline-none"
+		class="input bg-base-200 focus-visible:ring-primary h-12 min-w-0 flex-1 rounded-full border-0 px-5 transition-shadow focus-visible:ring-2 focus-visible:outline-none"
 		name="name"
 		type="text"
 		placeholder="New project name"
@@ -87,7 +91,7 @@
 				>
 					{#each STAGES.filter((s) => p.stages[s]) as s (s)}
 						<span
-							style:width="{((p.stages[s] ?? 0) / p.ideaCount) * 100}%"
+							style:width="{((p.stages[s] ?? 0) / total(p.stages)) * 100}%"
 							style:background-color={stageColor[s]}
 						></span>
 					{/each}

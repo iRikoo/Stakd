@@ -1,33 +1,43 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { stageColor } from '#lib/stage-colors.ts';
+	import { ageLabel } from '#lib/age.ts';
 	import StageSelect from './StageSelect.svelte';
+	import StageTrack from './StageTrack.svelte';
 	import type { Idea } from '#lib/types.ts';
 
 	let {
 		idea,
 		projectName,
-		stageAction
-	}: { idea: Idea; projectName: string | null | undefined; stageAction: string } = $props();
+		stageAction,
+		pulse = false
+	}: {
+		idea: Idea;
+		projectName: string | null | undefined;
+		stageAction: string;
+		pulse?: boolean;
+	} = $props();
 
 	let saving = $state(false);
+	const meta = $derived(
+		[projectName === undefined ? null : (projectName ?? 'Inbox'), ageLabel(idea.createdAt)]
+			.filter(Boolean)
+			.join(' · ')
+	);
 </script>
 
 <div
-	class="bg-base-200 flex flex-col gap-2 rounded-xl border-l-[3px] px-3.5 py-3 shadow-sm transition-shadow transition-transform motion-safe:hover:-translate-y-px hover:shadow-md"
-	style:border-left-color={stageColor[idea.stage]}
+	class="bg-(--card-surface) border-base-content/10 hover:border-base-content/20 flex flex-col gap-2 rounded-xl border px-3 py-2.5 transition-[transform,border-color,box-shadow] motion-safe:hover:-translate-y-0.5 hover:[box-shadow:var(--card-hover-shadow)] {pulse
+		? 'ship-pulse'
+		: ''}"
 >
-	<div class="min-w-0">
-		<a class="block text-[15px] leading-snug font-medium wrap-anywhere" href="/app/ideas/{idea.id}"
-			>{idea.title}</a
-		>
-		{#if projectName !== undefined}
-			<span class="text-secondary text-xs">{projectName ?? 'Inbox'}</span>
-		{/if}
-	</div>
+	<a class="block text-sm leading-snug font-medium wrap-anywhere" href="/app/ideas/{idea.id}"
+		>{idea.title}</a
+	>
+	<StageTrack stage={idea.stage} />
 	<form
 		method="POST"
 		action={stageAction}
+		class="flex items-center justify-between gap-1"
 		{@attach (node) =>
 			enhance(node, () => {
 				saving = true;
@@ -38,6 +48,7 @@
 			}).destroy}
 	>
 		<input type="hidden" name="id" value={idea.id} />
+		<span class="text-secondary min-w-0 truncate text-xs tabular-nums">{meta}</span>
 		<StageSelect value={idea.stage} disabled={saving} compact />
 	</form>
 </div>
