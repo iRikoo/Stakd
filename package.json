@@ -20,8 +20,9 @@
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio",
 		"auth:schema": "auth generate --config src/lib/server/auth.ts --output src/lib/server/db/auth.schema.ts --yes",
-		"test:unit": "vitest",
-		"test": "npm run test:unit -- --run && npm run test:e2e",
+		"test:unit": "vitest --project server",
+		"test:db": "vitest --run --project db",
+		"test": "npm run test:unit -- --run && npm run test:db && npm run test:e2e",
 		"test:e2e": "playwright test"
 	},
 	"devDependencies": {

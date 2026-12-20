@@ -27,6 +27,10 @@ Requirements: Node 22.17+ and Docker Desktop running.
 - `npm run preview` – preview the production build
 - `npm run check` – type-check with svelte-check
 - `npm run check:watch` – type-check in watch mode
+- `npm run test:unit` – unit tests (Vitest `server` project; add `-- --run` to run once)
+- `npm run test:db` – DB integration tests (`*.db.test.ts`); needs Docker MySQL up, and refuses any `DATABASE_URL` that isn't localhost/127.0.0.1 on port 3307
+- `npm run test:e2e` – Playwright end-to-end tests
+- `npm test` – unit, then db, then e2e (all need Docker up)
 - `npm run db:start` – start MySQL via Docker Compose
 - `npm run db:push` – push the schema to the database
 - `npm run db:generate` – generate Drizzle migrations
