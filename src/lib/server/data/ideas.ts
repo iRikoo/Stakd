@@ -1,4 +1,4 @@
-import { and, count, desc, eq, isNotNull, isNull, type SQL } from 'drizzle-orm';
+import { and, count, desc, eq, isNotNull, isNull, like, or, type SQL } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.ts';
 import { ideas } from '#lib/server/db/schema.ts';
 import { isStage, type Stage } from '#lib/stages.ts';
@@ -18,6 +18,15 @@ export type Idea = {
 
 const MAX_TITLE = 200;
 const MAX_BODY = 20000;
+export const MAX_QUERY = 200;
+
+export type IdeaFilter = {
+	projectId?: string;
+	inbox?: boolean;
+	stage?: Stage;
+	q?: string;
+	sort?: 'created' | 'updated';
+};
 
 const columns = {
 	id: ideas.id,
@@ -62,19 +71,30 @@ function cleanStage(raw: unknown): Stage {
 	return raw;
 }
 
-export async function listIdeas(
-	userId: string,
-	filter: { projectId?: string; inbox?: boolean; stage?: Stage } = {}
-): Promise<Idea[]> {
+export async function listIdeas(userId: string, filter: IdeaFilter = {}): Promise<Idea[]> {
+	if (filter.inbox && filter.projectId !== undefined) {
+		throw new ValidationError('filter', 'Pick either Inbox or a project.');
+	}
 	const conditions: SQL[] = [eq(ideas.userId, userId)];
 	if (filter.projectId !== undefined) conditions.push(eq(ideas.projectId, filter.projectId));
 	if (filter.inbox) conditions.push(isNull(ideas.projectId));
 	if (filter.stage !== undefined) conditions.push(eq(ideas.stage, cleanStage(filter.stage)));
+	const q = typeof filter.q === 'string' ? filter.q.trim().slice(0, MAX_QUERY) : '';
+	if (q) {
+		// MySQL's default LIKE escape character is a backslash.
+		const pat = '%' + q.replace(/[\\%_]/g, (c) => '\\' + c) + '%';
+		const match = or(like(ideas.title, pat), like(ideas.body, pat));
+		if (match) conditions.push(match);
+	}
+	const order =
+		filter.sort === 'updated'
+			? [desc(ideas.updatedAt), desc(ideas.id)]
+			: [desc(ideas.createdAt), desc(ideas.id)];
 	return db
 		.select(columns)
 		.from(ideas)
 		.where(and(...conditions))
-		.orderBy(desc(ideas.createdAt), desc(ideas.id));
+		.orderBy(...order);
 }
 
 export async function getIdea(userId: string, id: string): Promise<Idea | null> {

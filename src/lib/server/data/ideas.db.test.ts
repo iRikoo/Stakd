@@ -259,3 +259,71 @@ describe('countIdeasByProject', () => {
 		expect(await countIdeasByProject(b)).toEqual({ [pb.id]: 1 });
 	});
 });
+
+describe('listIdeas search and sort', () => {
+	const titles = async (userId: string, filter: Parameters<typeof listIdeas>[1]) =>
+		(await listIdeas(userId, filter)).map((i) => i.title);
+
+	it('matches title', async () => {
+		await createIdea(a, { title: 'Garden planner' });
+		await createIdea(a, { title: 'Bike route' });
+		expect(await titles(a, { q: 'garden' })).toEqual(['Garden planner']);
+	});
+
+	it('matches body', async () => {
+		await createIdea(a, { title: 'Pi', body: 'uses a raspberry pi' });
+		await createIdea(a, { title: 'Other', body: 'nothing' });
+		expect(await titles(a, { q: 'RASPBERRY' })).toEqual(['Pi']);
+	});
+
+	it('wildcards are literal', async () => {
+		await createIdea(a, { title: '50% off' });
+		await createIdea(a, { title: '500 off' });
+		expect(await titles(a, { q: '%' })).toEqual(['50% off']);
+		await createIdea(a, { title: 'a_b' });
+		await createIdea(a, { title: 'axb' });
+		expect(await titles(a, { q: '_' })).toEqual(['a_b']);
+		await createIdea(a, { title: 'a\\b' });
+		expect(await titles(a, { q: '\\' })).toEqual(['a\\b']);
+	});
+
+	it('other users never match', async () => {
+		await createIdea(b, { title: 'Garden secret' });
+		await createIdea(a, { title: 'Garden mine' });
+		expect(await titles(a, { q: 'garden' })).toEqual(['Garden mine']);
+	});
+
+	it('combines with stage and project', async () => {
+		const p = await createProject(a, { name: 'P' });
+		const planned = (await createIdea(a, { title: 'x one' }))!;
+		await updateIdea(a, planned.id, { stage: 'planned' });
+		await createIdea(a, { title: 'x two', projectId: p.id });
+		await createIdea(a, { title: 'y three', projectId: p.id });
+		expect(await titles(a, { q: 'x', stage: 'planned' })).toEqual(['x one']);
+		expect(await titles(a, { q: 'x', projectId: p.id })).toEqual(['x two']);
+	});
+
+	it('blank and long q', async () => {
+		await createIdea(a, { title: 'one' });
+		await createIdea(a, { title: 'two' });
+		expect(await listIdeas(a, { q: '   ' })).toHaveLength(2);
+		await expect(listIdeas(a, { q: 'z'.repeat(300) })).resolves.toEqual([]);
+	});
+
+	it('sort updated', async () => {
+		const first = (await createIdea(a, { title: 'A' }))!;
+		await sleep(20);
+		await createIdea(a, { title: 'B' });
+		await sleep(20);
+		await updateIdea(a, first.id, { title: 'A2' });
+		expect(await titles(a, { sort: 'updated' })).toEqual(['A2', 'B']);
+		expect(await titles(a, {})).toEqual(['B', 'A2']);
+	});
+
+	it('inbox with projectId throws', async () => {
+		const p = await createProject(a, { name: 'P' });
+		const err = await listIdeas(a, { inbox: true, projectId: p.id }).catch((e) => e);
+		expect(err).toBeInstanceOf(ValidationError);
+		expect(err.field).toBe('filter');
+	});
+});
