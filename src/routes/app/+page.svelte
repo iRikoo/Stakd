@@ -5,7 +5,8 @@
 	let { data, form } = $props();
 
 	const names = $derived(new Map(data.projects.map((p) => [p.id, p.name])));
-	const error = $derived(form && 'message' in form ? String(form.message) : undefined);
+	const createError = $derived(form?.action === 'create' ? String(form.message) : undefined);
+	const stageError = $derived(form?.action === 'stage' ? String(form.message) : undefined);
 </script>
 
 <svelte:head>
@@ -14,7 +15,11 @@
 
 <h1 class="mb-6 text-[32px] leading-[1.1] font-bold tracking-[-0.03em]">Your ideas</h1>
 
-<QuickAdd action="?/create" {error} />
+<QuickAdd action="?/create" error={createError} />
+
+{#if stageError}
+	<p role="alert" class="text-error mt-3 px-5 text-sm">{stageError}</p>
+{/if}
 
 {#if data.ideas.length === 0}
 	<p class="text-secondary mt-8 text-center">No ideas yet. Add your first one above.</p>

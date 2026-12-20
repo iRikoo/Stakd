@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { type Stage, sampleIdeas, stageColor, stages } from './sample-ideas';
+	import { type Stage, sampleIdeas, stages } from './sample-ideas';
+	import { stageColor } from '#lib/stage-colors.ts';
 	const ideasFor = (id: Stage) => sampleIdeas.filter((i) => i.stage === id);
 	const countFor = (id: Stage) => ideasFor(id).length;
 </script>

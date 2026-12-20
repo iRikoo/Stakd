@@ -11,16 +11,6 @@ export const stages: { id: Stage; label: string }[] = [
 	{ id: 'parked', label: 'Parked' }
 ];
 
-/** Stage dot colours, defined once. Building follows the theme's primary. */
-export const stageColor: Record<Stage, string> = {
-	idea: '#8e8e93',
-	exploring: '#ff9f0a',
-	planned: '#af52de',
-	building: 'var(--color-primary)',
-	shipped: '#34c759',
-	parked: '#636366'
-};
-
 export const sampleIdeas: SampleIdea[] = [
 	{
 		title: 'Recipe box that scales servings',

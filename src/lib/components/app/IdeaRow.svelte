@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { stageColor } from '#lib/components/home/sample-ideas.ts';
+	import { stageColor } from '#lib/stage-colors.ts';
 	import StageSelect from './StageSelect.svelte';
 	import type { Idea } from '#lib/types.ts';
 

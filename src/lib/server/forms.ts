@@ -31,3 +31,14 @@ export function requireUserId(locals: App.Locals): string {
 	if (!locals.user) error(401);
 	return locals.user.id;
 }
+
+/** True for requests made by SvelteKit's `enhance` (it sets this header on every submit). */
+export function isEnhanced(request: Request): boolean {
+	return request.headers.get('x-sveltekit-action') === 'true';
+}
+
+/** Like `actionError`, but tags the failure with the action it came from so pages can scope it. */
+export function scopedError(e: unknown, action: string) {
+	const r = actionError(e);
+	return fail(r.status, { action, ...r.data });
+}

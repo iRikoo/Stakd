@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { describe, expect, it } from 'vitest';
 import { ValidationError } from '#lib/server/data/index.ts';
-import { actionError, optionalProjectId, requireUserId, stageFrom, str } from './forms.ts';
+import { actionError, isEnhanced, scopedError, optionalProjectId, requireUserId, stageFrom, str } from './forms.ts';
 
 function form(entries: Record<string, string>) {
 	const f = new FormData();
@@ -82,5 +82,21 @@ describe('requireUserId', () => {
 		} catch (e) {
 			expect((e as { status: number }).status).toBe(401);
 		}
+	});
+});
+
+describe('isEnhanced', () => {
+	it('detects the enhance header', () => {
+		const h = { 'x-sveltekit-action': 'true' };
+		expect(isEnhanced(new Request('http://x.test', { method: 'POST', headers: h }))).toBe(true);
+		expect(isEnhanced(new Request('http://x.test', { method: 'POST' }))).toBe(false);
+	});
+});
+
+describe('scopedError', () => {
+	it('adds the action name', () => {
+		const r = scopedError(new ValidationError('title', 'No.'), 'create');
+		expect(r.status).toBe(400);
+		expect(r.data).toEqual({ action: 'create', field: 'title', message: 'No.' });
 	});
 });

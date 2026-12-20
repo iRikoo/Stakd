@@ -78,6 +78,7 @@ test.describe('no JS', () => {
 		const input = page.getByPlaceholder('Add an idea…');
 		await input.fill('Works without scripts');
 		await input.press('Enter');
+		await expect(page).toHaveURL(/\/app$/);
 		await expect(
 			page.getByRole('listitem').first().getByRole('link', { name: 'Works without scripts' })
 		).toBeVisible();

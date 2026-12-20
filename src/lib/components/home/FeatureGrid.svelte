@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { stageColor, stages } from './sample-ideas';
+	import { stages } from './sample-ideas';
+	import { stageColor } from '#lib/stage-colors.ts';
 </script>
 
 <section class="mx-auto max-w-270 px-5.5 pb-18 sm:pb-24">
