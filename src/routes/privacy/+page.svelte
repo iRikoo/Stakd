@@ -3,8 +3,8 @@
 </script>
 
 <svelte:head>
-	<title>Privacy · Notes Tracker</title>
-	<meta name="description" content="What Notes Tracker stores about you and who can see it." />
+	<title>Privacy · StackNote</title>
+	<meta name="description" content="What StackNote stores about you and who can see it." />
 </svelte:head>
 
 <HomeShell>
@@ -13,7 +13,7 @@
 			Privacy
 		</h1>
 		<p class="text-secondary mt-4 text-lg leading-[1.5]">
-			Notes Tracker is a private space for your project ideas. Here is what it keeps and who can
+			StackNote is a private space for your project ideas. Here is what it keeps and who can
 			see it.
 		</p>
 

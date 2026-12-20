@@ -44,7 +44,7 @@
 </script>
 
 <svelte:head>
-	<title>Create account · Notes Tracker</title>
+	<title>Create account · StackNote</title>
 </svelte:head>
 
 <AuthCard title="Create your account" subtitle="A private place for every project idea.">

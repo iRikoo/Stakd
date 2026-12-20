@@ -17,7 +17,7 @@
 </script>
 
 <svelte:head>
-	<title>Projects · Notes Tracker</title>
+	<title>Projects · StackNote</title>
 </svelte:head>
 
 <h1 class="mb-6 text-[32px] leading-[1.1] font-bold tracking-[-0.03em]">Projects</h1>

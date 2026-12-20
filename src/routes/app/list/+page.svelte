@@ -23,7 +23,7 @@
 </script>
 
 <svelte:head>
-	<title>All ideas · Notes Tracker</title>
+	<title>All ideas · StackNote</title>
 </svelte:head>
 
 <h1 class="mb-6 text-[32px] leading-[1.1] font-bold tracking-[-0.03em]">All ideas</h1>

@@ -1,19 +1,31 @@
-<section class="mx-auto max-w-[1120px] px-6 pt-16 pb-12 sm:pt-24">
-	<div class="rise max-w-[720px]">
+<section class="mx-auto max-w-[1120px] px-6 pt-16 pb-12 text-center sm:pt-24">
+	<div class="rise">
 		<h1
-			class="text-[clamp(40px,6.4vw,72px)] leading-[1.04] font-medium tracking-[-0.03em] text-balance"
+			class="mx-auto max-w-[13ch] text-[clamp(44px,8vw,96px)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance"
 		>
 			Every idea, from first thought to shipped
 		</h1>
-		<p class="text-secondary mt-6 max-w-[36rem] text-[clamp(18px,2vw,20px)] leading-[1.5]">
+		<p
+			class="text-secondary mx-auto mt-6 max-w-[34rem] text-[clamp(19px,2.2vw,24px)] leading-[1.35] tracking-[-0.01em]"
+		>
 			A private workspace that moves each project idea through clear stages, so nothing good gets
 			lost along the way.
 		</p>
-		<div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-			<a class="btn btn-primary h-12 px-6 text-base font-medium" href="/signup">Get started</a>
+		<div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+			<a class="btn btn-primary h-12 px-6 text-[17px] font-medium" href="/signup">Get started</a>
 			<a
-				class="text-base-content hover:text-primary rounded-lg text-base font-medium transition-colors"
-				href="#how-it-works">See how it works</a
+				class="text-primary group inline-flex items-center gap-1 rounded-lg text-[17px] hover:underline"
+				href="#how-it-works"
+				>See how it works<svg
+					class="size-4 transition-transform group-hover:translate-x-0.5"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg
+				></a
 			>
 		</div>
 		<p class="text-secondary mt-4 text-sm">Sign in with Google, or with email and a password.</p>
@@ -22,7 +34,7 @@
 
 <style>
 	.rise {
-		animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 	@keyframes rise {
 		from {

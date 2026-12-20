@@ -39,7 +39,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.idea.title} · Notes Tracker</title>
+	<title>{data.idea.title} · StackNote</title>
 </svelte:head>
 
 <a class="text-secondary text-sm" href="/app">Back to ideas</a>

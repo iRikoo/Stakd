@@ -1,94 +1,206 @@
 <script lang="ts">
+	import { inview } from '#lib/inview.ts';
+	import { stageColor } from '#lib/stage-colors.ts';
 	import StageTrack from './StageTrack.svelte';
-
-	// lucide paths, drawn at 18px with a 1.5 stroke
-	const items = [
-		{
-			title: 'Six clear stages',
-			text: 'Idea, Exploring, Planned, Building, Shipped, Parked.',
-			icon: 'M3 3h5v18H3zM10 3h4v12h-4zM16 3h5v8h-5z'
-		},
-		{
-			title: 'Park, don’t delete',
-			text: 'Not the right time? Set it aside and bring it back when it is.',
-			icon: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4'
-		},
-		{
-			title: 'Private by design',
-			text: 'Your notes are visible only to you, behind a verified sign-in.',
-			icon: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4'
-		},
-		{
-			title: 'Light and dark',
-			text: 'Follows your device, day or night, or pick one yourself.',
-			icon: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z'
-		}
-	];
 </script>
 
 <section class="mx-auto max-w-[1120px] px-6 pb-24 sm:pb-32">
-	<h2 class="max-w-[18ch] text-[clamp(32px,4.4vw,48px)] leading-[1.1] font-medium tracking-[-0.02em]">
-		Built around how ideas actually grow
-	</h2>
-	<p class="text-secondary mt-4 max-w-[36rem] text-lg leading-[1.5]">
-		Capture in seconds, sort at your own pace, and always know what comes next.
-	</p>
+	<div class="mb-12">
+		<h2
+			class="max-w-[16ch] text-[clamp(32px,5vw,56px)] leading-[1.07] font-semibold tracking-[-0.03em]"
+		>
+			Built around how ideas actually grow
+		</h2>
+		<p
+			class="text-secondary mt-4 max-w-[28em] text-[clamp(19px,2.2vw,24px)] leading-[1.3] tracking-[-0.01em]"
+		>
+			Capture in seconds, sort at your own pace, and always know what comes next.
+		</p>
+	</div>
 
-	<div
-		class="border-base-content/10 mt-12 grid items-center gap-8 border-t pt-12 md:grid-cols-2 md:gap-16"
-	>
-		<div>
-			<h3 class="text-2xl font-medium">Capture fast</h3>
-			<p class="text-secondary mt-3 max-w-[28rem] leading-[1.5]">
-				Type a thought, press enter, move on. You can add detail later, when the idea has earned it.
-			</p>
-		</div>
-		<div class="bg-base-100 border-base-content/10 rounded-2xl border p-4" aria-hidden="true">
-			<div class="card-note bg-base-200 border-base-content/10 flex h-12 items-center gap-3 rounded-full border pr-1.5 pl-4 text-[15px]">
-				<span class="text-secondary">Weekend bread journal</span>
-				<span class="bg-base-content/60 -ml-2 h-5 w-px"></span>
+	<div class="tiles grid grid-cols-1 gap-4 lg:grid-cols-6" {@attach inview}>
+		<article class="tile lg:col-span-4" style="--i:0">
+			<div>
+				<h3>Capture fast</h3>
+				<p>Type a thought, press enter, move on. You can add detail later, when the idea has earned it.</p>
+			</div>
+			<div
+				class="bg-base-100 flex h-12 items-center gap-3 rounded-full pr-1.5 pl-5 text-[15px]"
+				aria-hidden="true"
+			>
+				<span class="typed">Weekend bread journal</span>
 				<b class="bg-primary text-primary-content ml-auto rounded-full px-4 py-2 text-sm font-medium"
 					>Add</b
 				>
 			</div>
-			<div class="card-note bg-base-200 border-base-content/8 mt-3 rounded-xl border p-3">
-				<p class="text-sm font-medium">Seed swap for the neighbourhood</p>
-				<p class="text-secondary mt-1 text-xs">Added just now</p>
-				<div class="mt-3 max-w-40"><StageTrack stage="idea" /></div>
+		</article>
+		<article class="tile lg:col-span-2" style="--i:1">
+			<div>
+				<h3>Six clear stages</h3>
+				<p>Idea, Exploring, Planned, Building, Shipped, Parked.</p>
 			</div>
-		</div>
-	</div>
-
-	<ul class="mt-16 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-		{#each items as item (item.title)}
-			<li class="border-base-content/10 border-t pt-6">
+			<div class="track" aria-hidden="true"><StageTrack stage="shipped" size="lg" /></div>
+		</article>
+		<article class="tile lg:col-span-2" style="--i:2">
+			<div>
+				<h3>Park, don’t delete</h3>
+				<p>Not the right time? Set it aside and bring it back when it is.</p>
+			</div>
+			<div
+				class="bg-base-100 flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium"
+				aria-hidden="true"
+			>
+				<i class="size-2 rounded-full" style:background={stageColor.parked}></i>Sticker subscription
+				<small class="text-secondary ml-auto font-normal">Parked</small>
+			</div>
+		</article>
+		<article class="tile lg:col-span-2" style="--i:3">
+			<div>
+				<h3>Private by design</h3>
+				<p>Your notes are visible only to you, behind a verified sign-in.</p>
+			</div>
+			<div class="bg-base-100 flex size-14 items-center justify-center rounded-full" aria-hidden="true">
 				<svg
-					class="text-secondary size-[18px]"
+					class="size-6"
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
 					stroke-width="1.5"
 					stroke-linecap="round"
 					stroke-linejoin="round"
-					aria-hidden="true"><path d={item.icon} /></svg
+					><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg
 				>
-				<h3 class="mt-4 text-base font-medium">{item.title}</h3>
-				<p class="text-secondary mt-2 text-[15px] leading-[1.5]">{item.text}</p>
-				{#if item.title === 'Six clear stages'}
-					<div class="mt-4"><StageTrack stage="shipped" size="lg" /></div>
-				{/if}
-			</li>
-		{/each}
-	</ul>
+			</div>
+		</article>
+		<article class="tile lg:col-span-2" style="--i:4">
+			<div>
+				<h3>Light and dark</h3>
+				<p>Follows your device, day or night, or pick one yourself.</p>
+			</div>
+			<div class="grid grid-cols-2 gap-2" aria-hidden="true">
+				<div class="rounded-xl bg-[#f5f5f7] p-3 text-[#1d1d1f]">
+					<div class="text-xs font-medium">Reading log</div>
+					<div class="mt-2 h-1 w-3/4 rounded-full" style:background={stageColor.shipped}></div>
+				</div>
+				<div class="rounded-xl bg-[#1d1d1f] p-3 text-[#f5f5f7]">
+					<div class="text-xs font-medium">Reading log</div>
+					<div class="mt-2 h-1 w-3/4 rounded-full" style:background={stageColor.shipped}></div>
+				</div>
+			</div>
+		</article>
+	</div>
 </section>
 
 <style>
-	:global([data-theme='notes-dark']) .card-note {
-		background: var(--color-base-300);
+	.tile {
+		background: var(--color-base-200);
+		border-radius: 28px;
+		padding: 32px;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 24px;
+		overflow: hidden;
+		transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 	}
-	@media (prefers-color-scheme: dark) {
-		:global(html:not([data-theme])) .card-note {
-			background: var(--color-base-300);
+	@media (min-width: 1024px) {
+		.tile {
+			min-height: 280px;
+		}
+	}
+	.tile h3 {
+		font-size: clamp(24px, 2.8vw, 32px);
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		font-weight: 600;
+	}
+	.tile p {
+		color: var(--color-secondary);
+		margin-top: 8px;
+		max-width: 24em;
+		font-size: 17px;
+		line-height: 1.4;
+	}
+	@media (hover: hover) {
+		.tile:hover {
+			transform: translateY(-4px);
+		}
+	}
+	/* Tiles rise in one after another when the grid scrolls into view. */
+	.tiles[data-pending] .tile {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	.tiles[data-inview] .tile {
+		animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation-delay: calc(var(--i) * 60ms);
+	}
+	/* The stage track fills left to right, the quick-add text types itself in. */
+	.tiles[data-inview] .track :global(i) {
+		animation: fill 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+		transform-origin: left;
+	}
+	.tiles[data-inview] .track :global(i:nth-child(2)) {
+		animation-delay: 0.36s;
+	}
+	.tiles[data-inview] .track :global(i:nth-child(3)) {
+		animation-delay: 0.42s;
+	}
+	.tiles[data-inview] .track :global(i:nth-child(4)) {
+		animation-delay: 0.48s;
+	}
+	.tiles[data-inview] .track :global(i:nth-child(5)) {
+		animation-delay: 0.54s;
+	}
+	.tiles[data-inview] .track :global(i:nth-child(6)) {
+		animation-delay: 0.6s;
+	}
+	.tiles[data-inview] .track :global(i:first-child) {
+		animation-delay: 0.3s;
+	}
+	.typed {
+		display: inline-block;
+		white-space: nowrap;
+		border-right: 1.5px solid var(--color-primary);
+		padding-right: 2px;
+	}
+	.tiles[data-inview] .typed {
+		animation: type 1.1s steps(21, end) 0.4s both;
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(16px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	@keyframes fill {
+		from {
+			transform: scaleX(0);
+		}
+		to {
+			transform: none;
+		}
+	}
+	@keyframes type {
+		from {
+			clip-path: inset(0 100% 0 0);
+		}
+		to {
+			clip-path: inset(0);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.tile,
+		.tiles[data-inview] .tile,
+		.tiles[data-inview] .track :global(i),
+		.tiles[data-inview] .typed {
+			animation: none;
+			transition: none;
+			opacity: 1;
 		}
 	}
 </style>

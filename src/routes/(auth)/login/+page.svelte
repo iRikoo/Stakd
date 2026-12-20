@@ -46,7 +46,7 @@
 </script>
 
 <svelte:head>
-	<title>Sign in · Notes Tracker</title>
+	<title>Sign in · StackNote</title>
 </svelte:head>
 
 <AuthCard title="Sign in" subtitle="Welcome back. Your ideas are waiting.">
