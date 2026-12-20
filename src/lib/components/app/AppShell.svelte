@@ -58,7 +58,7 @@
 		<div class="mx-auto flex {width} flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
 			<a class="rounded-lg text-sm font-semibold tracking-tight" href="/app">Notes Tracker</a>
 			<nav
-				class="order-last flex w-full items-center gap-1 overflow-x-auto text-sm sm:order-none sm:w-auto"
+				class="order-last -my-1 flex w-full items-center gap-1 overflow-x-auto py-1 text-sm sm:order-none sm:w-auto"
 				aria-label="Main"
 			>
 				{#each links as link (link.href)}

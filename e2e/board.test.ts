@@ -86,6 +86,26 @@ test.describe('phone', () => {
 			})()
 		}));
 		expect(widths.doc).toBeLessThanOrEqual(375);
+		// The root clips overflow, so scrollWidth alone can't fail: check the header controls fit.
+		const signOut = await page.getByRole('button', { name: 'Sign out' }).boundingBox();
+		expect(signOut!.x + signOut!.width).toBeLessThanOrEqual(375);
+		const projects = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Projects' });
+		await projects.scrollIntoViewIfNeeded();
+		const box = await projects.boundingBox();
+		expect(box!.x).toBeGreaterThanOrEqual(0);
+		expect(box!.x + box!.width).toBeLessThanOrEqual(375);
 		expect(widths.strip.scroll).toBeGreaterThan(widths.strip.client);
+	});
+});
+
+test.describe('no JS', () => {
+	test.use({ javaScriptEnabled: false });
+	test('native quick-add on a searched board keeps the query', async ({ page }) => {
+		await signUp(page, { name: 'Plain', email: uniqueEmail(), password });
+		await page.goto('/app?q=x');
+		await page.getByPlaceholder('Add an idea…').fill('Plain x');
+		await page.getByPlaceholder('Add an idea…').press('Enter');
+		await expect(page).toHaveURL(/\/app\?q=x$/);
+		await expect(page.getByRole('link', { name: 'Plain x' })).toBeVisible();
 	});
 });

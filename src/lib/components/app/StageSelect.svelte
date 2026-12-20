@@ -5,12 +5,13 @@
 	let {
 		name = 'stage',
 		value,
-		disabled = false
-	}: { name?: string; value: Stage; disabled?: boolean } = $props();
+		disabled = false,
+		compact = false
+	}: { name?: string; value: Stage; disabled?: boolean; compact?: boolean } = $props();
 </script>
 
 <select
-	class="select select-sm bg-base-100 rounded-full border-0"
+	class="select select-sm bg-base-100 rounded-full border-0 {compact ? 'ps-2.5 pe-7 text-xs' : ''}"
 	{name}
 	{disabled}
 	aria-label="Stage"

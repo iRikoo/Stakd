@@ -47,7 +47,14 @@ test('project, stage and sort filters narrow and survive a reload', async ({ pag
 	await page.getByLabel('Project').selectOption('');
 	await expect(rows(page)).toHaveCount(3);
 	await page.waitForLoadState('networkidle');
-	await page.getByRole('listitem').filter({ hasText: 'Loose one' }).getByRole('combobox').selectOption('planned');
+	await Promise.all([
+		page.waitForResponse((r) => r.url().includes('/stage')),
+		page
+			.getByRole('listitem')
+			.filter({ hasText: 'Loose one' })
+			.getByRole('combobox')
+			.selectOption('planned')
+	]);
 	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Stage', { exact: true }).first().selectOption('planned');
 	await expect(page).toHaveURL(/stage=planned/);
@@ -108,10 +115,10 @@ test.describe('no JS', () => {
 		await page.getByPlaceholder('Add an idea…').press('Enter');
 		await expect(page.getByRole('link', { name: 'Plain idea' })).toBeVisible();
 		await page.goto('/app/list?stage=idea');
-		await page.getByRole('listitem').first().getByRole('combobox').selectOption('idea');
+		await page.getByRole('listitem').first().getByRole('combobox').selectOption('planned');
 		await page.getByRole('listitem').first().getByRole('button', { name: 'Save' }).click();
 		await expect(page).toHaveURL(/\/app\/list\?stage=idea$/);
-		await expect(page.getByRole('listitem').first()).toContainText('Plain idea');
+		await expect(page.getByText('No ideas match these filters.')).toBeVisible();
 	});
 
 	test('native search on the board keeps q after a stage change', async ({ page }) => {

@@ -82,5 +82,7 @@ test.describe('no JS', () => {
 		await page.getByPlaceholder('Add an idea…').fill('Plain');
 		await page.getByPlaceholder('Add an idea…').press('Enter');
 		await expect(page).toHaveURL(/\/app\/inbox\?q=zzz$/);
+		await page.goto('/app/inbox');
+		await expect(page.getByRole('link', { name: 'Plain' })).toBeVisible();
 	});
 });

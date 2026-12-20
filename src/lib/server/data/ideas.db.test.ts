@@ -308,6 +308,9 @@ describe('listIdeas search and sort', () => {
 		await createIdea(a, { title: 'two' });
 		expect(await listIdeas(a, { q: '   ' })).toHaveLength(2);
 		await expect(listIdeas(a, { q: 'z'.repeat(300) })).resolves.toEqual([]);
+		// The query is cut to 200 characters, so the extra 'X' is ignored.
+		await createIdea(a, { title: 'cap', body: 'z'.repeat(200) + 'Y' });
+		expect(await titles(a, { q: 'z'.repeat(200) + 'X' })).toEqual(['cap']);
 	});
 
 	it('sort updated', async () => {

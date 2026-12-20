@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
 
-	let { q, hidden = {} }: { q: string; hidden?: Record<string, string> } = $props();
+	let { q, hidden: hiddenIn = {} }: { q: string; hidden?: Record<string, string> } = $props();
+
+	// `q` is the search box's own field, so a `q` entry in `hidden` is ignored.
+	const hidden = $derived(Object.fromEntries(Object.entries(hiddenIn).filter(([k]) => k !== 'q')));
 
 	// The current path with `q` removed and the hidden entries kept.
 	const clearHref = $derived.by(() => {

@@ -25,6 +25,11 @@
 	let savedFromUrl = $state(page.url.searchParams.has('saved'));
 	const saved = $derived((form?.action === 'save' && 'ok' in form && form.ok) || savedFromUrl);
 
+	// A later form result (success or error) replaces the notice from the URL.
+	$effect(() => {
+		if (form) savedFromUrl = false;
+	});
+
 	onMount(() => {
 		if (!page.url.searchParams.has('saved')) return;
 		const clean = new URL(page.url.href);

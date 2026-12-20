@@ -34,6 +34,6 @@
 			}).destroy}
 	>
 		<input type="hidden" name="id" value={idea.id} />
-		<StageSelect value={idea.stage} disabled={saving} />
+		<StageSelect value={idea.stage} disabled={saving} compact />
 	</form>
 </li>
