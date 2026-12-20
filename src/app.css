@@ -70,7 +70,8 @@
 @layer base {
 	body {
 		font-family:
-			-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue',
+			-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter Variable',
+			'Helvetica Neue',
 			Helvetica, Arial, sans-serif;
 		-webkit-font-smoothing: antialiased;
 	}
