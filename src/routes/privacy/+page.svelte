@@ -38,8 +38,9 @@
 
 		<h2 class="mt-10 text-xl font-medium">Cookies</h2>
 		<p class="text-secondary mt-3 leading-[1.6]">
-			A sign-in cookie keeps you signed in, and a theme cookie remembers whether you chose light or
-			dark. There are no ads, analytics or tracking cookies.
+			A sign-in cookie keeps you signed in, a theme cookie remembers whether you chose light or
+			dark, and a guide cookie remembers that you closed the welcome tour. There are no ads,
+			analytics or tracking cookies.
 		</p>
 	</article>
 </HomeShell>

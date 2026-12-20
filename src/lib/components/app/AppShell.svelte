@@ -8,6 +8,7 @@
 	import { navSearch } from '#lib/nav-search.ts';
 	import SearchBox from './SearchBox.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
+	import AppFooter from './AppFooter.svelte';
 
 	let {
 		userName,
@@ -62,7 +63,9 @@
 	}
 </script>
 
-<div class="bg-base-100 text-base-content min-h-screen overflow-x-clip text-[17px] leading-[1.47]">
+<div
+	class="bg-base-100 text-base-content flex min-h-screen flex-col overflow-x-clip text-[17px] leading-[1.47]"
+>
 	<header class="border-base-300 border-b">
 		<div class="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2">
 			<a class="rounded-lg text-sm font-semibold tracking-tight" href="/app">StackNote</a>
@@ -178,7 +181,8 @@
 			</p>
 		{/if}
 	</header>
-	<main class="mx-auto w-full {width} px-5 py-8">
+	<main class="mx-auto w-full {width} flex-1 px-5 py-8">
 		{@render children()}
 	</main>
+	<AppFooter />
 </div>

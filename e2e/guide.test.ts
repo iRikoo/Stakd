@@ -20,7 +20,7 @@ test('welcome card shows once, guide stays in the navbar', async ({ page }) => {
 	await page.reload();
 	await expect(page.getByTestId('welcome-guide')).toHaveCount(0);
 
-	await page.getByRole('link', { name: 'Guide', exact: true }).click();
+	await page.getByRole('banner').getByRole('link', { name: 'Guide', exact: true }).click();
 	await expect(page).toHaveURL(/\/app\/guide$/);
 	await expect(page.getByRole('heading', { name: 'How StackNote works' })).toBeVisible();
 });
