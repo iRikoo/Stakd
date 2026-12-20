@@ -45,11 +45,20 @@
 		transform: translateX(-50%);
 		background: radial-gradient(
 			closest-side,
-			color-mix(in oklab, var(--color-primary) 24%, transparent),
+			color-mix(in oklab, var(--color-primary) 18%, transparent),
 			transparent
 		);
 		pointer-events: none;
 		z-index: -1;
+	}
+	@media (prefers-color-scheme: dark) {
+		.glow {
+			background: radial-gradient(
+				closest-side,
+				color-mix(in oklab, var(--color-primary) 28%, transparent),
+				transparent
+			);
+		}
 	}
 	.home-hero {
 		isolation: isolate;
