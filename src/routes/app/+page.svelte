@@ -2,7 +2,8 @@
 	import { page } from '$app/state';
 	import Board from '#lib/components/app/Board.svelte';
 	import QuickAdd from '#lib/components/app/QuickAdd.svelte';
-	import SearchBox from '#lib/components/app/SearchBox.svelte';
+	import PageHeader from '#lib/components/app/PageHeader.svelte';
+	import { boardSummary } from '#lib/board-summary.ts';
 	import { actionHref } from '#lib/view-query.ts';
 
 	let { data, form } = $props();
@@ -16,11 +17,10 @@
 	<title>Board · Notes Tracker</title>
 </svelte:head>
 
-<h1 class="mb-6 text-[32px] leading-[1.1] font-bold tracking-[-0.03em]">Board</h1>
+<PageHeader title="Board" subtitle={boardSummary(data.ideas)} q={data.q} testId="board-summary" />
 
-<div class="mb-6 flex flex-col gap-3">
+<div class="mb-6">
 	<QuickAdd action={actionHref(page.url, 'create')} error={createError} />
-	<SearchBox q={data.q} />
 </div>
 
 {#if stageError}

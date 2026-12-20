@@ -89,6 +89,10 @@ test.describe('phone', () => {
 		// The root clips overflow, so scrollWidth alone can't fail: check the header controls fit.
 		const signOut = await page.getByRole('button', { name: 'Sign out' }).boundingBox();
 		expect(signOut!.x + signOut!.width).toBeLessThanOrEqual(375);
+		const navFits = await page
+			.getByRole('navigation', { name: 'Main' })
+			.evaluate((el) => el.scrollWidth <= el.clientWidth);
+		expect(navFits).toBe(true);
 		const projects = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Projects' });
 		await projects.scrollIntoViewIfNeeded();
 		const box = await projects.boundingBox();
@@ -108,4 +112,17 @@ test.describe('no JS', () => {
 		await expect(page).toHaveURL(/\/app\?q=x$/);
 		await expect(page.getByRole('link', { name: 'Plain x' })).toBeVisible();
 	});
+});
+
+test('summary line counts ideas by stage', async ({ page }) => {
+	await newUser(page);
+	const summary = page.getByTestId('board-summary');
+	await expect(summary).toHaveText('0 ideas');
+	await addIdeaUi(page, 'One');
+	await expect(summary).toHaveText('1 idea');
+	await addIdeaUi(page, 'Two');
+	await column(page, 'Idea').getByRole('listitem').first().getByRole('combobox').selectOption('building');
+	await expect(summary).toHaveText('2 ideas · 1 building');
+	await column(page, 'Idea').getByRole('combobox').selectOption('shipped');
+	await expect(summary).toHaveText('2 ideas · 1 building · 1 shipped');
 });

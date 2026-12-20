@@ -4,7 +4,7 @@
 	import Board from '#lib/components/app/Board.svelte';
 	import ConfirmDialog from '#lib/components/app/ConfirmDialog.svelte';
 	import QuickAdd from '#lib/components/app/QuickAdd.svelte';
-	import SearchBox from '#lib/components/app/SearchBox.svelte';
+	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import { actionHref } from '#lib/view-query.ts';
 
 	let { data, form } = $props();
@@ -22,10 +22,8 @@
 </svelte:head>
 
 <a class="text-secondary text-sm" href="/app/projects">Back to projects</a>
-<div class="mt-3 mb-7 flex flex-col gap-2">
-	<h1 class="text-[32px] leading-[1.15] font-bold tracking-[-0.03em] wrap-anywhere">
-		{data.project.name}
-	</h1>
+<div class="mt-3">
+	<PageHeader title={data.project.name} q={data.q} />
 </div>
 
 <form
@@ -49,9 +47,8 @@
 	<p role="alert" class="text-error mb-4 px-5 text-sm">{renameError}</p>
 {/if}
 
-<div class="mt-6 mb-6 flex flex-col gap-3">
+<div class="mt-6 mb-6">
 	<QuickAdd action={actionHref(page.url, 'create')} error={createError} />
-	<SearchBox q={data.q} />
 </div>
 
 {#if stageError}

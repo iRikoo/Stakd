@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import IdeaRow from '#lib/components/app/IdeaRow.svelte';
 	import QuickAdd from '#lib/components/app/QuickAdd.svelte';
-	import SearchBox from '#lib/components/app/SearchBox.svelte';
+	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import { actionHref } from '#lib/view-query.ts';
 
 	let { data, form } = $props();
@@ -17,13 +17,9 @@
 	<title>Inbox · Notes Tracker</title>
 </svelte:head>
 
-<h1 class="text-[32px] leading-[1.1] font-bold tracking-[-0.03em]">Inbox</h1>
-<p class="text-secondary mt-1 mb-6">Ideas not in a project yet.</p>
+<PageHeader title="Inbox" subtitle="Ideas not in a project yet." q={data.q} />
 
-<div class="flex flex-col gap-3">
-	<QuickAdd action={actionHref(page.url, 'create')} error={createError} />
-	<SearchBox q={data.q} />
-</div>
+<QuickAdd action={actionHref(page.url, 'create')} error={createError} />
 
 {#if stageError}
 	<p role="alert" class="text-error mt-3 px-5 text-sm">{stageError}</p>

@@ -66,8 +66,8 @@
 			>
 				{#each links as link (link.href)}
 					<a
-						class="relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 whitespace-nowrap transition-colors {link.active
-							? 'text-base-content font-semibold after:bg-primary after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full'
+						class="relative inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 whitespace-nowrap sm:px-3 transition-colors {link.active
+							? 'text-base-content font-semibold after:bg-primary after:absolute after:inset-x-2.5 after:bottom-0 sm:after:inset-x-3 after:h-0.5 after:rounded-full'
 							: 'text-secondary hover:bg-base-200 hover:text-base-content'}"
 						href={link.href}
 						aria-current={link.active ? 'page' : undefined}
