@@ -35,7 +35,9 @@ const handleBetterAuth: Handle = async ({ event, resolve }) => {
 		redirect(303, safeRedirect(event.url.searchParams.get('redirectTo')));
 	}
 
-	return svelteKitHandler({ event, resolve, auth, building });
+	const response = await svelteKitHandler({ event, resolve, auth, building });
+	if (isApp) response.headers.set('cache-control', 'private, no-store');
+	return response;
 };
 
 export const handle: Handle = handleBetterAuth;

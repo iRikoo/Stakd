@@ -24,6 +24,8 @@ test('client navigation to app when signed out', async ({ page, context }) => {
 	const link = page.getByRole('link', { name: 'Open app' });
 	await expect(link).toBeVisible();
 	await context.clearCookies();
+	const data = page.waitForResponse((r) => r.url().includes('/app/__data.json'));
 	await link.click();
+	await data;
 	await expect(page).toHaveURL(/\/login\?redirectTo=%2Fapp$/);
 });

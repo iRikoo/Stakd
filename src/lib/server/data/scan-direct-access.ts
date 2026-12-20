@@ -3,16 +3,14 @@ import { join, relative, sep } from 'node:path';
 
 const ALLOWED = ['src/lib/server/data/', 'src/lib/server/db/', 'src/lib/server/test/'];
 
-const importRe = /import\s+(?:type\s+)?([^;]*?)\s+from\s+['"]([^'"]+)['"]/g;
-const schemaPathRe = /db\/schema(?:\.ts)?$/;
-const aliasRe = /^#lib\/server\/db\/schema/;
+// `from '…'` (import/export), dynamic `import('…')`, and side-effect `import '…'`.
+const specifierRe = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)(['"])([^'"\n]+)\1/g;
+const schemaRe = /^(?:[#$]lib\/server\/db\/schema|(?:\.{1,2}\/)+(?:[^'"\n]*\/)?db\/schema)(?:\/[^'"\n]*)?$/;
 
-/** True when the source imports the projects/ideas tables from the db schema. */
-export function importsTables(source: string): boolean {
-	for (const m of source.matchAll(importRe)) {
-		const [, names, path] = m;
-		if (aliasRe.test(path)) return true;
-		if (schemaPathRe.test(path) && /\b(projects|ideas)\b/.test(names)) return true;
+/** True when the source references the db schema module in any import form. */
+export function importsSchema(source: string): boolean {
+	for (const m of source.matchAll(specifierRe)) {
+		if (schemaRe.test(m[2].replace(/\.(?:ts|js)$/, ''))) return true;
 	}
 	return false;
 }
@@ -25,12 +23,12 @@ function walk(dir: string, out: string[]): void {
 	}
 }
 
-/** Files under src/ outside the allowed folders that import the tables directly. */
+/** Files under src/ outside the allowed folders that reference the schema. */
 export function findViolations(root: string): string[] {
 	const files: string[] = [];
 	walk(join(root, 'src'), files);
 	return files
 		.map((f) => relative(root, f).split(sep).join('/'))
 		.filter((f) => !ALLOWED.some((a) => f.startsWith(a)))
-		.filter((f) => importsTables(readFileSync(join(root, f), 'utf8')));
+		.filter((f) => importsSchema(readFileSync(join(root, f), 'utf8')));
 }
