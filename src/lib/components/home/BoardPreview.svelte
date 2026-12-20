@@ -70,13 +70,13 @@
 		transform: translateY(24px) scale(0.98);
 	}
 	.window:global([data-inview]) {
-		animation: settle 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: settle 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 	}
 	.window:global([data-pending]) .note:not(.moving) {
 		opacity: 0;
 	}
 	.window:global([data-inview]) .note:not(.moving) {
-		animation: drop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: drop 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 		animation-delay: calc(0.25s + var(--d));
 	}
 	.note {
@@ -97,7 +97,7 @@
 		transform: translateX(calc(-100% - 12px));
 	}
 	.window:global([data-inview]) .moving {
-		animation: glide 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+		animation: glide 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s backwards;
 	}
 	.window:global([data-inview]) .slot {
 		animation: fade 0.4s ease-out 1.8s both;

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { ageLabel } from '#lib/age.ts';
 	import StageSelect from './StageSelect.svelte';
@@ -18,8 +19,16 @@
 	} = $props();
 
 	let saving = $state(false);
+	// The age is shown only after mount, so server and browser clocks can't disagree during hydration.
+	let now = $state<Date | null>(null);
+	onMount(() => {
+		now = new Date();
+	});
 	const meta = $derived(
-		[projectName === undefined ? null : (projectName ?? 'Inbox'), ageLabel(idea.createdAt)]
+		[
+			projectName === undefined ? null : (projectName ?? 'Inbox'),
+			now ? ageLabel(idea.createdAt, now) : null
+		]
 			.filter(Boolean)
 			.join(' · ')
 	);

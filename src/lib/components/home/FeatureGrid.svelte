@@ -135,7 +135,7 @@
 		transform: translateY(16px);
 	}
 	.tiles:global([data-inview]) .tile {
-		animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 		animation-delay: calc(var(--i) * 60ms);
 	}
 	/* The stage track fills left to right, the quick-add text types itself in. */
@@ -176,7 +176,7 @@
 		transform: translateY(16px);
 	}
 	.intro:global([data-inview]) {
-		animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 	}
 	/* Park: the idea slides into its parked spot and dims. */
 	.tiles:global([data-inview]) .park {
