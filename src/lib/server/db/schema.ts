@@ -5,3 +5,5 @@ export const task = mysqlTable('task', {
 	title: text('title').notNull(),
 	priority: int('priority').notNull().default(1)
 });
+
+export *  from './auth.schema';
