@@ -14,10 +14,20 @@ const handleBetterAuth: Handle = async ({ event, resolve }) => {
 		event.locals.user = session.user;
 	}
 
-	// Guard on the matched route, not the raw path: SvelteKit routes on the decoded
-	// path, so `/%61pp` must be treated like `/app`. Unmatched routes have no id.
+	// Guard on the matched route id AND the decoded path: SvelteKit routes on the decoded
+	// path (`/%61pp` is `/app`), and unmatched `/app/*` paths have no route id.
 	const id = event.route.id;
-	const isApp = id === '/app' || !!id?.startsWith('/app/');
+	let decoded = '';
+	try {
+		decoded = decodeURI(event.url.pathname);
+	} catch {
+		// malformed escape: the route id check still applies
+	}
+	const isApp =
+		id === '/app' ||
+		!!id?.startsWith('/app/') ||
+		decoded === '/app' ||
+		decoded.startsWith('/app/');
 	if (isApp && !session) {
 		redirect(303, loginRedirectPath(event.url));
 	}

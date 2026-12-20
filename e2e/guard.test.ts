@@ -12,11 +12,18 @@ test('signed-out app redirect', async ({ page }) => {
 	await expect(page).toHaveURL(/\/login\?redirectTo=%2Fapp%3Fy%3D1$/);
 });
 
+test('signed-out unmatched /app path redirects', async ({ page }) => {
+	await page.goto('/app/x?y=1');
+	await expect(page).toHaveURL(/\/login\?redirectTo=%2Fapp%2Fx%3Fy%3D1$/);
+});
+
 test('percent-encoded /app paths are guarded', async ({ page }) => {
 	await page.goto('/%61pp');
 	await expect(page).toHaveURL(/\/login\?redirectTo=%2F%2561pp$/);
 	await page.goto('/%61pp?y=1');
 	await expect(page).toHaveURL(/\/login\?redirectTo=%2F%2561pp%3Fy%3D1$/);
+	await page.goto('/%61pp/x');
+	await expect(page).toHaveURL(/\/login\?redirectTo=%2F%2561pp%2Fx$/);
 });
 
 test('paths that merely start with /app are not guarded', async ({ page }) => {
