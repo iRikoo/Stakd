@@ -11,8 +11,22 @@ test('toggle persists', async ({ page }) => {
 	await signUp(page, { name: 'Themer', email: uniqueEmail(), password });
 	await page.goto('/app');
 	await page.waitForLoadState('networkidle');
-	await page.getByRole('button', { name: /Switch to (dark|light) theme/ }).click();
-	await expect(page.locator('html')).toHaveAttribute('data-theme', /^notes-(light|dark)$/);
+	const button = page.getByRole('button', { name: /Switch to (dark|light) theme/ });
+	const target = (await button.getAttribute('aria-label'))!.includes('dark') ? 'dark' : 'light';
+	await button.click();
+	// The page, the cookie and the button all agree on the theme that was picked.
+	await expect(page.locator('html')).toHaveAttribute('data-theme', `notes-${target}`);
+	expect((await page.context().cookies()).find((c) => c.name === 'theme')?.value).toBe(target);
+	await expect(
+		page.getByRole('button', { name: `Switch to ${target === 'dark' ? 'light' : 'dark'} theme` })
+	).toBeVisible();
+	await button.click();
+	await expect(page.locator('html')).toHaveAttribute(
+		'data-theme',
+		`notes-${target === 'dark' ? 'light' : 'dark'}`
+	);
+	await button.click();
+	await expect(page.locator('html')).toHaveAttribute('data-theme', `notes-${target}`);
 	const theme = await page.locator('html').getAttribute('data-theme');
 	await page.reload();
 	await page.waitForLoadState('networkidle');

@@ -18,9 +18,11 @@
 	function toggle(e: MouseEvent) {
 		if (!current) return;
 		e.preventDefault();
-		override = next;
-		document.documentElement.dataset.theme = `notes-${next}`;
-		document.cookie = `${THEME_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax${location.protocol === 'https:' ? '; secure' : ''}`;
+		// Read `next` once: it is derived from `override`, so it flips as soon as `override` changes.
+		const theme = next;
+		override = theme;
+		document.documentElement.dataset.theme = `notes-${theme}`;
+		document.cookie = `${THEME_COOKIE}=${theme}; path=/; max-age=31536000; samesite=lax${location.protocol === 'https:' ? '; secure' : ''}`;
 	}
 </script>
 
