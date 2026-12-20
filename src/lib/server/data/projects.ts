@@ -16,7 +16,7 @@ const columns = {
 };
 
 function cleanName(raw: string): string {
-	const name = raw.trim();
+	const name = typeof raw === 'string' ? raw.trim() : '';
 	if (!name) throw new ValidationError('name', 'Name is required');
 	if (charCount(name) > MAX_NAME) {
 		throw new ValidationError('name', `Name must be at most ${MAX_NAME} characters`);
@@ -44,7 +44,8 @@ export async function getProject(userId: string, id: string): Promise<Project | 
 export async function createProject(userId: string, input: { name: string }): Promise<Project> {
 	const name = cleanName(input.name);
 	const id = crypto.randomUUID();
-	await db.insert(projects).values({ id, userId, name });
+	const now = new Date();
+	await db.insert(projects).values({ id, userId, name, createdAt: now, updatedAt: now });
 	const created = await getProject(userId, id);
 	if (!created) throw new Error('Failed to create project');
 	return created;

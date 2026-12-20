@@ -27,6 +27,17 @@ afterEach(async () => {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 describe('projects data module', () => {
+	it('rejects non-string names with ValidationError', async () => {
+		for (const bad of [null, {}]) {
+			await expect(createProject(a, { name: bad as any })).rejects.toMatchObject({
+				name: 'ValidationError',
+				field: 'name'
+			});
+		}
+		const p = await createProject(a, { name: 'Ok' });
+		await expect(renameProject(a, p.id, {} as any)).rejects.toBeInstanceOf(ValidationError);
+	});
+
 	it('owner CRUD', async () => {
 		const zed = await createProject(a, { name: 'Zed' });
 		const alpha = await createProject(a, { name: 'Alpha' });
