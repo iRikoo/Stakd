@@ -1,3 +1,4 @@
+import { redirect } from '@sveltejs/kit';
 import { describe, expect, it } from 'vitest';
 import { ValidationError } from '#lib/server/data/index.ts';
 import { actionError, optionalProjectId, requireUserId, stageFrom, str } from './forms.ts';
@@ -58,6 +59,15 @@ describe('actionError', () => {
 	it('rethrows anything else', () => {
 		const boom = new Error('boom');
 		expect(() => actionError(boom)).toThrow(boom);
+	});
+	it('rethrows a redirect', () => {
+		let r: unknown;
+		try {
+			redirect(303, '/');
+		} catch (e) {
+			r = e;
+		}
+		expect(() => actionError(r)).toThrow();
 	});
 });
 
