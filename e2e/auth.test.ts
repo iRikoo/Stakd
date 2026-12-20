@@ -78,6 +78,8 @@ for (const hostile of ['//evil.example', 'https://evil.example']) {
 }
 
 test('google hidden', async ({ page }) => {
+	// The default e2e environment has no Google credentials, so googleEnabled is false.
+	// The visible case is covered by e2e/google.test.ts against a server started with fake keys.
 	for (const path of ['/login', '/signup']) {
 		await page.goto(path);
 		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

@@ -14,11 +14,13 @@
 
 	async function continueWithGoogle() {
 		pending = true;
+		const target = safeRedirect(redirectTo);
 		try {
 			const { error } = await authClient.signIn.social({
 				provider: 'google',
-				callbackURL: safeRedirect(redirectTo),
-				errorCallbackURL: '/login?error=google'
+				callbackURL: target,
+				// Better Auth appends its own `error=<code>` to this URL.
+				errorCallbackURL: `/login?error=google&redirectTo=${encodeURIComponent(target)}`
 			});
 			// On success the browser is already navigating to Google.
 			if (error) {
