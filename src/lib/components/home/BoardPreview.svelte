@@ -32,7 +32,8 @@
 			class="grid grid-cols-2 items-start gap-3 p-4 sm:grid-cols-3 md:grid-cols-6"
 		>
 			{#each stages as stage, n (stage.id)}
-				<div class={n > 2 ? 'hidden md:block' : n === 2 ? 'hidden sm:block' : ''}>
+				<!-- Planned and Building always show, so the moving card is visible on phones. -->
+				<div class={n === 2 || n === 3 ? '' : n === 1 ? 'hidden sm:block' : 'hidden md:block'}>
 					<div class="text-secondary mb-3 flex items-center gap-2 px-1 text-xs font-semibold">
 						<i class="size-2 rounded-full" style:background={stageColor[stage.id]}></i>
 						{stage.label}
@@ -42,10 +43,13 @@
 						{#if stage.id === 'planned'}
 							<div class="slot border-base-content/15 h-[76px] rounded-xl border border-dashed"></div>
 						{/if}
-						{#each ideasFor(stage.id) as idea (idea.title)}
-							<div class={['note bg-base-300 rounded-xl p-3', idea.title === MOVING && 'moving']}>
+						{#each ideasFor(stage.id) as idea, j (idea.title)}
+							<div
+								class={['note bg-base-300 rounded-xl p-3', idea.title === MOVING && 'moving']}
+								style="--d:{n * 60 + j * 50}ms"
+							>
 								<p class="text-[13px] leading-[1.35] font-medium">{idea.title}</p>
-								<p class="text-secondary mt-1 text-[11px]">{idea.meta}</p>
+								<p class="text-base-content/70 mt-1 text-[11px]">{idea.meta}</p>
 								<div class="mt-3"><StageTrack stage={idea.stage} /></div>
 							</div>
 						{/each}
@@ -59,6 +63,21 @@
 <style>
 	.window {
 		box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.2);
+	}
+	/* The window rises and settles, then its cards drop in column by column. */
+	.window:global([data-pending]) {
+		opacity: 0;
+		transform: translateY(24px) scale(0.98);
+	}
+	.window:global([data-inview]) {
+		animation: settle 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+	.window:global([data-pending]) .note:not(.moving) {
+		opacity: 0;
+	}
+	.window:global([data-inview]) .note:not(.moving) {
+		animation: drop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation-delay: calc(0.25s + var(--d));
 	}
 	.note {
 		transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
@@ -78,10 +97,10 @@
 		transform: translateX(calc(-100% - 12px));
 	}
 	.window:global([data-inview]) .moving {
-		animation: glide 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+		animation: glide 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
 	}
 	.window:global([data-inview]) .slot {
-		animation: fade 0.4s ease-out 1.2s both;
+		animation: fade 0.4s ease-out 1.8s both;
 	}
 	@keyframes glide {
 		0% {
@@ -105,6 +124,26 @@
 			box-shadow: 0 0 0 1.5px var(--color-primary);
 		}
 	}
+	@keyframes settle {
+		from {
+			opacity: 0;
+			transform: translateY(24px) scale(0.98);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	@keyframes drop {
+		from {
+			opacity: 0;
+			transform: translateY(-8px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
 	@keyframes fade {
 		to {
 			opacity: 0;
@@ -112,10 +151,15 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.note,
+		.window:global([data-inview]),
+		.window:global([data-inview]) .note:not(.moving),
 		.window:global([data-inview]) .moving,
 		.window:global([data-inview]) .slot {
 			animation: none;
 			transition: none;
+		}
+		.window:global([data-inview]) .slot {
+			opacity: 0;
 		}
 	}
 </style>

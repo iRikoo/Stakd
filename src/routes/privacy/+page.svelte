@@ -28,7 +28,12 @@
 		<p class="text-secondary mt-3 leading-[1.6]">
 			Your name and email address, so you can sign in. If you use email and a password, the password
 			is stored only as a secure hash. If you sign in with Google, Google confirms who you are and
-			no password is stored here. Then the ideas, notes and projects you create.
+			no password is stored here; your profile picture and the sign-in tokens Google issues are saved
+			with your account. Then the ideas, notes and projects you create.
+		</p>
+		<p class="text-secondary mt-3 leading-[1.6]">
+			To keep your account safe, each sign-in session records your IP address and browser type, and
+			sign-in attempts are counted per IP address to slow down password guessing.
 		</p>
 
 		<h2 class="mt-10 text-xl font-medium">Cookies</h2>
