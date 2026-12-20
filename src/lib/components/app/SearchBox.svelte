@@ -1,23 +1,17 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { page } from '$app/state';
+	import { navSearch } from '#lib/nav-search.ts';
 
 	// `open` only matters below `sm`, where the box is a row that the header icon expands.
 	let { open = false }: { open?: boolean } = $props();
 
 	let input: HTMLInputElement | undefined = $state();
 
-	// These pages search themselves; everywhere else the search goes to the List.
-	const here = $derived(
-		['/app', '/app/list', '/app/inbox', '/app/projects/[id]'].includes(page.route.id ?? '')
-	);
-	const q = $derived(here ? (page.url.searchParams.get('q') ?? '').trim() : '');
-	// The page's other params (on the List: project, stage, sort) ride along as hidden inputs.
-	const hidden = $derived(
-		here
-			? [...page.url.searchParams.entries()].filter(([k]) => k !== 'q' && !k.startsWith('/'))
-			: []
-	);
+	const ctx = $derived(navSearch(page.url, page.route.id));
+	const here = $derived(ctx.here);
+	const q = $derived(ctx.q);
+	const hidden = $derived(ctx.hidden);
 	const clearHref = $derived.by(() => {
 		const qs = new URLSearchParams(hidden).toString();
 		return page.url.pathname + (qs ? '?' + qs : '');
@@ -39,7 +33,7 @@
 	data-sveltekit-keepfocus
 	data-sveltekit-noscroll
 >
-	{#each hidden as [name, value] (name + value)}
+	{#each hidden as [name, value] (name)}
 		<input type="hidden" {name} {value} />
 	{/each}
 	<div class="relative w-full">
@@ -57,7 +51,7 @@
 		</svg>
 		<input
 			bind:this={input}
-			class="bg-base-200 focus-visible:ring-primary/50 hover:bg-base-300/60 h-8 w-full rounded-full pr-8 pl-9 text-sm transition-colors outline-none focus-visible:ring-2 [&::-webkit-search-cancel-button]:appearance-none"
+			class="bg-base-200 focus-visible:ring-primary hover:bg-base-300/60 h-8 w-full rounded-full pr-8 pl-9 text-sm transition-colors outline-none focus-visible:ring-2 [&::-webkit-search-cancel-button]:appearance-none"
 			type="search"
 			name="q"
 			value={q}

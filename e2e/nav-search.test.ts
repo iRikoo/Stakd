@@ -58,3 +58,28 @@ test.describe('phone', () => {
 		await expect(page).toHaveURL(/\/app\?q=x$/);
 	});
 });
+
+test('a duplicated query param still renders', async ({ page }) => {
+	await newUser(page);
+	const res = await page.goto('/app/list?stage=idea&stage=idea');
+	expect(res!.status()).toBe(200);
+	await page.waitForLoadState('networkidle');
+	await expect(box(page)).toBeVisible();
+	await box(page).fill('z');
+	await box(page).press('Enter');
+	await expect(page).toHaveURL(/\/app\/list\?stage=idea&q=z$/);
+});
+
+test.describe('phone with an active search', () => {
+	test.use({ viewport: { width: 375, height: 812 } });
+	test('the search row starts open', async ({ page }) => {
+		await newUser(page);
+		await page.goto('/app?q=x');
+		await page.waitForLoadState('networkidle');
+		await expect(box(page)).toBeVisible();
+		await expect(box(page)).toHaveValue('x');
+		await expect(page.getByRole('link', { name: 'Clear', exact: true })).toBeVisible();
+		await page.getByRole('button', { name: 'Search', exact: true }).press('Space');
+		await expect(box(page)).toBeHidden();
+	});
+});

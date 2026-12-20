@@ -5,6 +5,7 @@
 	import { page } from '$app/state';
 	import { authClient } from '#lib/auth-client.ts';
 	import type { Theme } from '#lib/theme.ts';
+	import { navSearch } from '#lib/nav-search.ts';
 	import SearchBox from './SearchBox.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 
@@ -17,7 +18,10 @@
 	let busy = $state(false);
 	let ready = $state(false);
 	let signOutError = $state(false);
-	let searchOpen = $state(false);
+	// On a phone the search row starts open when a search is active, until the user toggles it.
+	let toggled = $state<boolean | null>(null);
+	const hasQuery = $derived(navSearch(page.url, page.route.id).q !== '');
+	const searchOpen = $derived(toggled ?? hasQuery);
 
 	onMount(() => (ready = true));
 
@@ -105,31 +109,37 @@
 			<!-- Below sm the group dissolves into the header row, so the search can take its own row. -->
 			<div class="contents items-center gap-3 sm:ml-auto sm:flex">
 				<SearchBox open={searchOpen} />
-				<a
-					class="btn btn-sm btn-circle btn-ghost ml-auto sm:hidden"
-					href="#nav-search"
-					role="button"
-					aria-label="Search"
-					aria-expanded={searchOpen}
-					aria-controls="nav-search"
-					onclick={(e) => {
-						e.preventDefault();
-						searchOpen = !searchOpen;
-					}}
-				>
+				{#snippet searchIcon()}
 					<svg
 						viewBox="0 0 24 24"
 						class="size-4"
 						fill="none"
 						stroke="currentColor"
-						stroke-width="2"
+						stroke-width="1.5"
 						stroke-linecap="round"
 						aria-hidden="true"
 					>
 						<circle cx="11" cy="11" r="7" />
 						<path d="m20 20-3.5-3.5" />
 					</svg>
-				</a>
+				{/snippet}
+				<button
+					class="btn btn-sm btn-circle btn-ghost ml-auto sm:hidden {ready ? '' : 'hidden'}"
+					type="button"
+					aria-label="Search"
+					aria-expanded={searchOpen}
+					aria-controls="nav-search"
+					onclick={() => (toggled = !searchOpen)}
+				>
+					{@render searchIcon()}
+				</button>
+				<noscript>
+					<a
+						class="btn btn-sm btn-circle btn-ghost ml-auto sm:hidden"
+						href="#nav-search"
+						aria-label="Search">{@render searchIcon()}</a
+					>
+				</noscript>
 				<ThemeToggle stored={theme} />
 				<span class="text-secondary hidden max-w-[10rem] truncate text-sm sm:inline">{userName}</span>
 				<button
