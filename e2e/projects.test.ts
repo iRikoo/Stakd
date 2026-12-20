@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
-import { createProjectUi } from './ui';
+import { addIdeaUi, createProjectUi } from './ui';
 
 const password = 'correct-horse-battery';
 
@@ -107,5 +107,50 @@ test.describe('no JS', () => {
 		await page.getByRole('link', { name: 'Delete project' }).click();
 		await page.getByRole('button', { name: 'Delete', exact: true }).click();
 		await expect(page.getByText('No projects yet.')).toBeVisible();
+	});
+});
+
+test('project board shows only that project', async ({ page }) => {
+	await user(page);
+	const id = await createProjectUi(page, 'Garden');
+	await page.goto('/app');
+	await page.waitForLoadState('networkidle');
+	await addIdeaUi(page, 'Loose idea');
+	await page.goto(`/app/projects/${id}`);
+	await page.waitForLoadState('networkidle');
+	await expect(page.getByRole('region')).toHaveCount(6);
+	await addIdeaUi(page, 'Seed swap');
+	await expect(page.getByRole('link', { name: 'Loose idea' })).toHaveCount(0);
+	const card = page.getByRole('region', { name: 'Idea', exact: true }).getByRole('listitem');
+	await expect(card).toHaveCount(1);
+	await expect(card).not.toContainText('Garden');
+	await expect(card).not.toContainText('Inbox');
+});
+
+test('project board search narrows', async ({ page }) => {
+	await user(page);
+	const id = await createProjectUi(page, 'Garden');
+	await page.goto(`/app/projects/${id}`);
+	await page.waitForLoadState('networkidle');
+	await addIdeaUi(page, 'Seed swap');
+	await addIdeaUi(page, 'Compost bin');
+	const search = page.getByRole('searchbox', { name: 'Search ideas' });
+	await search.fill('compost');
+	await search.press('Enter');
+	await expect(page).toHaveURL(/q=compost/);
+	await expect(page.getByRole('link', { name: 'Compost bin' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Seed swap' })).toHaveCount(0);
+});
+
+test.describe('failed rename, no JS', () => {
+	test.use({ javaScriptEnabled: false });
+	test('keeps the submitted text', async ({ page }) => {
+		await user(page);
+		const id = await createProjectUi(page, 'Old name');
+		await page.goto(`/app/projects/${id}`);
+		await page.getByLabel('Project name').fill('   ');
+		await page.getByRole('button', { name: 'Rename' }).click();
+		await expect(page.getByRole('alert').filter({ hasText: 'Enter a name.' })).toBeVisible();
+		await expect(page.getByLabel('Project name')).toHaveValue('   ');
 	});
 });

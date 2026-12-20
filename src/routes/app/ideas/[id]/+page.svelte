@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { enhance } from '$app/forms';
+	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import ConfirmDialog from '#lib/components/app/ConfirmDialog.svelte';
 	import { STAGES, STAGE_LABELS } from '#lib/stages.ts';
@@ -18,9 +20,17 @@
 					stage: data.idea.stage as string
 				}
 	);
-	const saved = $derived(
-		(form?.action === 'save' && 'ok' in form && form.ok) || page.url.searchParams.has('saved')
-	);
+	// `?saved` comes from a native save. Remember it, then drop it from the URL so a reload
+	// or a shared link doesn't show the notice again.
+	let savedFromUrl = $state(page.url.searchParams.has('saved'));
+	const saved = $derived((form?.action === 'save' && 'ok' in form && form.ok) || savedFromUrl);
+
+	onMount(() => {
+		if (!page.url.searchParams.has('saved')) return;
+		const clean = new URL(page.url.href);
+		clean.searchParams.delete('saved');
+		replaceState(clean.pathname + clean.search, page.state);
+	});
 </script>
 
 <svelte:head>

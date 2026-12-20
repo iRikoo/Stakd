@@ -29,6 +29,7 @@ test('project, stage and sort filters narrow and survive a reload', async ({ pag
 	await page.waitForLoadState('networkidle');
 	await expect(rows(page)).toHaveCount(3);
 
+	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Project').selectOption('inbox');
 	await expect(page).toHaveURL(/project=inbox/);
 	await expect(rows(page)).toHaveCount(2);
@@ -37,13 +38,17 @@ test('project, stage and sort filters narrow and survive a reload', async ({ pag
 	await expect(page.getByLabel('Project')).toHaveValue('inbox');
 	await expect(rows(page)).toHaveCount(2);
 
+	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Project').selectOption(projectId);
 	await expect(rows(page)).toHaveCount(1);
 	await expect(rows(page).first()).toContainText('In project');
 
+	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Project').selectOption('');
 	await expect(rows(page)).toHaveCount(3);
+	await page.waitForLoadState('networkidle');
 	await page.getByRole('listitem').filter({ hasText: 'Loose one' }).getByRole('combobox').selectOption('planned');
+	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Stage', { exact: true }).first().selectOption('planned');
 	await expect(page).toHaveURL(/stage=planned/);
 	await expect(rows(page)).toHaveCount(1);

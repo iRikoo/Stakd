@@ -177,3 +177,13 @@ test('unknown id', async ({ page }) => {
 	const res = await page.goto('/app/ideas/not-a-real-id');
 	expect(res!.status()).toBe(404);
 });
+
+test('saved notice drops ?saved from the URL', async ({ page }) => {
+	const url = await start(page);
+	await page.goto(`${url}?saved`);
+	await page.waitForLoadState('networkidle');
+	await expect(page.getByText('Saved.')).toBeVisible();
+	await expect(page).not.toHaveURL(/saved/);
+	await page.reload();
+	await expect(page.getByText('Saved.')).toHaveCount(0);
+});
