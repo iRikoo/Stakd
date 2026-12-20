@@ -1,0 +1,209 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { eq } from 'drizzle-orm';
+import { db } from '#lib/server/db/index.ts';
+import { ideas } from '#lib/server/db/schema.ts';
+import { STAGES } from '#lib/stages.ts';
+import { createTestUser, deleteTestUser } from '#lib/server/test/users.ts';
+import {
+	ValidationError,
+	createIdea,
+	createProject,
+	deleteIdea,
+	deleteProject,
+	getIdea,
+	listIdeas,
+	updateIdea
+} from './index.ts';
+
+let a: string;
+let b: string;
+
+beforeEach(async () => {
+	a = (await createTestUser()).id;
+	b = (await createTestUser()).id;
+});
+
+afterEach(async () => {
+	await Promise.allSettled([deleteTestUser(a), deleteTestUser(b)]);
+});
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function countIdeas(userId: string): Promise<number> {
+	return (await db.select({ id: ideas.id }).from(ideas).where(eq(ideas.userId, userId))).length;
+}
+
+describe('ideas data module', () => {
+	it('owner lifecycle', async () => {
+		const idea = (await createIdea(a, { title: 'First' }))!;
+		expect(idea.stage).toBe('idea');
+		expect(idea.projectId).toBeNull();
+		expect(idea.body).toBeNull();
+		expect(await getIdea(a, idea.id)).toEqual(idea);
+
+		await sleep(20);
+		const withBody = (await updateIdea(a, idea.id, { body: 'Some body' }))!;
+		expect(withBody.body).toBe('Some body');
+		expect(withBody.updatedAt.getTime()).toBeGreaterThan(idea.updatedAt.getTime());
+		expect(withBody.createdAt).toEqual(idea.createdAt);
+
+		let prev = withBody.updatedAt.getTime();
+		for (const stage of STAGES) {
+			await sleep(20);
+			const next = (await updateIdea(a, idea.id, { stage }))!;
+			expect(next.stage).toBe(stage);
+			expect(next.updatedAt.getTime()).toBeGreaterThanOrEqual(prev);
+			prev = next.updatedAt.getTime();
+		}
+		expect(prev).toBeGreaterThan(idea.updatedAt.getTime());
+
+		expect(await deleteIdea(a, idea.id)).toBe(true);
+		expect(await getIdea(a, idea.id)).toBeNull();
+		expect(await deleteIdea(a, idea.id)).toBe(false);
+	});
+
+	it('update with no changes returns the current idea', async () => {
+		const idea = (await createIdea(a, { title: 'Same' }))!;
+		expect(await updateIdea(a, idea.id, {})).toEqual(idea);
+		expect(await updateIdea(b, idea.id, {})).toBeNull();
+		expect(await updateIdea(a, crypto.randomUUID(), {})).toBeNull();
+	});
+
+	it('assigns and unassigns projects', async () => {
+		const p = await createProject(a, { name: 'P' });
+		const idea = (await createIdea(a, { title: 'In P', projectId: p.id }))!;
+		expect(idea.projectId).toBe(p.id);
+		const inbox = (await updateIdea(a, idea.id, { projectId: null }))!;
+		expect(inbox.projectId).toBeNull();
+		expect((await updateIdea(a, idea.id, { projectId: p.id }))!.projectId).toBe(p.id);
+		expect((await listIdeas(a, { inbox: true })).map((i) => i.id)).toEqual([]);
+	});
+
+	it('blank body is stored as null', async () => {
+		const idea = (await createIdea(a, { title: 'T', body: '   \n ' }))!;
+		expect(idea.body).toBeNull();
+		const withBody = (await updateIdea(a, idea.id, { body: '  keep  ' }))!;
+		expect(withBody.body).toBe('  keep  ');
+		expect((await updateIdea(a, idea.id, { body: '  ' }))!.body).toBeNull();
+		expect((await updateIdea(a, idea.id, { body: 'x' }))!.body).toBe('x');
+		expect((await updateIdea(a, idea.id, { body: null }))!.body).toBeNull();
+	});
+
+	it('filters', async () => {
+		const p1 = await createProject(a, { name: 'P1' });
+		const p2 = await createProject(a, { name: 'P2' });
+		const i1 = (await createIdea(a, { title: 'p1 first', projectId: p1.id }))!;
+		await sleep(5);
+		const i2 = (await createIdea(a, { title: 'inbox first' }))!;
+		await sleep(5);
+		const i3 = (await createIdea(a, { title: 'p1 second', projectId: p1.id }))!;
+		await sleep(5);
+		const i4 = (await createIdea(a, { title: 'p2', projectId: p2.id }))!;
+		await sleep(5);
+		const i5 = (await createIdea(a, { title: 'inbox second' }))!;
+		await updateIdea(a, i3.id, { stage: 'parked' });
+		await updateIdea(a, i5.id, { stage: 'parked' });
+
+		const ids = (list: { id: string }[]) => list.map((i) => i.id);
+		expect(ids(await listIdeas(a))).toEqual([i5.id, i4.id, i3.id, i2.id, i1.id]);
+		expect(ids(await listIdeas(a, { projectId: p1.id }))).toEqual([i3.id, i1.id]);
+		expect(ids(await listIdeas(a, { inbox: true }))).toEqual([i5.id, i2.id]);
+		expect(ids(await listIdeas(a, { stage: 'parked' }))).toEqual([i5.id, i3.id]);
+		expect(ids(await listIdeas(a, { projectId: p1.id, stage: 'parked' }))).toEqual([i3.id]);
+		expect(ids(await listIdeas(a, { inbox: true, stage: 'parked' }))).toEqual([i5.id]);
+	});
+
+	it('list with foreign projectId', async () => {
+		const bp = await createProject(b, { name: 'B project' });
+		await createIdea(b, { title: 'B idea', projectId: bp.id });
+		await createIdea(a, { title: 'A idea' });
+		expect(await listIdeas(a, { projectId: bp.id })).toEqual([]);
+	});
+
+	it('other user cannot see or change', async () => {
+		const idea = (await createIdea(a, { title: 'Mine', body: 'secret' }))!;
+		expect(await getIdea(b, idea.id)).toBeNull();
+		expect(await updateIdea(b, idea.id, { title: 'Stolen' })).toBeNull();
+		expect(await deleteIdea(b, idea.id)).toBe(false);
+		expect(await listIdeas(b)).toEqual([]);
+		expect(await getIdea(a, idea.id)).toEqual(idea);
+	});
+
+	it('cross-user project assignment', async () => {
+		const bp = await createProject(b, { name: 'B project' });
+		expect(await createIdea(a, { title: 'Sneaky', projectId: bp.id })).toBeNull();
+		expect(await countIdeas(a)).toBe(0);
+
+		const idea = (await createIdea(a, { title: 'Mine' }))!;
+		expect(await updateIdea(a, idea.id, { title: 'Changed', projectId: bp.id })).toBeNull();
+		expect(await getIdea(a, idea.id)).toEqual(idea);
+		expect(await listIdeas(b)).toEqual([]);
+	});
+
+	it('delete project moves ideas to inbox', async () => {
+		const p1 = await createProject(a, { name: 'P1' });
+		const bp = await createProject(b, { name: 'BP' });
+		const a1 = (await createIdea(a, { title: 'a1', projectId: p1.id }))!;
+		const a2 = (await createIdea(a, { title: 'a2', projectId: p1.id }))!;
+		const b1 = (await createIdea(b, { title: 'b1', projectId: bp.id }))!;
+
+		expect(await deleteProject(a, p1.id)).toBe(true);
+		expect((await getIdea(a, a1.id))?.projectId).toBeNull();
+		expect((await getIdea(a, a2.id))?.projectId).toBeNull();
+		expect((await listIdeas(a, { inbox: true })).map((i) => i.id).sort()).toEqual(
+			[a1.id, a2.id].sort()
+		);
+		expect(await getIdea(b, b1.id)).toEqual(b1);
+		expect(await deleteProject(b, bp.id)).toBe(true);
+	});
+
+	it('validation', async () => {
+		const idea = (await createIdea(a, { title: 'Valid' }))!;
+		const before = await countIdeas(a);
+
+		for (const title of ['', '   ', 'x'.repeat(201)]) {
+			await expect(createIdea(a, { title })).rejects.toMatchObject({
+				name: 'ValidationError',
+				field: 'title'
+			});
+			await expect(updateIdea(a, idea.id, { title })).rejects.toBeInstanceOf(ValidationError);
+		}
+		const longBody = 'x'.repeat(20001);
+		await expect(createIdea(a, { title: 'T', body: longBody })).rejects.toMatchObject({
+			field: 'body'
+		});
+		await expect(updateIdea(a, idea.id, { body: longBody })).rejects.toMatchObject({
+			field: 'body'
+		});
+		await expect(
+			updateIdea(a, idea.id, { stage: 'done' as never })
+		).rejects.toMatchObject({ name: 'ValidationError', field: 'stage' });
+
+		expect(await countIdeas(a)).toBe(before);
+		expect(await getIdea(a, idea.id)).toEqual(idea);
+
+		expect((await createIdea(a, { title: '  Trim me  ' }))!.title).toBe('Trim me');
+		expect((await createIdea(a, { title: 'x'.repeat(200) }))!.title).toHaveLength(200);
+		expect((await createIdea(a, { title: 'T', body: 'x'.repeat(20000) }))!.body).toHaveLength(
+			20000
+		);
+	});
+
+	it('counts characters, not UTF-16 units', async () => {
+		const emoji = '\u{1F600}';
+		const ok = (await createIdea(a, { title: emoji.repeat(200) }))!;
+		expect((await getIdea(a, ok.id))?.title).toBe(emoji.repeat(200));
+		await expect(createIdea(a, { title: emoji.repeat(201) })).rejects.toBeInstanceOf(
+			ValidationError
+		);
+	});
+
+	it('rows have no user_id', async () => {
+		const idea = (await createIdea(a, { title: 'I' }))!;
+		const keys = ['body', 'createdAt', 'id', 'projectId', 'stage', 'title', 'updatedAt'];
+		for (const row of [idea, await getIdea(a, idea.id), (await listIdeas(a))[0]]) {
+			expect(Object.keys(row!).sort()).toEqual(keys);
+		}
+		expect(Object.keys((await updateIdea(a, idea.id, { title: 'J' }))!).sort()).toEqual(keys);
+	});
+});

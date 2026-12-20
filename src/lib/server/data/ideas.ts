@@ -1,0 +1,125 @@
+import { and, desc, eq, isNull, type SQL } from 'drizzle-orm';
+import { db } from '#lib/server/db/index.ts';
+import { ideas } from '#lib/server/db/schema.ts';
+import { isStage, type Stage } from '#lib/stages.ts';
+import { ValidationError } from './errors.ts';
+import { getProject } from './projects.ts';
+import { charCount } from './validate.ts';
+
+export type Idea = {
+	id: string;
+	title: string;
+	body: string | null;
+	stage: Stage;
+	projectId: string | null;
+	createdAt: Date;
+	updatedAt: Date;
+};
+
+const MAX_TITLE = 200;
+const MAX_BODY = 20000;
+
+const columns = {
+	id: ideas.id,
+	title: ideas.title,
+	body: ideas.body,
+	stage: ideas.stage,
+	projectId: ideas.projectId,
+	createdAt: ideas.createdAt,
+	updatedAt: ideas.updatedAt
+};
+
+function cleanTitle(raw: string): string {
+	const title = typeof raw === 'string' ? raw.trim() : '';
+	if (!title) throw new ValidationError('title', 'Title is required');
+	if (charCount(title) > MAX_TITLE) {
+		throw new ValidationError('title', `Title must be at most ${MAX_TITLE} characters`);
+	}
+	return title;
+}
+
+function cleanBody(raw: string | null): string | null {
+	if (raw === null) return null;
+	if (typeof raw !== 'string') throw new ValidationError('body', 'Body must be text');
+	if (charCount(raw) > MAX_BODY) {
+		throw new ValidationError('body', `Body must be at most ${MAX_BODY} characters`);
+	}
+	return raw.trim() === '' ? null : raw;
+}
+
+function cleanStage(raw: unknown): Stage {
+	if (!isStage(raw)) throw new ValidationError('stage', 'Invalid stage');
+	return raw;
+}
+
+export async function listIdeas(
+	userId: string,
+	filter: { projectId?: string; inbox?: boolean; stage?: Stage } = {}
+): Promise<Idea[]> {
+	const conditions: SQL[] = [eq(ideas.userId, userId)];
+	if (filter.projectId !== undefined) conditions.push(eq(ideas.projectId, filter.projectId));
+	if (filter.inbox) conditions.push(isNull(ideas.projectId));
+	if (filter.stage !== undefined) conditions.push(eq(ideas.stage, filter.stage));
+	return db
+		.select(columns)
+		.from(ideas)
+		.where(and(...conditions))
+		.orderBy(desc(ideas.createdAt), desc(ideas.id));
+}
+
+export async function getIdea(userId: string, id: string): Promise<Idea | null> {
+	const [row] = await db
+		.select(columns)
+		.from(ideas)
+		.where(and(eq(ideas.id, id), eq(ideas.userId, userId)))
+		.limit(1);
+	return row ?? null;
+}
+
+export async function createIdea(
+	userId: string,
+	input: { title: string; body?: string | null; projectId?: string | null }
+): Promise<Idea | null> {
+	const title = cleanTitle(input.title);
+	const body = input.body === undefined ? null : cleanBody(input.body);
+	const projectId = input.projectId ?? null;
+	if (projectId !== null && !(await getProject(userId, projectId))) return null;
+	const id = crypto.randomUUID();
+	const now = new Date();
+	await db
+		.insert(ideas)
+		.values({ id, userId, title, body, projectId, stage: 'idea', createdAt: now, updatedAt: now });
+	const created = await getIdea(userId, id);
+	if (!created) throw new Error('Failed to create idea');
+	return created;
+}
+
+export async function updateIdea(
+	userId: string,
+	id: string,
+	changes: { title?: string; body?: string | null; stage?: Stage; projectId?: string | null }
+): Promise<Idea | null> {
+	const set: Partial<typeof ideas.$inferInsert> = {};
+	if (changes.title !== undefined) set.title = cleanTitle(changes.title);
+	if (changes.body !== undefined) set.body = cleanBody(changes.body);
+	if (changes.stage !== undefined) set.stage = cleanStage(changes.stage);
+	if (changes.projectId !== undefined) {
+		if (changes.projectId !== null && !(await getProject(userId, changes.projectId))) {
+			return null;
+		}
+		set.projectId = changes.projectId;
+	}
+	if (Object.keys(set).length === 0) return getIdea(userId, id);
+	await db
+		.update(ideas)
+		.set({ ...set, updatedAt: new Date() })
+		.where(and(eq(ideas.id, id), eq(ideas.userId, userId)));
+	return getIdea(userId, id);
+}
+
+export async function deleteIdea(userId: string, id: string): Promise<boolean> {
+	const [result] = await db
+		.delete(ideas)
+		.where(and(eq(ideas.id, id), eq(ideas.userId, userId)));
+	return result.affectedRows > 0;
+}
