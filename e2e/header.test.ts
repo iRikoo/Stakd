@@ -14,12 +14,15 @@ test('the brand and nav stay put on every page', async ({ page }) => {
 	for (const path of ['/app', '/app/list', '/app/inbox', '/app/projects']) {
 		await page.goto(path);
 		await page.waitForLoadState('networkidle');
-		const brand = page.getByRole('link', { name: 'Notes Tracker' });
+		const brand = page.getByRole('link', { name: 'StackNote' });
 		xs.push((await brand.boundingBox())!.x);
 		const board = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Board' });
 		navXs.push((await board.boundingBox())!.x);
 	}
 	expect(new Set(xs).size).toBe(1);
+	// The brand sits at the far left of the viewport (px-5 = 20px).
+	expect(xs[0]).toBeGreaterThanOrEqual(18);
+	expect(xs[0]).toBeLessThanOrEqual(22);
 	expect(new Set(navXs).size).toBe(1);
 });
 

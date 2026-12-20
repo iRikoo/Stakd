@@ -15,10 +15,10 @@
 </script>
 
 <svelte:head>
-	<title>Inbox · Notes Tracker</title>
+	<title>Inbox · StackNote</title>
 </svelte:head>
 
-<PageHeader title="Inbox" subtitle="Ideas not in a project yet." q={data.q} />
+<PageHeader title="Inbox" subtitle="Ideas not in a project yet." />
 
 <QuickAdd action={actionHref(page.url, 'create')} error={createError} />
 

@@ -18,12 +18,12 @@
 </script>
 
 <svelte:head>
-	<title>{data.project.name} · Notes Tracker</title>
+	<title>{data.project.name} · StackNote</title>
 </svelte:head>
 
 <a class="text-secondary text-sm" href="/app/projects">Back to projects</a>
 <div class="mt-3">
-	<PageHeader title={data.project.name} q={data.q} />
+	<PageHeader title={data.project.name} />
 </div>
 
 <form

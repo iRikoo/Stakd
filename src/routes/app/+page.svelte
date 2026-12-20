@@ -15,10 +15,10 @@
 </script>
 
 <svelte:head>
-	<title>Board · Notes Tracker</title>
+	<title>Board · StackNote</title>
 </svelte:head>
 
-<PageHeader title="Board" subtitle={boardSummary(data.ideas)} q={data.q} testId="board-summary" />
+<PageHeader title="Board" subtitle={boardSummary(data.ideas)} testId="board-summary" />
 
 <div class="mb-6">
 	<QuickAdd action={actionHref(page.url, 'create')} error={createError} />

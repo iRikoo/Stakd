@@ -5,6 +5,7 @@
 	import { page } from '$app/state';
 	import { authClient } from '#lib/auth-client.ts';
 	import type { Theme } from '#lib/theme.ts';
+	import SearchBox from './SearchBox.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 
 	let {
@@ -16,6 +17,7 @@
 	let busy = $state(false);
 	let ready = $state(false);
 	let signOutError = $state(false);
+	let searchOpen = $state(false);
 
 	onMount(() => (ready = true));
 
@@ -58,16 +60,16 @@
 
 <div class="bg-base-100 text-base-content min-h-screen overflow-x-clip text-[17px] leading-[1.47]">
 	<header class="border-base-300 border-b">
-		<div class="mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
-			<a class="rounded-lg text-sm font-semibold tracking-tight" href="/app">Notes Tracker</a>
+		<div class="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2">
+			<a class="rounded-lg text-sm font-semibold tracking-tight" href="/app">StackNote</a>
 			<nav
-				class="order-last -my-1 flex w-full items-center gap-1 overflow-x-auto py-1 text-sm sm:order-none sm:w-auto"
+				class="order-last flex w-full items-center gap-1 overflow-x-auto text-sm sm:order-none sm:w-auto"
 				aria-label="Main"
 			>
 				{#each links as link (link.href)}
 					<a
-						class="relative inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 whitespace-nowrap sm:px-3 transition-colors {link.active
-							? 'text-base-content font-semibold after:bg-primary after:absolute after:inset-x-2.5 after:bottom-0 sm:after:inset-x-3 after:h-0.5 after:rounded-full'
+						class="relative inline-flex h-8 items-center gap-2 rounded-lg px-2 whitespace-nowrap sm:px-3 transition-colors {link.active
+							? 'text-base-content font-semibold after:bg-primary after:absolute after:inset-x-2 after:bottom-0 sm:after:inset-x-3 after:h-0.5 after:rounded-full'
 							: 'text-secondary hover:bg-base-200 hover:text-base-content'}"
 						href={link.href}
 						aria-current={link.active ? 'page' : undefined}
@@ -77,7 +79,7 @@
 							class="size-4 shrink-0"
 							fill="none"
 							stroke="currentColor"
-							stroke-width="2"
+							stroke-width="1.5"
 							stroke-linecap="round"
 							stroke-linejoin="round"
 							aria-hidden="true"
@@ -100,7 +102,34 @@
 					</a>
 				{/each}
 			</nav>
-			<div class="ml-auto flex items-center gap-3">
+			<!-- Below sm the group dissolves into the header row, so the search can take its own row. -->
+			<div class="contents items-center gap-3 sm:ml-auto sm:flex">
+				<SearchBox open={searchOpen} />
+				<a
+					class="btn btn-sm btn-circle btn-ghost ml-auto sm:hidden"
+					href="#nav-search"
+					role="button"
+					aria-label="Search"
+					aria-expanded={searchOpen}
+					aria-controls="nav-search"
+					onclick={(e) => {
+						e.preventDefault();
+						searchOpen = !searchOpen;
+					}}
+				>
+					<svg
+						viewBox="0 0 24 24"
+						class="size-4"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						aria-hidden="true"
+					>
+						<circle cx="11" cy="11" r="7" />
+						<path d="m20 20-3.5-3.5" />
+					</svg>
+				</a>
 				<ThemeToggle stored={theme} />
 				<span class="text-secondary hidden max-w-[10rem] truncate text-sm sm:inline">{userName}</span>
 				<button
@@ -112,7 +141,7 @@
 			</div>
 		</div>
 		{#if signOutError}
-			<p role="alert" class="text-error mx-auto max-w-[1100px] px-5 pb-2 text-sm">
+			<p role="alert" class="text-error px-5 pb-2 text-sm">
 				Couldn't sign out. Try again.
 			</p>
 		{/if}
