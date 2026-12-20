@@ -1,9 +1,9 @@
 export class ValidationError extends Error {
-  field: string;
+	field: string;
 
-  constructor(field: string, message: string) {
-    super(message);
-    this.name = "ValidationError";
-    this.field = field;
-  }
+	constructor(field: string, message: string) {
+		super(message);
+		this.name = 'ValidationError';
+		this.field = field;
+	}
 }

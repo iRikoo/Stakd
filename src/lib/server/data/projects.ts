@@ -1,99 +1,83 @@
-import { and, asc, eq } from "drizzle-orm";
-import { db } from "#lib/server/db/index.ts";
-import { ideas, projects } from "#lib/server/db/schema.ts";
-import { ValidationError } from "./errors.ts";
+import { and, asc, eq } from 'drizzle-orm';
+import { db } from '#lib/server/db/index.ts';
+import { ideas, projects } from '#lib/server/db/schema.ts';
+import { ValidationError } from './errors.ts';
+import { charCount } from './validate.ts';
 
-export type Project = {
-  id: string;
-  name: string;
-  createdAt: Date;
-  updatedAt: Date;
-};
+export type Project = { id: string; name: string; createdAt: Date; updatedAt: Date };
 
 const MAX_NAME = 100;
 
 const columns = {
-  id: projects.id,
-  name: projects.name,
-  createdAt: projects.createdAt,
-  updatedAt: projects.updatedAt,
+	id: projects.id,
+	name: projects.name,
+	createdAt: projects.createdAt,
+	updatedAt: projects.updatedAt
 };
 
 function cleanName(raw: string): string {
-  const name = raw.trim();
-  if (!name) throw new ValidationError("name", "Name is required");
-  if (name.length > MAX_NAME) {
-    throw new ValidationError(
-      "name",
-      `Name must be at most ${MAX_NAME} characters`,
-    );
-  }
-  return name;
+	const name = raw.trim();
+	if (!name) throw new ValidationError('name', 'Name is required');
+	if (charCount(name) > MAX_NAME) {
+		throw new ValidationError('name', `Name must be at most ${MAX_NAME} characters`);
+	}
+	return name;
 }
 
 export async function listProjects(userId: string): Promise<Project[]> {
-  return db
-    .select(columns)
-    .from(projects)
-    .where(eq(projects.userId, userId))
-    .orderBy(asc(projects.name));
+	return db
+		.select(columns)
+		.from(projects)
+		.where(eq(projects.userId, userId))
+		.orderBy(asc(projects.name));
 }
 
-export async function getProject(
-  userId: string,
-  id: string,
-): Promise<Project | null> {
-  const [row] = await db
-    .select(columns)
-    .from(projects)
-    .where(and(eq(projects.id, id), eq(projects.userId, userId)))
-    .limit(1);
-  return row ?? null;
+export async function getProject(userId: string, id: string): Promise<Project | null> {
+	const [row] = await db
+		.select(columns)
+		.from(projects)
+		.where(and(eq(projects.id, id), eq(projects.userId, userId)))
+		.limit(1);
+	return row ?? null;
 }
 
-export async function createProject(
-  userId: string,
-  input: { name: string },
-): Promise<Project> {
-  const name = cleanName(input.name);
-  const id = crypto.randomUUID();
-  await db.insert(projects).values({ id, userId, name });
-  const created = await getProject(userId, id);
-  if (!created) throw new Error("Failed to create project");
-  return created;
+export async function createProject(userId: string, input: { name: string }): Promise<Project> {
+	const name = cleanName(input.name);
+	const id = crypto.randomUUID();
+	await db.insert(projects).values({ id, userId, name });
+	const created = await getProject(userId, id);
+	if (!created) throw new Error('Failed to create project');
+	return created;
 }
 
 export async function renameProject(
-  userId: string,
-  id: string,
-  name: string,
+	userId: string,
+	id: string,
+	name: string
 ): Promise<Project | null> {
-  const clean = cleanName(name);
-  await db
-    .update(projects)
-    .set({ name: clean, updatedAt: new Date() })
-    .where(and(eq(projects.id, id), eq(projects.userId, userId)));
-  return getProject(userId, id);
+	const clean = cleanName(name);
+	await db
+		.update(projects)
+		.set({ name: clean, updatedAt: new Date() })
+		.where(and(eq(projects.id, id), eq(projects.userId, userId)));
+	return getProject(userId, id);
 }
 
-export async function deleteProject(
-  userId: string,
-  id: string,
-): Promise<boolean> {
-  return db.transaction(async (tx) => {
-    const [owned] = await tx
-      .select({ id: projects.id })
-      .from(projects)
-      .where(and(eq(projects.id, id), eq(projects.userId, userId)))
-      .limit(1);
-    if (!owned) return false;
-    await tx
-      .update(ideas)
-      .set({ projectId: null, updatedAt: new Date() })
-      .where(and(eq(ideas.userId, userId), eq(ideas.projectId, id)));
-    const [result] = await tx
-      .delete(projects)
-      .where(and(eq(projects.id, id), eq(projects.userId, userId)));
-    return result.affectedRows > 0;
-  });
+export async function deleteProject(userId: string, id: string): Promise<boolean> {
+	return db.transaction(async (tx) => {
+		const [owned] = await tx
+			.select({ id: projects.id })
+			.from(projects)
+			.where(and(eq(projects.id, id), eq(projects.userId, userId)))
+			.limit(1);
+		if (!owned) return false;
+		await tx
+			.update(ideas)
+			.set({ projectId: null, updatedAt: new Date() })
+			.where(and(eq(ideas.userId, userId), eq(ideas.projectId, id)));
+		const [result] = await tx
+			.delete(projects)
+			.where(and(eq(projects.id, id), eq(projects.userId, userId)));
+		return result.affectedRows > 0;
+	});
 }
