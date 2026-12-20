@@ -26,3 +26,10 @@ export function themeRedirect(referer: string | null, origin: string): string {
 	if (!url.pathname.startsWith('/') || url.pathname.startsWith('//')) return fallback;
 	return url.pathname + url.search;
 }
+
+const HTML_OPEN = '<html lang="en"%app.theme%>';
+
+/** Fills the theme placeholder on the `<html>` tag only, so text elsewhere is never rewritten. */
+export function injectTheme(html: string, attr: string): string {
+	return html.replace(HTML_OPEN, `<html lang="en"${attr}>`);
+}

@@ -5,7 +5,7 @@ import { auth } from '#lib/server/auth.ts';
 import { loginRedirectPath } from '#lib/login-redirect.ts';
 import { safeRedirect } from '#lib/safe-redirect.ts';
 import { sequence } from '@sveltejs/kit/hooks';
-import { THEME_COOKIE, parseTheme, themeAttr } from '#lib/theme.ts';
+import { THEME_COOKIE, injectTheme, parseTheme, themeAttr } from '#lib/theme.ts';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 
 const handleBetterAuth: Handle = async ({ event, resolve }) => {
@@ -46,7 +46,7 @@ const handleBetterAuth: Handle = async ({ event, resolve }) => {
 const handleTheme: Handle = ({ event, resolve }) => {
 	const attr = themeAttr(parseTheme(event.cookies.get(THEME_COOKIE)));
 	return resolve(event, {
-		transformPageChunk: ({ html }) => html.replace('%app.theme%', attr)
+		transformPageChunk: ({ html }) => injectTheme(html, attr)
 	});
 };
 

@@ -49,3 +49,20 @@ test('native post', async ({ page, request, baseURL }) => {
 	// SvelteKit's CSRF origin check is off under the dev server, so a cross-origin 403 can't be
 	// asserted here; /theme is a plain +server.ts POST and keeps the check in production.
 });
+
+test('a title containing the placeholder is not rewritten', async ({ page }) => {
+	await signUp(page, { name: 'Placeholder', email: uniqueEmail(), password });
+	await page.goto('/app');
+	await page.waitForLoadState('networkidle');
+	const input = page.getByPlaceholder('Add an idea…');
+	await input.fill('%app.theme%');
+	await input.press('Enter');
+	const link = page.getByRole('link', { name: '%app.theme%' });
+	await expect(link).toBeVisible();
+	await link.click();
+	await expect(page).toHaveURL(/\/app\/ideas\/[\w-]+$/);
+	await page.waitForLoadState('networkidle');
+	const res = await page.request.get(page.url());
+	expect(await res.text()).toContain('value="%app.theme%"');
+	await expect(page.getByLabel('Title')).toHaveValue('%app.theme%');
+});

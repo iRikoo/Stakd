@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseTheme, themeAttr, themeRedirect } from './theme.ts';
+import { injectTheme, parseTheme, themeAttr, themeRedirect } from './theme.ts';
 
 describe('parseTheme', () => {
 	it('accepts light and dark', () => {
@@ -33,5 +33,19 @@ describe('themeRedirect', () => {
 		expect(themeRedirect('not a url', origin)).toBe('/app');
 		expect(themeRedirect('http://localhost:5173//evil.com', origin)).toBe('/app');
 		expect(themeRedirect('http://localhost:5173//evil.com/x?a=1', origin)).toBe('/app');
+		expect(themeRedirect('http://localhost:5173/\\evil.com', origin)).toBe('/app');
+	});
+});
+
+describe('injectTheme', () => {
+	it('fills the placeholder on the html tag', () => {
+		expect(injectTheme('<html lang="en"%app.theme%><head>', ' data-theme="notes-dark"')).toBe(
+			'<html lang="en" data-theme="notes-dark"><head>'
+		);
+		expect(injectTheme('<html lang="en"%app.theme%>', '')).toBe('<html lang="en">');
+	});
+	it('leaves a chunk without the html tag alone, even if user text has the placeholder', () => {
+		const chunk = '<input value="%app.theme%">';
+		expect(injectTheme(chunk, ' data-theme="notes-dark"')).toBe(chunk);
 	});
 });
