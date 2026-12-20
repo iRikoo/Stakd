@@ -1,4 +1,4 @@
-import { and, desc, eq, isNull, type SQL } from 'drizzle-orm';
+import { and, count, desc, eq, isNotNull, isNull, type SQL } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.ts';
 import { ideas } from '#lib/server/db/schema.ts';
 import { isStage, type Stage } from '#lib/stages.ts';
@@ -144,4 +144,16 @@ export async function deleteIdea(userId: string, id: string): Promise<boolean> {
 		.delete(ideas)
 		.where(and(eq(ideas.id, id), eq(ideas.userId, userId)));
 	return result.affectedRows > 0;
+}
+
+/** Idea counts per project for one user. Projects without ideas, and the Inbox, are not listed. */
+export async function countIdeasByProject(userId: string): Promise<Record<string, number>> {
+	const rows = await db
+		.select({ projectId: ideas.projectId, n: count() })
+		.from(ideas)
+		.where(and(eq(ideas.userId, userId), isNotNull(ideas.projectId)))
+		.groupBy(ideas.projectId);
+	const out: Record<string, number> = {};
+	for (const r of rows) if (r.projectId) out[r.projectId] = Number(r.n);
+	return out;
 }

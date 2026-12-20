@@ -1,17 +1,12 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
-import { seedProject } from './seed';
+import { createProjectUi } from './ui';
 
 const password = 'correct-horse-battery';
 
 test.beforeEach(async ({ context }) => {
 	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
 });
-
-async function userId(page: Page): Promise<string> {
-	const res = await page.request.get('/api/auth/get-session');
-	return (await res.json()).user.id;
-}
 
 async function start(page: Page, title = 'Original title') {
 	await signUp(page, { name: 'Editor', email: uniqueEmail(), password });
@@ -30,8 +25,8 @@ async function start(page: Page, title = 'Original title') {
 
 test('edit and save', async ({ page }) => {
 	const url = await start(page);
-	const project = await seedProject(await userId(page), 'Garden');
-	await page.reload();
+	const project = await createProjectUi(page, 'Garden');
+	await page.goto(url);
 	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Title').fill('New title');
 	await page.getByLabel('Note').fill('Some note');
@@ -47,9 +42,9 @@ test('edit and save', async ({ page }) => {
 });
 
 test('move to inbox', async ({ page }) => {
-	await start(page);
-	const project = await seedProject(await userId(page), 'Garden');
-	await page.reload();
+	const url = await start(page);
+	const project = await createProjectUi(page, 'Garden');
+	await page.goto(url);
 	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Project').selectOption(project);
 	await page.getByRole('button', { name: 'Save changes' }).click();
@@ -92,6 +87,11 @@ test.describe('no JS', () => {
 		await input.fill('Plain one');
 		await input.press('Enter');
 		await page.getByRole('link', { name: 'Plain one' }).click();
+		await page.getByLabel('Title').fill('   ');
+		await page.getByLabel('Note').fill('keep my note');
+		await page.getByRole('button', { name: 'Save changes' }).click();
+		await expect(page.getByRole('alert').filter({ hasText: 'Enter a title.' })).toBeVisible();
+		await expect(page.getByLabel('Note')).toHaveValue('keep my note');
 		await page.getByLabel('Title').fill('Plain two');
 		await page.getByRole('button', { name: 'Save changes' }).click();
 		await expect(page.getByLabel('Title')).toHaveValue('Plain two');
@@ -135,6 +135,28 @@ test('foreign id', async ({ page, browser }) => {
 	await page.goto(url);
 	await expect(page.getByLabel('Title')).toHaveValue('Private idea');
 	await expect(page.getByLabel('Stage')).toHaveValue('idea');
+});
+
+test('foreign project id', async ({ page, browser }) => {
+	const url = await start(page);
+	const origin = new URL(url).origin;
+	const ctxB = await browser.newContext({
+		baseURL: origin,
+		extraHTTPHeaders: { 'x-forwarded-for': uniqueClientIp() }
+	});
+	const b = await ctxB.newPage();
+	await signUp(b, { name: 'Other', email: uniqueEmail(), password });
+	const foreign = await createProjectUi(b, 'Theirs');
+	await ctxB.close();
+	const res = await page.request.post(`${url}?/save`, {
+		headers: { origin, 'x-sveltekit-action': 'true' },
+		form: { title: 'Changed', body: '', projectId: foreign, stage: 'idea' }
+	});
+	expect(res.status()).toBe(400);
+	expect(await res.text()).toContain('projectId');
+	await page.goto(url);
+	await expect(page.getByLabel('Title')).toHaveValue('Original title');
+	await expect(page.getByLabel('Project')).toHaveValue('inbox');
 });
 
 test('bogus stage', async ({ page }) => {

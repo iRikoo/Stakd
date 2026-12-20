@@ -8,6 +8,16 @@
 
 	let saving = $state(false);
 	const err = $derived(form?.action === 'save' && 'message' in form ? form : null);
+	const v = $derived(
+		err && 'values' in err && err.values
+			? err.values
+			: {
+					title: data.idea.title,
+					body: data.idea.body ?? '',
+					projectId: data.idea.projectId ?? 'inbox',
+					stage: data.idea.stage as string
+				}
+	);
 	const saved = $derived(
 		(form?.action === 'save' && 'ok' in form && form.ok) || page.url.searchParams.has('saved')
 	);
@@ -40,7 +50,7 @@
 			name="title"
 			type="text"
 			class="input bg-base-200 h-12 w-full rounded-full border-0 px-5"
-			value={data.idea.title}
+			value={v.title}
 			maxlength="200"
 			aria-invalid={err?.field === 'title' ? 'true' : undefined}
 		/>
@@ -55,7 +65,7 @@
 			name="body"
 			rows="6"
 			class="textarea bg-base-200 w-full rounded-2xl border-0 px-5 py-3"
-			aria-invalid={err?.field === 'body' ? 'true' : undefined}>{data.idea.body ?? ''}</textarea
+			aria-invalid={err?.field === 'body' ? 'true' : undefined}>{v.body}</textarea
 		>
 		{#if err?.field === 'body'}
 			<p role="alert" class="text-error mt-2 px-5 text-sm">{err.message}</p>
@@ -69,9 +79,9 @@
 				name="projectId"
 				class="select bg-base-200 h-12 w-full rounded-full border-0 px-5"
 			>
-				<option value="inbox" selected={data.idea.projectId === null}>Inbox</option>
+				<option value="inbox" selected={v.projectId === 'inbox'}>Inbox</option>
 				{#each data.projects as p (p.id)}
-					<option value={p.id} selected={p.id === data.idea.projectId}>{p.name}</option>
+					<option value={p.id} selected={p.id === v.projectId}>{p.name}</option>
 				{/each}
 			</select>
 			{#if err?.field === 'projectId'}
@@ -86,7 +96,7 @@
 				class="select bg-base-200 h-12 w-full rounded-full border-0 px-5"
 			>
 				{#each STAGES as s (s)}
-					<option value={s} selected={s === data.idea.stage}>{STAGE_LABELS[s]}</option>
+					<option value={s} selected={s === v.stage}>{STAGE_LABELS[s]}</option>
 				{/each}
 			</select>
 			{#if err?.field === 'stage'}

@@ -5,7 +5,7 @@ import {
 	isEnhanced,
 	optionalProjectId,
 	requireUserId,
-	scopedError,
+	actionError,
 	stageFrom,
 	str
 } from '#lib/server/forms.ts';
@@ -23,25 +23,26 @@ export const actions: Actions = {
 		if (!(await getIdea(userId, params.id))) error(404);
 		const form = await request.formData();
 		const title = str(form, 'title');
-		if (title.trim() === '') {
-			return fail(400, { action: 'save', field: 'title', message: 'Enter a title.' });
-		}
+		const values = {
+			title,
+			body: str(form, 'body'),
+			projectId: str(form, 'projectId') || 'inbox',
+			stage: str(form, 'stage')
+		};
+		const failed = (field: string, message: string) =>
+			fail(400, { action: 'save', field, message, values });
+		if (title.trim() === '') return failed('title', 'Enter a title.');
 		try {
 			const updated = await updateIdea(userId, params.id, {
 				title,
-				body: str(form, 'body'),
+				body: values.body,
 				projectId: optionalProjectId(form),
 				stage: stageFrom(form)
 			});
-			if (!updated) {
-				return fail(400, {
-					action: 'save',
-					field: 'projectId',
-					message: "That project doesn't exist."
-				});
-			}
+			if (!updated) return failed('projectId', "That project doesn't exist.");
 		} catch (e) {
-			return scopedError(e, 'save');
+			const r = actionError(e);
+			return failed(r.data.field, r.data.message);
 		}
 		if (!isEnhanced(request)) redirect(303, `/app/ideas/${params.id}?saved`);
 		return { action: 'save', ok: true };

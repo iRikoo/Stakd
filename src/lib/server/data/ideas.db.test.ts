@@ -7,6 +7,7 @@ import { createTestUser, deleteTestUser } from '#lib/server/test/users.ts';
 import {
 	ValidationError,
 	createIdea,
+	countIdeasByProject,
 	createProject,
 	deleteIdea,
 	deleteProject,
@@ -240,5 +241,21 @@ describe('ideas data module', () => {
 		await new Promise((r) => setTimeout(r, 5));
 		const p2 = await createProject(a, { name: 'P2' });
 		expect(p1.createdAt.getTime()).not.toBe(p2.createdAt.getTime());
+	});
+});
+
+describe('countIdeasByProject', () => {
+	it('counts only the caller\'s ideas per project', async () => {
+		const p1 = await createProject(a, { name: 'P1' });
+		const p2 = await createProject(a, { name: 'P2' });
+		const pb = await createProject(b, { name: 'PB' });
+		await createIdea(a, { title: 'x', projectId: p1.id });
+		await createIdea(a, { title: 'y', projectId: p1.id });
+		await createIdea(a, { title: 'inbox' });
+		await createIdea(b, { title: 'b1', projectId: pb.id });
+		const counts = await countIdeasByProject(a);
+		expect(counts).toEqual({ [p1.id]: 2 });
+		expect(counts[p2.id]).toBeUndefined();
+		expect(await countIdeasByProject(b)).toEqual({ [pb.id]: 1 });
 	});
 });

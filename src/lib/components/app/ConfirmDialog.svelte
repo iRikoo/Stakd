@@ -59,7 +59,10 @@
 {/snippet}
 
 {#snippet dialogCancel()}
-	<button class="btn rounded-full px-6" type="button" onclick={() => dialog?.close()}>Cancel</button>
+	<!-- svelte-ignore a11y_autofocus -->
+	<button class="btn rounded-full px-6" type="button" autofocus onclick={() => dialog?.close()}
+		>Cancel</button
+	>
 {/snippet}
 
 {#if inlineConfirm}
