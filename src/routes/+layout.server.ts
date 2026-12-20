@@ -1,10 +1,7 @@
 import type { LayoutServerLoad } from './$types';
-import type { PublicUser } from '#lib/types.ts';
+import type { NavUser } from '#lib/types.ts';
 
 export const load: LayoutServerLoad = async ({ locals }) => {
-	const u = locals.user;
-	const user: PublicUser | null = u
-		? { name: u.name, email: u.email, image: u.image ?? null }
-		: null;
+	const user: NavUser | null = locals.user ? { name: locals.user.name } : null;
 	return { user };
 };

@@ -62,10 +62,10 @@ test('duplicate email', async ({ page }) => {
 
 test('redirectTo returns', async ({ page }) => {
 	const user = await existingUser(page);
-	await page.goto('/app/x');
-	await expect(page).toHaveURL(/\/login\?redirectTo=%2Fapp%2Fx$/);
+	await page.goto('/app?x=1');
+	await expect(page).toHaveURL(/\/login\?redirectTo=%2Fapp%3Fx%3D1$/);
 	await signInWith(page, user.email, password);
-	await expect(page).toHaveURL('http://localhost:5173/app/x');
+	await expect(page).toHaveURL('http://localhost:5173/app?x=1');
 });
 
 for (const hostile of ['//evil.example', 'https://evil.example']) {

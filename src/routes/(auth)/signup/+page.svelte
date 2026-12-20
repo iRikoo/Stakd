@@ -62,6 +62,7 @@
 				type="text"
 				name="name"
 				autocomplete="name"
+				maxlength="255"
 				required
 				bind:value={name}
 			/>

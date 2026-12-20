@@ -2,6 +2,8 @@ import { redirect } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { building } from '$app/env';
 import { auth } from '#lib/server/auth.ts';
+import { loginRedirectPath } from '#lib/login-redirect.ts';
+import { safeRedirect } from '#lib/safe-redirect.ts';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 
 const handleBetterAuth: Handle = async ({ event, resolve }) => {
@@ -12,13 +14,15 @@ const handleBetterAuth: Handle = async ({ event, resolve }) => {
 		event.locals.user = session.user;
 	}
 
-	const { pathname, search } = event.url;
-	const isApp = pathname === '/app' || pathname.startsWith('/app/');
+	// Guard on the matched route, not the raw path: SvelteKit routes on the decoded
+	// path, so `/%61pp` must be treated like `/app`. Unmatched routes have no id.
+	const id = event.route.id;
+	const isApp = id === '/app' || !!id?.startsWith('/app/');
 	if (isApp && !session) {
-		redirect(303, `/login?redirectTo=${encodeURIComponent(pathname + search)}`);
+		redirect(303, loginRedirectPath(event.url));
 	}
-	if ((pathname === '/login' || pathname === '/signup') && session) {
-		redirect(303, '/app');
+	if ((id === '/(auth)/login' || id === '/(auth)/signup') && session) {
+		redirect(303, safeRedirect(event.url.searchParams.get('redirectTo')));
 	}
 
 	return svelteKitHandler({ event, resolve, auth, building });

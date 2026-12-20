@@ -9,11 +9,11 @@ export const variables = defineEnvVars({
 		description: 'Secret used to sign tokens. For production use 32 characters generated with high entropy. See [Better Auth installation](https://www.better-auth.com/docs/installation).'
 	},
 	GOOGLE_CLIENT_ID: {
-		schema: (value) => value || undefined,
+		schema: (value) => value?.trim() || undefined,
 		description: 'Google OAuth client ID. Google sign-in is enabled only when both Google vars are set.'
 	},
 	GOOGLE_CLIENT_SECRET: {
-		schema: (value) => value || undefined,
+		schema: (value) => value?.trim() || undefined,
 		description: 'Google OAuth client secret.'
 	}
 });
