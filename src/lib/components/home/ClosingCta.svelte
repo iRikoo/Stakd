@@ -3,6 +3,6 @@
 		Your next idea is waiting.
 	</h2>
 	<div class="mt-8 flex justify-center">
-		<a class="btn btn-primary btn-lg px-7 text-[17px]" href="/demo/better-auth/login">Sign in to start</a>
+		<a class="btn btn-primary btn-lg px-7 text-[17px]" href="/login">Sign in to start</a>
 	</div>
 </section>

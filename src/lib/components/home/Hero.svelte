@@ -16,13 +16,13 @@
 		class="rise mt-9 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
 		style="animation-delay:.22s"
 	>
-		<a class="btn btn-primary btn-lg px-7 text-[17px]" href="/demo/better-auth/login">Get started</a>
+		<a class="btn btn-primary btn-lg px-7 text-[17px]" href="/signup">Get started</a>
 		<a class="btn btn-ghost btn-lg text-primary px-7 text-[17px]" href="#how-it-works"
 			>See how it works</a
 		>
 	</div>
 	<p class="rise text-secondary mt-4 text-sm" style="animation-delay:.3s">
-		Sign in with Google, or with email and a password once your address is verified.
+		Sign in with Google, or with email and a password.
 	</p>
 </section>
 

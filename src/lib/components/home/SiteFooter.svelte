@@ -3,7 +3,7 @@
 		<span>Notes Tracker. A private space for your project ideas.</span>
 		<span class="flex gap-4">
 			<span>Privacy</span>
-			<a class="hover:text-base-content rounded" href="/demo/better-auth/login">Sign in</a>
+			<a class="hover:text-base-content rounded" href="/login">Sign in</a>
 		</span>
 	</div>
 </footer>
