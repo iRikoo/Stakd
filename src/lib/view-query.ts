@@ -1,0 +1,34 @@
+import type { IdeaFilter } from '#lib/server/data/index.ts';
+import { isStage, type Stage } from '#lib/stages.ts';
+
+export const MAX_Q = 200;
+
+export type ViewQuery = {
+	q: string;
+	project: '' | 'inbox' | string;
+	stage: '' | Stage;
+	sort: 'created' | 'updated';
+};
+
+/** Reads the view state from the URL; anything unknown falls back to the default. */
+export function parseViewQuery(url: URL, projectIds: readonly string[]): ViewQuery {
+	const p = url.searchParams;
+	const project = p.get('project') ?? '';
+	const stage = p.get('stage') ?? '';
+	return {
+		q: (p.get('q') ?? '').trim().slice(0, MAX_Q),
+		project: project === 'inbox' || projectIds.includes(project) ? project : '',
+		stage: isStage(stage) ? stage : '',
+		sort: p.get('sort') === 'updated' ? 'updated' : 'created'
+	};
+}
+
+export function toFilter(v: ViewQuery): IdeaFilter {
+	const f: IdeaFilter = {};
+	if (v.q) f.q = v.q;
+	if (v.project === 'inbox') f.inbox = true;
+	else if (v.project) f.projectId = v.project;
+	if (v.stage) f.stage = v.stage;
+	if (v.sort === 'updated') f.sort = 'updated';
+	return f;
+}

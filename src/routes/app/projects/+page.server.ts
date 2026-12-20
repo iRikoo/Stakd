@@ -1,8 +1,7 @@
-import { redirect } from '@sveltejs/kit';
+import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { countIdeasByProject, createProject, listProjects } from '#lib/server/data/index.ts';
 import { isEnhanced, requireUserId, scopedError, str } from '#lib/server/forms.ts';
-import { fail } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const userId = requireUserId(locals);
