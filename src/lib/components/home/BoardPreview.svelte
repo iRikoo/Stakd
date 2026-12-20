@@ -74,13 +74,13 @@
 		box-shadow: 0 0 0 1.5px var(--color-primary);
 	}
 	/* Before the board is seen (JS only), the card waits in Planned's empty slot. */
-	.window[data-pending] .moving {
+	.window:global([data-pending]) .moving {
 		transform: translateX(calc(-100% - 12px));
 	}
-	.window[data-inview] .moving {
+	.window:global([data-inview]) .moving {
 		animation: glide 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
 	}
-	.window[data-inview] .slot {
+	.window:global([data-inview]) .slot {
 		animation: fade 0.4s ease-out 1.2s both;
 	}
 	@keyframes glide {
@@ -112,8 +112,8 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.note,
-		.window[data-inview] .moving,
-		.window[data-inview] .slot {
+		.window:global([data-inview]) .moving,
+		.window:global([data-inview]) .slot {
 			animation: none;
 			transition: none;
 		}

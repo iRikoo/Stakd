@@ -127,35 +127,35 @@
 		}
 	}
 	/* Tiles rise in one after another when the grid scrolls into view. */
-	.tiles[data-pending] .tile {
+	.tiles:global([data-pending]) .tile {
 		opacity: 0;
 		transform: translateY(16px);
 	}
-	.tiles[data-inview] .tile {
+	.tiles:global([data-inview]) .tile {
 		animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 		animation-delay: calc(var(--i) * 60ms);
 	}
 	/* The stage track fills left to right, the quick-add text types itself in. */
-	.tiles[data-inview] .track :global(i) {
+	.tiles:global([data-inview]) .track :global(i) {
 		animation: fill 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 		transform-origin: left;
 	}
-	.tiles[data-inview] .track :global(i:nth-child(2)) {
+	.tiles:global([data-inview]) .track :global(i:nth-child(2)) {
 		animation-delay: 0.36s;
 	}
-	.tiles[data-inview] .track :global(i:nth-child(3)) {
+	.tiles:global([data-inview]) .track :global(i:nth-child(3)) {
 		animation-delay: 0.42s;
 	}
-	.tiles[data-inview] .track :global(i:nth-child(4)) {
+	.tiles:global([data-inview]) .track :global(i:nth-child(4)) {
 		animation-delay: 0.48s;
 	}
-	.tiles[data-inview] .track :global(i:nth-child(5)) {
+	.tiles:global([data-inview]) .track :global(i:nth-child(5)) {
 		animation-delay: 0.54s;
 	}
-	.tiles[data-inview] .track :global(i:nth-child(6)) {
+	.tiles:global([data-inview]) .track :global(i:nth-child(6)) {
 		animation-delay: 0.6s;
 	}
-	.tiles[data-inview] .track :global(i:first-child) {
+	.tiles:global([data-inview]) .track :global(i:first-child) {
 		animation-delay: 0.3s;
 	}
 	.typed {
@@ -164,7 +164,7 @@
 		border-right: 1.5px solid var(--color-primary);
 		padding-right: 2px;
 	}
-	.tiles[data-inview] .typed {
+	.tiles:global([data-inview]) .typed {
 		animation: type 1.1s steps(21, end) 0.4s both;
 	}
 	@keyframes rise {
@@ -195,9 +195,9 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.tile,
-		.tiles[data-inview] .tile,
-		.tiles[data-inview] .track :global(i),
-		.tiles[data-inview] .typed {
+		.tiles:global([data-inview]) .tile,
+		.tiles:global([data-inview]) .track :global(i),
+		.tiles:global([data-inview]) .typed {
 			animation: none;
 			transition: none;
 			opacity: 1;
