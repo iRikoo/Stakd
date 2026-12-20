@@ -32,3 +32,14 @@ export function toFilter(v: ViewQuery): IdeaFilter {
 	if (v.sort === 'updated') f.sort = 'updated';
 	return f;
 }
+
+/**
+ * The form action URL for `name` that keeps the page's current query string, so a native
+ * (no-JS) post can send the browser back to the same filtered or searched view.
+ */
+export function actionHref(url: { search: string }, name: string): string {
+	const params = new URLSearchParams(url.search);
+	for (const key of [...params.keys()]) if (key.startsWith('/')) params.delete(key);
+	const qs = params.toString();
+	return `?/${name}` + (qs ? '&' + qs : '');
+}

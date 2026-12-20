@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseViewQuery, toFilter } from './view-query.ts';
+import { actionHref, parseViewQuery, toFilter } from './view-query.ts';
 
 const u = (qs: string) => new URL('http://x/app/list' + qs);
 const ids = ['p1', 'p2'];
@@ -44,5 +44,15 @@ describe('toFilter', () => {
 			stage: 'idea',
 			sort: 'updated'
 		});
+	});
+});
+
+describe('actionHref', () => {
+	it('keeps the query after the action name', () => {
+		expect(actionHref(u('?q=a&stage=idea'), 'stage')).toBe('?/stage&q=a&stage=idea');
+	});
+	it('is bare without a query and drops an old action key', () => {
+		expect(actionHref(u(''), 'create')).toBe('?/create');
+		expect(actionHref(u('?/stage&q=a'), 'create')).toBe('?/create&q=a');
 	});
 });

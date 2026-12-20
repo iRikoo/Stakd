@@ -10,3 +10,12 @@ export async function createProjectUi(page: Page, name: string): Promise<string>
 	await expect(link).toBeVisible();
 	return (await link.getAttribute('href'))!.split('/').pop()!;
 }
+
+/** Adds an idea with the quick-add box on the current page and waits for it to show. */
+export async function addIdeaUi(page: Page, title: string): Promise<void> {
+	const input = page.getByPlaceholder('Add an idea…');
+	await input.fill(title);
+	await input.press('Enter');
+	await expect(page.getByRole('link', { name: title, exact: true })).toBeVisible();
+	await expect(input).toHaveValue('');
+}
