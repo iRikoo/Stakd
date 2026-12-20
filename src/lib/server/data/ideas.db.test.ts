@@ -91,6 +91,7 @@ describe('ideas data module', () => {
 
 	it('filters', async () => {
 		const p1 = await createProject(a, { name: 'P1' });
+		await new Promise((r) => setTimeout(r, 5));
 		const p2 = await createProject(a, { name: 'P2' });
 		const i1 = (await createIdea(a, { title: 'p1 first', projectId: p1.id }))!;
 		await sleep(5);
@@ -142,6 +143,7 @@ describe('ideas data module', () => {
 
 	it('delete project moves ideas to inbox', async () => {
 		const p1 = await createProject(a, { name: 'P1' });
+		await new Promise((r) => setTimeout(r, 5));
 		const bp = await createProject(b, { name: 'BP' });
 		const a1 = (await createIdea(a, { title: 'a1', projectId: p1.id }))!;
 		const a2 = (await createIdea(a, { title: 'a2', projectId: p1.id }))!;
@@ -235,6 +237,7 @@ describe('ideas data module', () => {
 		const rows = await db.select().from(ideas).where(eq(ideas.userId, a));
 		expect(rows.some((r) => r.createdAt.getTime() % 1000 !== 0)).toBe(true);
 		const p1 = await createProject(a, { name: 'P1' });
+		await new Promise((r) => setTimeout(r, 5));
 		const p2 = await createProject(a, { name: 'P2' });
 		expect(p1.createdAt.getTime()).not.toBe(p2.createdAt.getTime());
 	});
