@@ -140,6 +140,28 @@
 						aria-label="Search">{@render searchIcon()}</a
 					>
 				</noscript>
+				<a
+					class="btn btn-sm btn-circle btn-ghost {path === '/app/guide' ? 'bg-base-200' : ''}"
+					href="/app/guide"
+					aria-label="Guide"
+					title="Guide"
+					aria-current={path === '/app/guide' ? 'page' : undefined}
+				>
+					<svg
+						viewBox="0 0 24 24"
+						class="size-4"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<circle cx="12" cy="12" r="9" />
+						<path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6" />
+						<path d="M12 17h.01" />
+					</svg>
+				</a>
 				<ThemeToggle stored={theme} />
 				<span class="text-secondary hidden max-w-[10rem] truncate text-sm sm:inline">{userName}</span>
 				<button
