@@ -4,8 +4,14 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { authClient } from '#lib/auth-client.ts';
+	import type { Theme } from '#lib/theme.ts';
+	import ThemeToggle from './ThemeToggle.svelte';
 
-	let { userName, children }: { userName: string; children: Snippet } = $props();
+	let {
+		userName,
+		theme,
+		children
+	}: { userName: string; theme: Theme | null; children: Snippet } = $props();
 
 	let busy = $state(false);
 	let ready = $state(false);
@@ -52,6 +58,7 @@
 				>
 			</nav>
 			<div class="ml-auto flex items-center gap-3">
+				<ThemeToggle stored={theme} />
 				<span class="text-secondary max-w-[10rem] truncate text-sm">{userName}</span>
 				<button
 					class="btn btn-sm rounded-full px-4"
