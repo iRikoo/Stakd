@@ -48,3 +48,12 @@ test("demo routes are gone", async ({ page }) => {
   const response = await page.goto("/demo/better-auth");
   expect(response?.status()).toBe(404);
 });
+
+test("footer links to the privacy page", async ({ page }) => {
+  await page.goto("/");
+  const privacy = page.getByRole("contentinfo").getByRole("link", { name: "Privacy" });
+  await expect(privacy).toHaveAttribute("href", "/privacy");
+  await privacy.click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Privacy" })).toBeVisible();
+});

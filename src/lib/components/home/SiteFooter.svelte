@@ -1,9 +1,9 @@
-<footer class="border-base-content/10 text-secondary border-t pt-6 pb-10 text-xs leading-normal">
-	<div class="mx-auto flex max-w-270 flex-wrap justify-between gap-x-6 gap-y-2 px-5.5">
-		<span>Notes Tracker. A private space for your project ideas.</span>
-		<span class="flex gap-4">
-			<span>Privacy</span>
-			<a class="hover:text-base-content rounded" href="/login">Sign in</a>
+<footer class="border-base-content/10 text-secondary border-t py-8 text-sm">
+	<div class="mx-auto flex max-w-[1120px] flex-wrap justify-between gap-x-6 gap-y-2 px-6">
+		<span>Notes Tracker. A private space for your project ideas</span>
+		<span class="flex gap-6">
+			<a class="hover:text-base-content rounded transition-colors" href="/privacy">Privacy</a>
+			<a class="hover:text-base-content rounded transition-colors" href="/login">Sign in</a>
 		</span>
 	</div>
 </footer>

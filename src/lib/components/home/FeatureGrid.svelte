@@ -1,110 +1,94 @@
 <script lang="ts">
-	import { stages } from './sample-ideas';
-	import { stageColor } from '#lib/stage-colors.ts';
+	import StageTrack from './StageTrack.svelte';
+
+	// lucide paths, drawn at 18px with a 1.5 stroke
+	const items = [
+		{
+			title: 'Six clear stages',
+			text: 'Idea, Exploring, Planned, Building, Shipped, Parked.',
+			icon: 'M3 3h5v18H3zM10 3h4v12h-4zM16 3h5v8h-5z'
+		},
+		{
+			title: 'Park, don’t delete',
+			text: 'Not the right time? Set it aside and bring it back when it is.',
+			icon: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4'
+		},
+		{
+			title: 'Private by design',
+			text: 'Your notes are visible only to you, behind a verified sign-in.',
+			icon: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4'
+		},
+		{
+			title: 'Light and dark',
+			text: 'Follows your device, day or night, or pick one yourself.',
+			icon: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z'
+		}
+	];
 </script>
 
-<section class="mx-auto max-w-270 px-5.5 pb-18 sm:pb-24">
-	<div class="mb-12">
-		<h2 class="max-w-[16ch] text-[clamp(32px,5.4vw,56px)] leading-[1.07] font-bold tracking-[-0.03em]">
-			Built around how ideas actually grow.
-		</h2>
-		<p class="text-secondary mt-4 max-w-[28em] text-[clamp(19px,2.2vw,24px)] leading-[1.3] tracking-tight">
-			Capture in seconds, sort at your own pace, and always know what comes next.
-		</p>
+<section class="mx-auto max-w-[1120px] px-6 pb-24 sm:pb-32">
+	<h2 class="max-w-[18ch] text-[clamp(32px,4.4vw,48px)] leading-[1.1] font-medium tracking-[-0.02em]">
+		Built around how ideas actually grow
+	</h2>
+	<p class="text-secondary mt-4 max-w-[36rem] text-lg leading-[1.5]">
+		Capture in seconds, sort at your own pace, and always know what comes next.
+	</p>
+
+	<div
+		class="border-base-content/10 mt-12 grid items-center gap-8 border-t pt-12 md:grid-cols-2 md:gap-16"
+	>
+		<div>
+			<h3 class="text-2xl font-medium">Capture fast</h3>
+			<p class="text-secondary mt-3 max-w-[28rem] leading-[1.5]">
+				Type a thought, press enter, move on. You can add detail later, when the idea has earned it.
+			</p>
+		</div>
+		<div class="bg-base-100 border-base-content/10 rounded-2xl border p-4" aria-hidden="true">
+			<div class="card-note bg-base-200 border-base-content/10 flex h-12 items-center gap-3 rounded-full border pr-1.5 pl-4 text-[15px]">
+				<span class="text-secondary">Weekend bread journal</span>
+				<span class="bg-base-content/60 -ml-2 h-5 w-px"></span>
+				<b class="bg-primary text-primary-content ml-auto rounded-full px-4 py-2 text-sm font-medium"
+					>Add</b
+				>
+			</div>
+			<div class="card-note bg-base-200 border-base-content/8 mt-3 rounded-xl border p-3">
+				<p class="text-sm font-medium">Seed swap for the neighbourhood</p>
+				<p class="text-secondary mt-1 text-xs">Added just now</p>
+				<div class="mt-3 max-w-40"><StageTrack stage="idea" /></div>
+			</div>
+		</div>
 	</div>
-	<div class="grid grid-cols-1 gap-4 min-[901px]:grid-cols-6">
-		<article class="tile min-[901px]:col-span-4">
-			<div>
-				<h3>Capture fast</h3>
-				<p>Type a thought, press enter, move on. You can add detail later, when the idea has earned it.</p>
-			</div>
-			<div class="bg-base-300 text-secondary mt-7 flex items-center gap-3 rounded-full py-2 pr-2 pl-5 text-[15px]" aria-hidden="true">
-				New idea…
-				<b class="bg-primary text-primary-content ml-auto rounded-full px-4.5 py-2 text-sm font-medium">Add</b>
-			</div>
-		</article>
-		<article class="tile min-[901px]:col-span-2">
-			<div>
-				<h3>Six clear stages</h3>
-				<p>Idea, Exploring, Planned, Building, Shipped, Parked.</p>
-			</div>
-			<div class="mt-7 flex gap-1.5" aria-hidden="true">
-				{#each stages as stage, i (stage.id)}
-					<i class="h-2 flex-1 rounded-full" style:background={stageColor[stage.id]} style:opacity={i > 4 ? 0.5 : 1}></i>
-				{/each}
-			</div>
-		</article>
-		<article class="tile min-[901px]:col-span-2">
-			<div>
-				<h3>Park, don’t delete</h3>
-				<p>Not the right time? Set it aside and bring it back when it is.</p>
-			</div>
-			<div class="bg-base-300 mt-7 flex items-center gap-3 rounded-2xl px-4 py-3.5 text-sm font-medium" aria-hidden="true">
-				<i class="size-2 rounded-full" style:background={stageColor.parked}></i>Sticker subscription
-				<small class="text-secondary ml-auto font-normal">Parked</small>
-			</div>
-		</article>
-		<article class="tile min-[901px]:col-span-2">
-			<div>
-				<h3>Private by design</h3>
-				<p>Your notes are visible only to you, behind a verified sign-in.</p>
-			</div>
-			<div class="mt-5 flex items-center gap-2.5" aria-hidden="true">
-				<span class="text-[44px] leading-none">🔒</span>
-				<span class="bg-base-300 text-secondary rounded-full px-3.5 py-1.5 text-[13px] font-medium">Only you</span>
-			</div>
-		</article>
-		<article class="tile min-[901px]:col-span-2">
-			<div>
-				<h3>Light &amp; dark</h3>
-				<p>Follows your device, day or night.</p>
-			</div>
-			<div class="border-base-content/10 mt-7 flex h-16 overflow-hidden rounded-2xl border" aria-hidden="true">
-				<div class="flex-1 bg-[#ffffff]"></div>
-				<div class="flex-1 bg-[#f5f5f7]"></div>
-				<div class="flex-1 bg-[#e8e8ed]"></div>
-				<div class="flex-1 bg-[#2c2c2e]"></div>
-				<div class="flex-1 bg-[#1d1d1f]"></div>
-				<div class="flex-1 bg-[#000000]"></div>
-			</div>
-		</article>
-	</div>
+
+	<ul class="mt-16 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+		{#each items as item (item.title)}
+			<li class="border-base-content/10 border-t pt-6">
+				<svg
+					class="text-secondary size-[18px]"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"><path d={item.icon} /></svg
+				>
+				<h3 class="mt-4 text-base font-medium">{item.title}</h3>
+				<p class="text-secondary mt-2 text-[15px] leading-[1.5]">{item.text}</p>
+				{#if item.title === 'Six clear stages'}
+					<div class="mt-4"><StageTrack stage="shipped" size="lg" /></div>
+				{/if}
+			</li>
+		{/each}
+	</ul>
 </section>
 
 <style>
-	.tile {
-		background: var(--color-base-200);
-		border-radius: 24px;
-		padding: 26px;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		gap: 24px;
-		overflow: hidden;
+	:global([data-theme='notes-dark']) .card-note {
+		background: var(--color-base-300);
 	}
-	@media (min-width: 601px) {
-		.tile {
-			border-radius: 28px;
-			padding: 32px;
+	@media (prefers-color-scheme: dark) {
+		:global(html:not([data-theme])) .card-note {
+			background: var(--color-base-300);
 		}
-	}
-	@media (min-width: 901px) {
-		.tile {
-			min-height: 280px;
-			gap: 0;
-		}
-	}
-	.tile h3 {
-		font-size: clamp(24px, 2.8vw, 32px);
-		line-height: 1.1;
-		letter-spacing: -0.025em;
-		font-weight: 700;
-	}
-	.tile p {
-		color: var(--color-secondary);
-		margin-top: 10px;
-		max-width: 24em;
-		font-size: 17px;
-		line-height: 1.35;
 	}
 </style>

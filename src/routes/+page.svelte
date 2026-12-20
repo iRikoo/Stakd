@@ -3,8 +3,7 @@
 	import ClosingCta from '#lib/components/home/ClosingCta.svelte';
 	import FeatureGrid from '#lib/components/home/FeatureGrid.svelte';
 	import Hero from '#lib/components/home/Hero.svelte';
-	import HomeNav from '#lib/components/home/HomeNav.svelte';
-	import SiteFooter from '#lib/components/home/SiteFooter.svelte';
+	import HomeShell from '#lib/components/home/HomeShell.svelte';
 </script>
 
 <svelte:head>
@@ -15,13 +14,9 @@
 	/>
 </svelte:head>
 
-<div class="bg-base-100 text-base-content min-h-screen overflow-x-clip text-[17px] leading-[1.47]">
-	<HomeNav />
-	<main id="top">
-		<Hero />
-		<BoardPreview />
-		<FeatureGrid />
-		<ClosingCta />
-	</main>
-	<SiteFooter />
-</div>
+<HomeShell>
+	<Hero />
+	<BoardPreview />
+	<FeatureGrid />
+	<ClosingCta />
+</HomeShell>

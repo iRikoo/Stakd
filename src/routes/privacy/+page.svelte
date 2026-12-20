@@ -1,0 +1,40 @@
+<script lang="ts">
+	import HomeShell from '#lib/components/home/HomeShell.svelte';
+</script>
+
+<svelte:head>
+	<title>Privacy · Notes Tracker</title>
+	<meta name="description" content="What Notes Tracker stores about you and who can see it." />
+</svelte:head>
+
+<HomeShell>
+	<article class="mx-auto max-w-[680px] px-6 pt-16 pb-24 sm:pt-24">
+		<h1 class="text-[clamp(32px,4.4vw,48px)] leading-[1.1] font-medium tracking-[-0.02em]">
+			Privacy
+		</h1>
+		<p class="text-secondary mt-4 text-lg leading-[1.5]">
+			Notes Tracker is a private space for your project ideas. Here is what it keeps and who can
+			see it.
+		</p>
+
+		<h2 class="mt-12 text-xl font-medium">Your ideas are yours</h2>
+		<p class="text-secondary mt-3 leading-[1.6]">
+			Your ideas, notes and projects are visible only to you. Every page and every change checks
+			that you are signed in and that the item belongs to your account. Nothing is shared or
+			published.
+		</p>
+
+		<h2 class="mt-10 text-xl font-medium">What is stored</h2>
+		<p class="text-secondary mt-3 leading-[1.6]">
+			Your name and email address, so you can sign in. If you use email and a password, the password
+			is stored only as a secure hash. If you sign in with Google, Google confirms who you are and
+			no password is stored here. Then the ideas, notes and projects you create.
+		</p>
+
+		<h2 class="mt-10 text-xl font-medium">Cookies</h2>
+		<p class="text-secondary mt-3 leading-[1.6]">
+			A sign-in cookie keeps you signed in, and a theme cookie remembers whether you chose light or
+			dark. There are no ads, analytics or tracking cookies.
+		</p>
+	</article>
+</HomeShell>
