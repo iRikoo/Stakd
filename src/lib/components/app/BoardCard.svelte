@@ -37,7 +37,7 @@
 	<form
 		method="POST"
 		action={stageAction}
-		class="flex items-center justify-between gap-1"
+		class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"
 		{@attach (node) =>
 			enhance(node, () => {
 				saving = true;

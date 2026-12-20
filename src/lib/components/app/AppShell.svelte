@@ -31,7 +31,7 @@
 	);
 	// Only `main` changes width between pages; the header always uses the wide width so the
 	// brand and nav stay put when switching tabs.
-	const width = $derived(wide ? 'max-w-[1100px]' : 'max-w-[720px]');
+	const width = $derived(wide ? 'max-w-[1280px]' : 'max-w-[720px]');
 	const links = $derived([
 		{ href: '/app', label: 'Board', icon: 'board', active: path === '/app' },
 		{
