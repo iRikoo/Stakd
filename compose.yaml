@@ -1,9 +1,9 @@
 services:
   db:
     image: mysql:8
-    restart: always
+    restart: unless-stopped
     ports:
-      - "3307:3306"
+      - "127.0.0.1:3307:3306"
     environment:
       MYSQL_ROOT_PASSWORD: mysecretpassword
       MYSQL_DATABASE: local

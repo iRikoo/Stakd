@@ -1,5 +1,4 @@
 <script lang="ts">
-	import DemoLinks from './demo/DemoLinks.svelte';
 	import '@fontsource-variable/inter';
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
@@ -13,4 +12,3 @@
 </svelte:head>
 
 {@render children()}
-<DemoLinks />

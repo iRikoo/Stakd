@@ -1,56 +1,35 @@
-# sv
+# Notes Tracker
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A private web app for moving project ideas from first thought to shipped.
 
-## Creating a project
+## Stack
 
-If you're seeing this, you've probably already done this step. Congrats!
+- SvelteKit 3, Svelte 5, TypeScript
+- Tailwind CSS 4 + daisyUI 5
+- Drizzle ORM + MySQL 8
+- Better Auth
 
-```sh
-# create a new project
-npx sv create my-app
-```
+## Local setup
 
-To recreate this project with the same configuration:
+Requirements: Node 22.17+ and Docker Desktop running.
 
-```sh
-# recreate this project
-npx sv@1.11.0 create --template minimal --types ts --no-add-ons --install npm .
-```
+1. `npm install`
+2. `cp .env.example .env`, then fill `BETTER_AUTH_SECRET`, e.g.
+   `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`
+3. `docker compose up -d --wait` (MySQL on 127.0.0.1:3307)
+4. `npm run auth:schema` and `npm run db:push` (add `-- --force` outside an interactive terminal)
+5. `npm run dev` and open http://localhost:5173
 
-## Adding features
+## Scripts
 
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- `npm run dev` – start the dev server
+- `npm run build` – production build
+- `npm run preview` – preview the production build
+- `npm run check` – type-check with svelte-check
+- `npm run check:watch` – type-check in watch mode
+- `npm run db:start` – start MySQL via Docker Compose
+- `npm run db:push` – push the schema to the database
+- `npm run db:generate` – generate Drizzle migrations
+- `npm run db:migrate` – run Drizzle migrations
+- `npm run db:studio` – open Drizzle Studio
+- `npm run auth:schema` – generate the Better Auth schema
