@@ -47,6 +47,16 @@ function cleanBody(raw: string | null): string | null {
 	return raw.trim() === '' ? null : raw;
 }
 
+// MySQL errno 1452: FK violation, e.g. the project was deleted mid-request.
+function isForeignKeyError(e: unknown): boolean {
+	let cur: unknown = e;
+	while (cur && typeof cur === 'object') {
+		if ((cur as { errno?: number }).errno === 1452) return true;
+		cur = (cur as { cause?: unknown }).cause;
+	}
+	return false;
+}
+
 function cleanStage(raw: unknown): Stage {
 	if (!isStage(raw)) throw new ValidationError('stage', 'Invalid stage');
 	return raw;
@@ -59,7 +69,7 @@ export async function listIdeas(
 	const conditions: SQL[] = [eq(ideas.userId, userId)];
 	if (filter.projectId !== undefined) conditions.push(eq(ideas.projectId, filter.projectId));
 	if (filter.inbox) conditions.push(isNull(ideas.projectId));
-	if (filter.stage !== undefined) conditions.push(eq(ideas.stage, filter.stage));
+	if (filter.stage !== undefined) conditions.push(eq(ideas.stage, cleanStage(filter.stage)));
 	return db
 		.select(columns)
 		.from(ideas)
@@ -86,9 +96,15 @@ export async function createIdea(
 	if (projectId !== null && !(await getProject(userId, projectId))) return null;
 	const id = crypto.randomUUID();
 	const now = new Date();
-	await db
-		.insert(ideas)
-		.values({ id, userId, title, body, projectId, stage: 'idea', createdAt: now, updatedAt: now });
+	try {
+		await db
+			.insert(ideas)
+			.values({ id, userId, title, body, projectId, stage: 'idea', createdAt: now, updatedAt: now });
+	} catch (e) {
+		// The project vanished between the ownership check and the insert.
+		if (isForeignKeyError(e)) return null;
+		throw e;
+	}
 	const created = await getIdea(userId, id);
 	if (!created) throw new Error('Failed to create idea');
 	return created;
@@ -110,10 +126,16 @@ export async function updateIdea(
 		set.projectId = changes.projectId;
 	}
 	if (Object.keys(set).length === 0) return getIdea(userId, id);
-	await db
-		.update(ideas)
-		.set({ ...set, updatedAt: new Date() })
-		.where(and(eq(ideas.id, id), eq(ideas.userId, userId)));
+	try {
+		await db
+			.update(ideas)
+			.set({ ...set, updatedAt: new Date() })
+			.where(and(eq(ideas.id, id), eq(ideas.userId, userId)));
+	} catch (e) {
+		// The project vanished between the ownership check and the update.
+		if (isForeignKeyError(e)) return null;
+		throw e;
+	}
 	return getIdea(userId, id);
 }
 

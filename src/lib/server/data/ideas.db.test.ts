@@ -206,4 +206,36 @@ describe('ideas data module', () => {
 		}
 		expect(Object.keys((await updateIdea(a, idea.id, { title: 'J' }))!).sort()).toEqual(keys);
 	});
+
+	it('stores a 20,000-emoji body intact', async () => {
+		const body = '\u{1F600}'.repeat(20000);
+		const idea = (await createIdea(a, { title: 'Emoji body', body }))!;
+		expect((await getIdea(a, idea.id))?.body).toBe(body);
+	});
+
+	it('ignores a smuggled stage on create', async () => {
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		const idea = (await createIdea(a, { title: 'T', stage: 'shipped' } as any))!;
+		expect(idea.stage).toBe('idea');
+	});
+
+	it('rejects an invalid stage filter', async () => {
+		await expect(listIdeas(a, { stage: 'done' as never })).rejects.toMatchObject({
+			name: 'ValidationError',
+			field: 'stage'
+		});
+	});
+
+	it('DB timestamp defaults keep milliseconds', async () => {
+		const ids = [0, 1, 2, 3, 4, 5].map(() => crypto.randomUUID());
+		for (const id of ids) {
+			await db.insert(ideas).values({ id, userId: a, title: 'raw' });
+			await sleep(3);
+		}
+		const rows = await db.select().from(ideas).where(eq(ideas.userId, a));
+		expect(rows.some((r) => r.createdAt.getTime() % 1000 !== 0)).toBe(true);
+		const p1 = await createProject(a, { name: 'P1' });
+		const p2 = await createProject(a, { name: 'P2' });
+		expect(p1.createdAt.getTime()).not.toBe(p2.createdAt.getTime());
+	});
 });
