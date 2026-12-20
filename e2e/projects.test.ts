@@ -154,3 +154,22 @@ test.describe('failed rename, no JS', () => {
 		await expect(page.getByLabel('Project name')).toHaveValue('   ');
 	});
 });
+
+test('project rows show a stage bar', async ({ page }) => {
+	await user(page);
+	const id = await createProjectUi(page, 'Garden');
+	await createProjectUi(page, 'Empty one');
+	await page.goto(`/app/projects/${id}`);
+	await page.waitForLoadState('networkidle');
+	await addIdeaUi(page, 'A');
+	await addIdeaUi(page, 'B');
+	await addIdeaUi(page, 'C');
+	await page.getByRole('region', { name: 'Idea', exact: true }).getByRole('combobox').first().selectOption('building');
+	await expect(page.getByRole('region', { name: 'Building', exact: true }).getByRole('link')).toHaveCount(1);
+	await page.goto('/app/projects');
+	await page.waitForLoadState('networkidle');
+	const garden = page.getByRole('listitem').filter({ hasText: 'Garden' });
+	await expect(garden.getByTestId('stage-bar')).toHaveAttribute('title', '2 Idea · 1 Building');
+	const empty = page.getByRole('listitem').filter({ hasText: 'Empty one' });
+	await expect(empty.getByTestId('stage-bar')).toHaveAttribute('title', 'No ideas yet');
+});

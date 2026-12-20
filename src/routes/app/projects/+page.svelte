@@ -1,10 +1,19 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import EmptyState from '#lib/components/app/EmptyState.svelte';
+	import { stageColor } from '#lib/stage-colors.ts';
+	import { STAGES, STAGE_LABELS } from '#lib/stages.ts';
 
 	let { data, form } = $props();
 
 	let input: HTMLInputElement | undefined = $state();
 	const error = $derived(form?.action === 'create' ? String(form.message) : undefined);
+
+	// "2 Idea · 1 Building", in stage order.
+	function stageText(stages: Partial<Record<(typeof STAGES)[number], number>>): string {
+		const parts = STAGES.filter((s) => stages[s]).map((s) => `${stages[s]} ${STAGE_LABELS[s]}`);
+		return parts.length ? parts.join(' · ') : 'No ideas yet';
+	}
 </script>
 
 <svelte:head>
@@ -27,7 +36,7 @@
 >
 	<input
 		bind:this={input}
-		class="input bg-base-200 h-12 min-w-0 flex-1 rounded-full border-0 px-5"
+		class="input bg-base-200 focus-visible:ring-primary/50 h-12 min-w-0 flex-1 rounded-full border-0 px-5 transition-shadow focus-visible:ring-2 focus-visible:outline-none"
 		name="name"
 		type="text"
 		placeholder="New project name"
@@ -36,22 +45,53 @@
 		autocomplete="off"
 		maxlength="100"
 	/>
-	<button class="btn btn-primary h-12 rounded-full px-6" type="submit">Create</button>
+	<button class="btn btn-primary h-12 gap-1.5 rounded-full pr-6 pl-4" type="submit">
+		<svg
+			viewBox="0 0 24 24"
+			class="size-4"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2.5"
+			stroke-linecap="round"
+			aria-hidden="true"
+		>
+			<path d="M12 5v14M5 12h14" />
+		</svg>
+		Create
+	</button>
 </form>
 {#if error}
 	<p role="alert" class="text-error mt-2 px-5 text-sm">{error}</p>
 {/if}
 
 {#if data.projects.length === 0}
-	<p class="text-secondary mt-8 text-center">No projects yet.</p>
+	<EmptyState message="No projects yet." hint="Name one above and press Enter." stage="planned" />
 {:else}
 	<ul class="mt-6 flex flex-col gap-2.5">
 		{#each data.projects as p (p.id)}
-			<li class="bg-base-200 flex items-center gap-3 rounded-2xl px-5 py-3.5">
-				<a class="min-w-0 flex-1 truncate font-medium" href="/app/projects/{p.id}">{p.name}</a>
-				<span class="text-secondary shrink-0 text-sm"
-					>{p.ideaCount} {p.ideaCount === 1 ? 'idea' : 'ideas'}</span
+			<li
+				class="bg-base-200 flex flex-col gap-2.5 rounded-2xl px-5 py-3.5 shadow-sm transition-shadow hover:shadow-md"
+			>
+				<div class="flex items-center gap-3">
+					<a class="min-w-0 flex-1 truncate font-medium" href="/app/projects/{p.id}">{p.name}</a>
+					<span class="text-secondary shrink-0 text-sm"
+						>{p.ideaCount} {p.ideaCount === 1 ? 'idea' : 'ideas'}</span
+					>
+				</div>
+				<div
+					class="bg-base-300 flex h-1.5 overflow-hidden rounded-full"
+					role="img"
+					aria-label={stageText(p.stages)}
+					title={stageText(p.stages)}
+					data-testid="stage-bar"
 				>
+					{#each STAGES.filter((s) => p.stages[s]) as s (s)}
+						<span
+							style:width="{((p.stages[s] ?? 0) / p.ideaCount) * 100}%"
+							style:background-color={stageColor[s]}
+						></span>
+					{/each}
+				</div>
 			</li>
 		{/each}
 	</ul>

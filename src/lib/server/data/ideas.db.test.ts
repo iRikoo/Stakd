@@ -8,6 +8,7 @@ import {
 	ValidationError,
 	createIdea,
 	countIdeasByProject,
+	countIdeasByProjectStage,
 	createProject,
 	deleteIdea,
 	deleteProject,
@@ -328,5 +329,25 @@ describe('listIdeas search and sort', () => {
 		const err = await listIdeas(a, { inbox: true, projectId: p.id }).catch((e) => e);
 		expect(err).toBeInstanceOf(ValidationError);
 		expect(err.field).toBe('filter');
+	});
+});
+
+describe('countIdeasByProjectStage', () => {
+	it('counts the caller\'s ideas per project and stage', async () => {
+		const p1 = await createProject(a, { name: 'P1' });
+		const p2 = await createProject(a, { name: 'P2' });
+		const pb = await createProject(b, { name: 'PB' });
+		await createIdea(a, { title: 'x', projectId: p1.id });
+		await createIdea(a, { title: 'y', projectId: p1.id });
+		const z = (await createIdea(a, { title: 'z', projectId: p1.id }))!;
+		await updateIdea(a, z.id, { stage: 'building' });
+		await createIdea(a, { title: 'inbox' });
+		await createIdea(b, { title: 'b1', projectId: pb.id });
+		const b2 = (await createIdea(b, { title: 'b2', projectId: pb.id }))!;
+		await updateIdea(b, b2.id, { stage: 'shipped' });
+		const counts = await countIdeasByProjectStage(a);
+		expect(counts).toEqual({ [p1.id]: { idea: 2, building: 1 } });
+		expect(counts[p2.id]).toBeUndefined();
+		expect(await countIdeasByProjectStage(b)).toEqual({ [pb.id]: { idea: 1, shipped: 1 } });
 	});
 });

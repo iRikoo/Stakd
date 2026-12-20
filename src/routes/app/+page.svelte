@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import Board from '#lib/components/app/Board.svelte';
+	import EmptyState from '#lib/components/app/EmptyState.svelte';
 	import QuickAdd from '#lib/components/app/QuickAdd.svelte';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import { boardSummary } from '#lib/board-summary.ts';
@@ -25,6 +26,10 @@
 
 {#if stageError}
 	<p role="alert" class="text-error mb-3 px-5 text-sm">{stageError}</p>
+{/if}
+
+{#if data.ideas.length === 0 && !data.q}
+	<EmptyState message="Your board is empty." hint="Type above and press Enter." stage="idea" />
 {/if}
 
 <Board ideas={data.ideas} projectNames={names} />

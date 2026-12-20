@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import EmptyState from '#lib/components/app/EmptyState.svelte';
 	import IdeaRow from '#lib/components/app/IdeaRow.svelte';
 	import { STAGES, STAGE_LABELS } from '#lib/stages.ts';
 	import { actionHref } from '#lib/view-query.ts';
@@ -29,20 +30,14 @@
 
 <form
 	method="GET"
-	class="mb-6 flex flex-wrap items-center gap-2"
+	class="mb-6 grid grid-cols-2 gap-2 md:flex md:items-center md:justify-end"
 	data-sveltekit-keepfocus
 	data-sveltekit-noscroll
 >
-	<input
-		class="bg-base-200 min-w-0 flex-1 basis-48 rounded-full px-4 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-current"
-		type="search"
-		name="q"
-		value={data.view.q}
-		placeholder="Search ideas…"
-		aria-label="Search ideas"
-	/>
+	<!-- The search lives in the navbar; keep its query when a filter changes. -->
+	{#if data.view.q}<input type="hidden" name="q" value={data.view.q} />{/if}
 	<select
-		class="select select-sm bg-base-200 rounded-full border-0"
+		class="select select-sm bg-base-200 w-full rounded-full border-0 md:w-auto"
 		name="project"
 		aria-label="Project"
 		onchange={submitOnChange}
@@ -54,7 +49,7 @@
 		{/each}
 	</select>
 	<select
-		class="select select-sm bg-base-200 rounded-full border-0"
+		class="select select-sm bg-base-200 w-full rounded-full border-0 md:w-auto"
 		name="stage"
 		aria-label="Stage"
 		onchange={submitOnChange}
@@ -65,7 +60,7 @@
 		{/each}
 	</select>
 	<select
-		class="select select-sm bg-base-200 rounded-full border-0"
+		class="select select-sm bg-base-200 w-full rounded-full border-0 md:w-auto"
 		name="sort"
 		aria-label="Sort"
 		onchange={submitOnChange}
@@ -73,7 +68,7 @@
 		<option value="created" selected={data.view.sort === 'created'}>Newest</option>
 		<option value="updated" selected={data.view.sort === 'updated'}>Recently updated</option>
 	</select>
-	<noscript><button class="btn btn-sm rounded-full" type="submit">Apply</button></noscript>
+	<noscript><button class="btn btn-sm col-span-2 rounded-full" type="submit">Apply</button></noscript>
 </form>
 
 {#if stageError}
@@ -82,12 +77,18 @@
 
 {#if data.ideas.length === 0}
 	{#if filtered}
-		<p class="text-secondary mt-8 text-center">No ideas match these filters.</p>
-		<p class="mt-2 text-center">
-			<a class="text-secondary text-sm underline" href="/app/list">Clear filters</a>
-		</p>
+		<EmptyState message="No ideas match these filters." stage="exploring">
+			<a
+				class="text-secondary hover:text-base-content mt-1 text-sm underline transition-colors"
+				href="/app/list">Clear filters</a
+			>
+		</EmptyState>
 	{:else}
-		<p class="text-secondary mt-8 text-center">No ideas yet. Add one on the board.</p>
+		<EmptyState
+			message="No ideas yet. Add one on the board."
+			hint="Ideas you add there show up here too."
+			stage="idea"
+		/>
 	{/if}
 {:else}
 	<ul class="flex flex-col gap-2.5">

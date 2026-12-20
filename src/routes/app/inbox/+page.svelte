@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import IdeaRow from '#lib/components/app/IdeaRow.svelte';
+	import EmptyState from '#lib/components/app/EmptyState.svelte';
 	import QuickAdd from '#lib/components/app/QuickAdd.svelte';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import { actionHref } from '#lib/view-query.ts';
@@ -26,9 +27,11 @@
 {/if}
 
 {#if data.ideas.length === 0}
-	<p class="text-secondary mt-8 text-center">
-		{data.q ? `No ideas match "${data.q}".` : 'Inbox is empty.'}
-	</p>
+	<EmptyState
+		message={data.q ? `No ideas match "${data.q}".` : 'Inbox is empty.'}
+		hint={data.q ? undefined : 'Type above and press Enter.'}
+		stage="exploring"
+	/>
 {:else}
 	<ul class="mt-6 flex flex-col gap-2.5">
 		{#each data.ideas as idea (idea.id)}
