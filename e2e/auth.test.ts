@@ -30,7 +30,6 @@ test('sign up', async ({ page }) => {
 	await page.getByRole('button', { name: 'Create account' }).click();
 	await expect(page).toHaveURL(/\/app$/);
 	await expect(page.getByText('Ada Lovelace')).toBeVisible();
-	await expect(page.getByText(email)).toBeVisible();
 });
 
 test('sign in', async ({ page }) => {

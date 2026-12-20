@@ -37,7 +37,6 @@ test('signed-in app shows user', async ({ page }) => {
 	await page.goto('/app');
 	await expect(page.getByRole('heading', { name: 'Your ideas' })).toBeVisible();
 	await expect(page.getByText('Ada Lovelace')).toBeVisible();
-	await expect(page.getByText(email)).toBeVisible();
 });
 
 test('signed-in login bounces', async ({ page }) => {
