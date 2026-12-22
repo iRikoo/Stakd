@@ -80,6 +80,13 @@
 				</dd>
 			</div>
 			<div>
+				<dt class="font-medium">Next steps</dt>
+				<dd class="text-secondary">
+					Under the board you'll find the next step of every idea you're building, in one list. Tick
+					them off right there.
+				</dd>
+			</div>
+			<div>
 				<dt class="font-medium">Pick up again</dt>
 				<dd class="text-secondary">
 					Ideas you're exploring, planning or building show up under the board after a week without

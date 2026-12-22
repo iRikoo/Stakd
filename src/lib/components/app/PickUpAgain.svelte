@@ -7,16 +7,24 @@
 
 	// Ideas that were moving and have gone quiet. `label` comes from the server, so the two
 	// clocks can't disagree.
-	let { items, stageAction }: { items: { idea: Idea; label: string }[]; stageAction: string } =
-		$props();
+	// `stacked` puts the cards in one column, for when the section shares its row.
+	let {
+		items,
+		stageAction,
+		stacked = false
+	}: {
+		items: { idea: Idea; label: string }[];
+		stageAction: string;
+		stacked?: boolean;
+	} = $props();
 </script>
 
-<section class="mt-10" aria-labelledby="pick-up-again">
+<section aria-labelledby="pick-up-again">
 	<h2 id="pick-up-again" class="text-xl tracking-tight">Pick up again</h2>
 	<p class="text-secondary mt-1 mb-4 text-sm">
 		You haven't touched these in a while. Take the next step, or park them.
 	</p>
-	<ul class="grid gap-3 md:grid-cols-3">
+	<ul class="grid gap-3 {stacked ? 'md:grid-cols-3 lg:grid-cols-1' : 'md:grid-cols-3'}">
 		{#each items as { idea, label }, i (idea.id)}
 			<li
 				style:--i={i}

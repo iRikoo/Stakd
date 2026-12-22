@@ -130,6 +130,48 @@ test('quiet ideas show under the board and can be parked', async ({ page }) => {
 	await expect(section).toHaveCount(0);
 });
 
+test('next steps lists one step per building idea and ticks through them', async ({ page }) => {
+	await newUser(page);
+	const section = column(page, 'Next steps');
+	const add = async (id: string, text: string) => {
+		const res = await page.request.post(`/app/ideas/${id}?/addStep`, {
+			form: { id, text },
+			headers: { origin: 'http://localhost:5173' }
+		});
+		expect(res.ok()).toBe(true);
+	};
+	const game = await addAt(page, 'Game', 'building', 'Building');
+	const old = await addAt(page, 'Old blog', 'building', 'Building');
+	const trip = await addAt(page, 'Trip', 'planned', 'Planned');
+	await expect(section).toHaveCount(0);
+	await add(game, 'Draw sprites');
+	await add(game, 'Add sound');
+	await add(old, 'Pick a theme');
+	await add(trip, 'Book a train');
+
+	await page.reload();
+	await page.waitForLoadState('networkidle');
+	const rows = section.getByRole('listitem');
+	await expect(rows).toHaveCount(2);
+	await expect(section.getByText('Book a train')).toHaveCount(0);
+
+	// Once an idea goes quiet it is under Pick up again only.
+	await backdateIdea(old, 12);
+	await page.reload();
+	await page.waitForLoadState('networkidle');
+	await expect(rows).toHaveCount(1);
+	await expect(column(page, 'Pick up again').getByText('Pick a theme')).toBeVisible();
+
+	await section.getByRole('button', { name: 'Mark done: Draw sprites' }).click();
+	await expect(section.getByText('Add sound')).toBeVisible();
+	await expect(column(page, 'Building').getByText('Add sound')).toBeVisible();
+	await section.getByRole('button', { name: 'Mark done: Add sound' }).click();
+	await expect(section).toHaveCount(0);
+
+	await page.goto('/app?q=game');
+	await expect(section).toHaveCount(0);
+});
+
 test("another user's idea can't be given a next step", async ({ page, browser }) => {
 	await newUser(page);
 	const id = await addAt(page, 'Mine', 'planned', 'Planned');
