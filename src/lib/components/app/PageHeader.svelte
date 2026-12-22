@@ -3,11 +3,18 @@
 		title,
 		subtitle,
 		testId,
-		inline = false
-	}: { title: string; subtitle?: string; testId?: string; inline?: boolean } = $props();
+		inline = false,
+		class: className = 'mb-6'
+	}: {
+		title: string;
+		subtitle?: string;
+		testId?: string;
+		inline?: boolean;
+		class?: string;
+	} = $props();
 </script>
 
-<div class="mb-6 min-w-0 {inline ? 'flex flex-wrap items-baseline gap-x-4 gap-y-1' : ''}">
+<div class="min-w-0 {className} {inline ? 'flex flex-wrap items-baseline gap-x-4 gap-y-1' : ''}">
 	<h1 class="text-[32px] leading-[1.1] font-semibold tracking-[-0.03em] wrap-anywhere">{title}</h1>
 	{#if subtitle}
 		<p

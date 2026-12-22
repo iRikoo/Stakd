@@ -117,18 +117,16 @@ export async function createIdea(
 	const id = crypto.randomUUID();
 	const now = new Date();
 	try {
-		await db
-			.insert(ideas)
-			.values({
-				id,
-				userId,
-				title,
-				body,
-				projectId,
-				stage: 'idea',
-				createdAt: now,
-				updatedAt: now
-			});
+		await db.insert(ideas).values({
+			id,
+			userId,
+			title,
+			body,
+			projectId,
+			stage: 'idea',
+			createdAt: now,
+			updatedAt: now
+		});
 	} catch (e) {
 		// The project vanished between the ownership check and the insert.
 		if (isForeignKeyError(e)) return null;

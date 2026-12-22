@@ -13,6 +13,6 @@ export const load: PageServerLoad = async ({ locals, url, cookies }) => {
 };
 
 export const actions = {
-	create: createAction('form'),
+	create: createAction(),
 	stage: stageAction
 };

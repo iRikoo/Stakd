@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { stageColor } from '#lib/stage-colors.ts';
-	import { stages, type Stage } from './sample-ideas';
-	import StageTrack from './StageTrack.svelte';
+	import type { Stage } from '#lib/stages.ts';
+	import { stages } from './sample-ideas.ts';
+	import StageTrack from '#lib/components/StageTrack.svelte';
 
 	// One idea, followed through every stage: what the stage means, and what its note says by then.
 	const story: Record<Stage, { means: string; note: string }> = {

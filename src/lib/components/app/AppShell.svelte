@@ -6,8 +6,9 @@
 	import { authClient } from '#lib/auth-client.ts';
 	import type { Theme } from '#lib/theme.ts';
 	import { navSearch } from '#lib/nav-search.ts';
+	import Icon, { type IconName } from '#lib/components/Icon.svelte';
+	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import SearchBox from './SearchBox.svelte';
-	import ThemeToggle from './ThemeToggle.svelte';
 	import AppFooter from './AppFooter.svelte';
 
 	let { userName, theme, children }: { userName: string; theme: Theme | null; children: Snippet } =
@@ -28,7 +29,7 @@
 	// Only `main` changes width between pages; the header always uses the wide width so the
 	// brand and nav stay put when switching tabs.
 	const width = $derived(wide ? 'max-w-[1680px]' : 'max-w-[960px]');
-	const links = $derived([
+	const links: { href: string; label: string; icon: IconName; active: boolean }[] = $derived([
 		{ href: '/app', label: 'Board', icon: 'board', active: path === '/app' },
 		{
 			href: '/app/list',
@@ -40,7 +41,7 @@
 		{
 			href: '/app/projects',
 			label: 'Projects',
-			icon: 'projects',
+			icon: 'folder',
 			active: path.startsWith('/app/projects')
 		}
 	]);
@@ -92,34 +93,11 @@
 						href={link.href}
 						aria-current={link.active ? 'page' : undefined}
 					>
-						<svg
-							viewBox="0 0 24 24"
+						<Icon
+							name={link.icon}
 							class="size-4 shrink-0 max-[359px]:hidden {link.active ? 'text-primary' : ''}"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="1.5"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"
-						>
-							{#if link.icon === 'board'}
-								<rect x="3" y="4" width="5" height="16" rx="1.5" />
-								<rect x="10" y="4" width="5" height="10" rx="1.5" />
-								<rect x="17" y="4" width="4" height="13" rx="1.5" />
-							{:else if link.icon === 'list'}
-								<path d="M9 6h11M9 12h11M9 18h11" />
-								<path d="M4 6h.01M4 12h.01M4 18h.01" />
-							{:else if link.icon === 'inbox'}
-								<path d="M22 12h-6l-2 3h-4l-2-3H2" />
-								<path
-									d="M5.5 5.5 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.5A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.5z"
-								/>
-							{:else}
-								<path
-									d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
-								/>
-							{/if}
-						</svg>
+							stroke={1.5}
+						/>
 						{link.label}
 					</a>
 				{/each}
@@ -127,20 +105,6 @@
 			<!-- Below lg the group dissolves into the header row, so the search can take its own row. -->
 			<div class="contents items-center gap-3 lg:flex">
 				<SearchBox open={searchOpen} />
-				{#snippet searchIcon()}
-					<svg
-						viewBox="0 0 24 24"
-						class="size-4"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.5"
-						stroke-linecap="round"
-						aria-hidden="true"
-					>
-						<circle cx="11" cy="11" r="7" />
-						<path d="m20 20-3.5-3.5" />
-					</svg>
-				{/snippet}
 				<button
 					class="btn btn-sm btn-circle btn-ghost lg:hidden {ready ? '' : 'hidden'}"
 					type="button"
@@ -149,7 +113,7 @@
 					aria-controls="nav-search"
 					onclick={() => (toggled = !searchOpen)}
 				>
-					{@render searchIcon()}
+					<Icon name="search" stroke={1.5} />
 				</button>
 				<noscript>
 					<a
@@ -157,7 +121,7 @@
 						href="#nav-search"
 						aria-label="Search"
 					>
-						{@render searchIcon()}
+						<Icon name="search" stroke={1.5} />
 					</a>
 				</noscript>
 				<a

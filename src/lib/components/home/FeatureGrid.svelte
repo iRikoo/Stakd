@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { inview } from '#lib/inview.ts';
 	import { stageColor } from '#lib/stage-colors.ts';
-	import StageTrack from './StageTrack.svelte';
+	import StageTrack from '#lib/components/StageTrack.svelte';
 </script>
 
 <section class="mx-auto max-w-[1120px] px-6 pb-24 sm:pb-32">

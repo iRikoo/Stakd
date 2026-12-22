@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import ThemeToggle from '#lib/components/app/ThemeToggle.svelte';
+	import BackLink from '#lib/components/BackLink.svelte';
+	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 
 	let { back = false }: { back?: boolean } = $props();
 
@@ -20,24 +21,7 @@
 <header class="bg-base-100/80 sticky top-0 z-40 text-sm backdrop-blur-xl backdrop-saturate-150">
 	<nav aria-label="Primary" class="flex h-14 items-center justify-between px-5">
 		{#if back}
-			<a
-				class="text-secondary hover:text-base-content group -ml-1 inline-flex items-center gap-1 rounded-lg pr-1 transition-colors"
-				href="/"
-				onclick={goBack}
-			>
-				<svg
-					class="size-4 transition-transform group-hover:-translate-x-0.5"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="m15 6-6 6 6 6" />
-				</svg>Back
-			</a>
+			<BackLink href="/" label="Back" onclick={goBack} />
 		{:else}
 			<a class="rounded-lg text-base font-semibold" href="/">StackNote</a>
 		{/if}

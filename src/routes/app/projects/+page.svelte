@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import Icon from '#lib/components/Icon.svelte';
 	import EmptyState from '#lib/components/app/EmptyState.svelte';
+	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import { stageColor } from '#lib/stage-colors.ts';
 	import { STAGES, STAGE_LABELS } from '#lib/stages.ts';
 
@@ -24,7 +26,7 @@
 	<title>Projects · StackNote</title>
 </svelte:head>
 
-<h1 class="mb-6 text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">Projects</h1>
+<PageHeader title="Projects" />
 
 <form
 	method="POST"
@@ -50,17 +52,11 @@
 		maxlength="100"
 	/>
 	<button class="group btn btn-primary h-12 gap-1.5 rounded-full pr-6 pl-4" type="submit">
-		<svg
-			viewBox="0 0 24 24"
+		<Icon
+			name="plus"
 			class="size-4 transition-transform duration-300 group-hover:rotate-90"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="2.5"
-			stroke-linecap="round"
-			aria-hidden="true"
-		>
-			<path d="M12 5v14M5 12h14" />
-		</svg>
+			stroke={2.5}
+		/>
 		Create
 	</button>
 </form>

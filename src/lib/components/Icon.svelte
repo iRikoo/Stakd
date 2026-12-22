@@ -1,0 +1,44 @@
+<script lang="ts" module>
+	// The line icons used in more than one place, on a 24px grid.
+	const icons = {
+		back: ['m15 6-6 6 6 6'],
+		board: [
+			'M4.5 4h2A1.5 1.5 0 0 1 8 5.5v13A1.5 1.5 0 0 1 6.5 20h-2A1.5 1.5 0 0 1 3 18.5v-13A1.5 1.5 0 0 1 4.5 4z',
+			'M11.5 4h2A1.5 1.5 0 0 1 15 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-2a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 11.5 4z',
+			'M18.5 4h1A1.5 1.5 0 0 1 21 5.5v10a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 18.5 4z'
+		],
+		folder: ['M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+		inbox: [
+			'M22 12h-6l-2 3h-4l-2-3H2',
+			'M5.5 5.5 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.5A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.5z'
+		],
+		list: ['M9 6h11M9 12h11M9 18h11', 'M4 6h.01M4 12h.01M4 18h.01'],
+		plus: ['M12 5v14M5 12h14'],
+		search: ['M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z', 'm20 20-3.5-3.5']
+	};
+
+	export type IconName = keyof typeof icons;
+</script>
+
+<script lang="ts">
+	let {
+		name,
+		class: className = 'size-4',
+		stroke = 2
+	}: { name: IconName; class?: string; stroke?: number } = $props();
+</script>
+
+<svg
+	viewBox="0 0 24 24"
+	class={className}
+	fill="none"
+	stroke="currentColor"
+	stroke-width={stroke}
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	aria-hidden="true"
+>
+	{#each icons[name] as d (d)}
+		<path {d} />
+	{/each}
+</svg>

@@ -3,7 +3,9 @@
 	import { enhance } from '$app/forms';
 	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
+	import BackLink from '#lib/components/BackLink.svelte';
 	import ConfirmDialog from '#lib/components/app/ConfirmDialog.svelte';
+	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import { STAGES, STAGE_LABELS } from '#lib/stages.ts';
 
 	let { data, form } = $props();
@@ -42,24 +44,8 @@
 	<title>{data.idea.title} · StackNote</title>
 </svelte:head>
 
-<a
-	class="text-secondary hover:text-base-content group -ml-1 inline-flex items-center gap-1 rounded-lg pr-1 text-sm transition-colors"
-	href="/app"
->
-	<svg
-		class="size-4 transition-transform group-hover:-translate-x-0.5"
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		stroke-width="2"
-		stroke-linecap="round"
-		stroke-linejoin="round"
-		aria-hidden="true"
-	>
-		<path d="m15 6-6 6 6 6" />
-	</svg>Back to ideas
-</a>
-<h1 class="mt-3 mb-6 text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">Edit idea</h1>
+<BackLink href="/app" label="Back to ideas" />
+<PageHeader title="Edit idea" class="mt-3 mb-6" />
 
 <form
 	method="POST"

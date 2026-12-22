@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
+	import BackLink from '#lib/components/BackLink.svelte';
 	import Board from '#lib/components/app/Board.svelte';
 	import ConfirmDialog from '#lib/components/app/ConfirmDialog.svelte';
 	import QuickAdd from '#lib/components/app/QuickAdd.svelte';
@@ -21,23 +22,7 @@
 	<title>{data.project.name} · StackNote</title>
 </svelte:head>
 
-<a
-	class="text-secondary hover:text-base-content group -ml-1 inline-flex items-center gap-1 rounded-lg pr-1 text-sm transition-colors"
-	href="/app/projects"
->
-	<svg
-		class="size-4 transition-transform group-hover:-translate-x-0.5"
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		stroke-width="2"
-		stroke-linecap="round"
-		stroke-linejoin="round"
-		aria-hidden="true"
-	>
-		<path d="m15 6-6 6 6 6" />
-	</svg>Back to projects
-</a>
+<BackLink href="/app/projects" label="Back to projects" />
 <div class="mt-3 flex flex-col md:flex-row md:items-start md:gap-6">
 	<div class="min-w-0 flex-1">
 		<PageHeader title={data.project.name} />

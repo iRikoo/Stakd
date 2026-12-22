@@ -1,7 +1,7 @@
 import type { IdeaFilter } from '#lib/server/data/index.ts';
 import { isStage, type Stage } from '#lib/stages.ts';
 
-export const MAX_Q = 200;
+const MAX_Q = 200;
 
 export type ViewQuery = {
 	q: string;
@@ -33,13 +33,18 @@ export function toFilter(v: ViewQuery): IdeaFilter {
 	return f;
 }
 
+/** The query string without the `/action` keys SvelteKit adds to form posts. */
+export function queryWithoutActions(search: string): string {
+	const params = new URLSearchParams(search);
+	for (const key of [...params.keys()]) if (key.startsWith('/')) params.delete(key);
+	return params.toString();
+}
+
 /**
  * The form action URL for `name` that keeps the page's current query string, so a native
  * (no-JS) post can send the browser back to the same filtered or searched view.
  */
 export function actionHref(url: { search: string }, name: string): string {
-	const params = new URLSearchParams(url.search);
-	for (const key of [...params.keys()]) if (key.startsWith('/')) params.delete(key);
-	const qs = params.toString();
+	const qs = queryWithoutActions(url.search);
 	return `?/${name}` + (qs ? '&' + qs : '');
 }

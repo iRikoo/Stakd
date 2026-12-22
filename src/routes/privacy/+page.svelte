@@ -78,14 +78,9 @@
 			</div>
 
 			<article
-				class="text-secondary [&_h2]:text-base-content gap-x-8 lg:columns-2 xl:gap-x-12 2xl:columns-3 [&_a]:underline [&_a]:underline-offset-2 [&_h2]:text-xl [&_h2]:font-medium [&_li]:mt-2 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5"
+				class="text-secondary [&>section]:border-base-content/10 [&_h2]:text-base-content [&>section]:scroll-mt-20 [&>section]:break-inside-avoid [&>section]:border-t [&>section]:py-6 [&>section]:focus:outline-none gap-x-8 lg:columns-2 xl:gap-x-12 2xl:columns-3 [&_a]:underline [&_a]:underline-offset-2 [&_h2]:text-xl [&_h2]:font-medium [&_li]:mt-2 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5"
 			>
-				<section
-					id="what-we-collect"
-					aria-labelledby="what-we-collect-heading"
-					tabindex="-1"
-					class="border-base-content/10 scroll-mt-20 break-inside-avoid border-t py-6 focus:outline-none"
-				>
+				<section id="what-we-collect" aria-labelledby="what-we-collect-heading" tabindex="-1">
 					<h2 id="what-we-collect-heading">What we collect</h2>
 					<ul>
 						<li>Your name and email address.</li>
@@ -98,12 +93,7 @@
 						<li>Your IP address and browser type, recorded with each sign-in session.</li>
 					</ul>
 				</section>
-				<section
-					id="how-we-collect-it"
-					aria-labelledby="how-we-collect-it-heading"
-					tabindex="-1"
-					class="border-base-content/10 scroll-mt-20 break-inside-avoid border-t py-6 focus:outline-none"
-				>
+				<section id="how-we-collect-it" aria-labelledby="how-we-collect-it-heading" tabindex="-1">
 					<h2 id="how-we-collect-it-heading">How we collect it</h2>
 					<p>
 						From the forms you fill in when you sign up and use StackNote, from Google if you choose
@@ -111,12 +101,7 @@
 						our server.
 					</p>
 				</section>
-				<section
-					id="why-we-use-it"
-					aria-labelledby="why-we-use-it-heading"
-					tabindex="-1"
-					class="border-base-content/10 scroll-mt-20 break-inside-avoid border-t py-6 focus:outline-none"
-				>
+				<section id="why-we-use-it" aria-labelledby="why-we-use-it-heading" tabindex="-1">
 					<h2 id="why-we-use-it-heading">Why we use it, and our basis</h2>
 					<ul>
 						<li>
@@ -134,7 +119,6 @@
 					id="cookies-and-analytics"
 					aria-labelledby="cookies-and-analytics-heading"
 					tabindex="-1"
-					class="border-base-content/10 scroll-mt-20 break-inside-avoid border-t py-6 focus:outline-none"
 				>
 					<h2 id="cookies-and-analytics-heading">Cookies and analytics</h2>
 					<p>
@@ -148,7 +132,6 @@
 					id="who-we-share-it-with"
 					aria-labelledby="who-we-share-it-with-heading"
 					tabindex="-1"
-					class="border-base-content/10 scroll-mt-20 break-inside-avoid border-t py-6 focus:outline-none"
 				>
 					<h2 id="who-we-share-it-with-heading">Who we share it with</h2>
 					<p>
@@ -162,7 +145,6 @@
 					id="storage-and-retention"
 					aria-labelledby="storage-and-retention-heading"
 					tabindex="-1"
-					class="border-base-content/10 scroll-mt-20 break-inside-avoid border-t py-6 focus:outline-none"
 				>
 					<h2 id="storage-and-retention-heading">Storage and retention</h2>
 					<p>
@@ -172,24 +154,14 @@
 						kept by IP address, separately from your account, so they are not removed with it.
 					</p>
 				</section>
-				<section
-					id="security"
-					aria-labelledby="security-heading"
-					tabindex="-1"
-					class="border-base-content/10 scroll-mt-20 break-inside-avoid border-t py-6 focus:outline-none"
-				>
+				<section id="security" aria-labelledby="security-heading" tabindex="-1">
 					<h2 id="security-heading">Security</h2>
 					<p>
 						We protect your data with hashed passwords, limits on repeated sign-in attempts, and
 						checks that only let you open or change items in your own account.
 					</p>
 				</section>
-				<section
-					id="your-rights"
-					aria-labelledby="your-rights-heading"
-					tabindex="-1"
-					class="border-base-content/10 scroll-mt-20 break-inside-avoid border-t py-6 focus:outline-none"
-				>
+				<section id="your-rights" aria-labelledby="your-rights-heading" tabindex="-1">
 					<h2 id="your-rights-heading">Your rights</h2>
 					<p>
 						You may ask to be informed about, access, correct, erase, block, or receive a copy of
@@ -201,23 +173,13 @@
 						</a>).
 					</p>
 				</section>
-				<section
-					id="contact"
-					aria-labelledby="contact-heading"
-					tabindex="-1"
-					class="border-base-content/10 scroll-mt-20 break-inside-avoid border-t py-6 focus:outline-none"
-				>
+				<section id="contact" aria-labelledby="contact-heading" tabindex="-1">
 					<h2 id="contact-heading">Contact</h2>
 					<p>
 						Raiven Ramos, <a href="mailto:raivenramos554@gmail.com">raivenramos554@gmail.com</a>
 					</p>
 				</section>
-				<section
-					id="changes"
-					aria-labelledby="changes-heading"
-					tabindex="-1"
-					class="border-base-content/10 scroll-mt-20 break-inside-avoid border-t py-6 focus:outline-none"
-				>
+				<section id="changes" aria-labelledby="changes-heading" tabindex="-1">
 					<h2 id="changes-heading">Changes</h2>
 					<p>We will post updates here with a new date.</p>
 				</section>

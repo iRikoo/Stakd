@@ -15,6 +15,6 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 };
 
 export const actions = {
-	create: createAction('none'),
+	create: createAction(),
 	stage: stageAction
 };

@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import EmptyState from '#lib/components/app/EmptyState.svelte';
 	import IdeaRow from '#lib/components/app/IdeaRow.svelte';
+	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import { STAGES, STAGE_LABELS } from '#lib/stages.ts';
 	import { actionHref } from '#lib/view-query.ts';
 
@@ -27,7 +28,7 @@
 </svelte:head>
 
 <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-	<h1 class="text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">All ideas</h1>
+	<PageHeader title="All ideas" class="" />
 
 	<form
 		method="GET"

@@ -2,7 +2,8 @@
 	import { onMount } from 'svelte';
 	import { STAGES, STAGE_LABELS, type Stage } from '#lib/stages.ts';
 	import { stageColor } from '#lib/stage-colors.ts';
-	import StageTrack from './StageTrack.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import StageTrack from '#lib/components/StageTrack.svelte';
 
 	// One scene plays per step. A scene is a timeline of TICKS frames; each frame is TICK ms.
 	const TICK = 110;
@@ -170,12 +171,12 @@
 											{#if added}
 												<div class="mini pop ring-primary ring-1">
 													<p class="truncate">{TYPED}</p>
-													<StageTrack stage="idea" />
+													<StageTrack stage="idea" animate />
 												</div>
 											{/if}
 											<div class="mini opacity-60">
 												<p class="truncate">Recipe app</p>
-												<StageTrack stage="idea" />
+												<StageTrack stage="idea" animate />
 											</div>
 										</div>
 									{/if}
@@ -206,7 +207,7 @@
 							style:--ring={stageColor[walkStage]}
 						>
 							<p class="truncate">Teleprompter</p>
-							<StageTrack stage={walkStage} />
+							<StageTrack stage={walkStage} animate />
 							<p class="text-secondary flex items-center gap-0.5 truncate text-[9px]">
 								{STAGE_LABELS[walkStage]}
 								<svg viewBox="0 0 10 10" class="size-2">
@@ -219,19 +220,7 @@
 					<div class="relative grid h-full grid-cols-2 gap-3">
 						<div class="border-base-content/10 rounded-xl border p-2.5">
 							<p class="mb-2 flex items-center gap-1.5 text-[11px] font-semibold">
-								<svg
-									viewBox="0 0 24 24"
-									class="size-3.5"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2"
-									stroke-linejoin="round"
-								>
-									<path d="M22 12h-6l-2 3h-4l-2-3H2" />
-									<path
-										d="M5.5 5.5 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.5A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.5z"
-									/>
-								</svg>
+								<Icon name="inbox" class="size-3.5" />
 								Inbox
 							</p>
 							<div class="inbox-list flex flex-col gap-1.5 {filed ? 'pt-0' : 'pt-[50px]'}">
@@ -246,36 +235,14 @@
 									: ''}"
 							>
 								<p class="flex items-center gap-1.5 text-[11px] font-semibold">
-									<svg
-										viewBox="0 0 24 24"
-										class="size-3.5"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="2"
-										stroke-linejoin="round"
-									>
-										<path
-											d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
-										/>
-									</svg>
+									<Icon name="folder" class="size-3.5" />
 									Side projects
 									<span class="text-secondary ml-auto tabular-nums">{counted ? 3 : 2}</span>
 								</p>
 							</div>
 							<div class="border-base-content/10 rounded-xl border p-2.5 opacity-60">
 								<p class="flex items-center gap-1.5 text-[11px] font-semibold">
-									<svg
-										viewBox="0 0 24 24"
-										class="size-3.5"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="2"
-										stroke-linejoin="round"
-									>
-										<path
-											d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
-										/>
-									</svg>
+									<Icon name="folder" class="size-3.5" />
 									Work
 									<span class="text-secondary ml-auto tabular-nums">5</span>
 								</p>

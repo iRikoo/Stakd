@@ -20,7 +20,7 @@ export type AuthError = {
 	message?: string;
 } | null;
 
-export const LINKING_CONFLICT_CODE = 'account_not_linked';
+const LINKING_CONFLICT_CODE = 'account_not_linked';
 
 const RATE_LIMITED = 'Too many attempts. Try again in a minute.';
 const LINKING_CONFLICT = 'This email already has an account. Sign in with your password.';

@@ -1,15 +1,8 @@
-export type Stage = 'idea' | 'exploring' | 'planned' | 'building' | 'shipped' | 'parked';
+import { STAGES, STAGE_LABELS, type Stage } from '#lib/stages.ts';
 
-export type SampleIdea = { title: string; meta: string; stage: Stage };
+type SampleIdea = { title: string; meta: string; stage: Stage };
 
-export const stages: { id: Stage; label: string }[] = [
-	{ id: 'idea', label: 'Idea' },
-	{ id: 'exploring', label: 'Exploring' },
-	{ id: 'planned', label: 'Planned' },
-	{ id: 'building', label: 'Building' },
-	{ id: 'shipped', label: 'Shipped' },
-	{ id: 'parked', label: 'Parked' }
-];
+export const stages = STAGES.map((id) => ({ id, label: STAGE_LABELS[id] }));
 
 export const sampleIdeas: SampleIdea[] = [
 	{

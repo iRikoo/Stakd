@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { type Stage, sampleIdeas, stages } from './sample-ideas';
+	import type { Stage } from '#lib/stages.ts';
+	import { sampleIdeas, stages } from './sample-ideas.ts';
 	import { stageColor } from '#lib/stage-colors.ts';
 	import { inview } from '#lib/inview.ts';
-	import StageTrack from './StageTrack.svelte';
+	import StageTrack from '#lib/components/StageTrack.svelte';
 
 	// One lap of the loop. Every column ends a lap with as many cards as it started with, and never
 	// holds more than three, so the board can run forever without changing height.

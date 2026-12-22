@@ -3,7 +3,7 @@
 	import { enhance } from '$app/forms';
 	import { ageLabel } from '#lib/age.ts';
 	import StageSelect from './StageSelect.svelte';
-	import StageTrack from './StageTrack.svelte';
+	import StageTrack from '#lib/components/StageTrack.svelte';
 	import type { Idea } from '#lib/types.ts';
 
 	let {
@@ -57,7 +57,7 @@
 			}).destroy}
 	>
 		<input type="hidden" name="id" value={idea.id} />
-		<div class="min-w-0 flex-1"><StageTrack stage={idea.stage} /></div>
+		<div class="min-w-0 flex-1"><StageTrack stage={idea.stage} animate /></div>
 		<StageSelect value={idea.stage} disabled={saving} compact />
 	</form>
 </div>

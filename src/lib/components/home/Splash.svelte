@@ -7,7 +7,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { stageColor } from '#lib/stage-colors.ts';
-	import { stages } from './sample-ideas';
+	import { stages } from './sample-ideas.ts';
 
 	let show = $state(!played);
 	onMount(() => {
