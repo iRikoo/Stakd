@@ -1,4 +1,6 @@
 export type Theme = 'light' | 'dark';
+/** What the theme menu offers. 'system' follows the device and is stored as no cookie at all. */
+export type ThemeChoice = Theme | 'system';
 
 export const THEME_COOKIE = 'theme';
 

@@ -34,11 +34,12 @@
 	/>
 {:else}
 	<ul class="mt-6 flex flex-col gap-2.5">
-		{#each data.ideas as idea (idea.id)}
+		{#each data.ideas as idea, i (idea.id)}
 			<IdeaRow
 				{idea}
 				projectName={idea.projectId ? (names.get(idea.projectId) ?? null) : null}
 				{stageAction}
+				index={i}
 			/>
 		{/each}
 	</ul>

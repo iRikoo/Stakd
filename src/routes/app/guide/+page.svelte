@@ -117,7 +117,7 @@
 		<ul class="text-secondary list-disc space-y-1 pl-5 text-sm">
 			<li>Capture first, sort later. A messy Inbox is fine.</li>
 			<li>Park ideas instead of deleting them; you might come back to them.</li>
-			<li>The sun and moon button in the top bar switches between light and dark.</li>
+			<li>The theme menu in the top bar offers system, light and dark. System follows your device.</li>
 			<li>This guide is always one click away: the ? button in the top bar.</li>
 		</ul>
 	</section>

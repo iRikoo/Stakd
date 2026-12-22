@@ -56,25 +56,32 @@
 	class="grid snap-x auto-cols-[260px] grid-flow-col gap-3 overflow-x-auto pb-2 md:grid-flow-row md:auto-cols-auto md:grid-cols-6 md:items-start md:overflow-x-visible"
 	data-testid="board-strip"
 >
-	{#each columns as col (col.stage)}
+	{#each columns as col, c (col.stage)}
 		<section
-			class="bg-base-200/60 border-base-content/10 snap-start self-start rounded-2xl border p-3"
+			style:--i={c}
+			class="rise bg-base-200/60 border-base-content/10 snap-start self-start rounded-2xl border p-3"
 			aria-labelledby="col-{col.stage}"
 		>
 			<div class="mb-2.5 flex items-center gap-2 px-1">
 				<span
-					class="size-2.5 shrink-0 rounded-full {col.stage === 'parked' ? 'opacity-60' : ''}"
+					class="size-2.5 shrink-0 rounded-full {col.stage === 'parked'
+						? 'opacity-60'
+						: ''} {col.stage === 'building' && col.items.length ? 'dot-live' : ''}"
 					style:background-color={stageColor[col.stage]}
+					style:color={stageColor[col.stage]}
 					aria-hidden="true"
 				></span>
 				<h2 id="col-{col.stage}" class="text-sm font-semibold">{STAGE_LABELS[col.stage]}</h2>
-				<span class="text-secondary ml-auto text-xs tabular-nums" data-testid="count-{col.stage}"
-					>{col.items.length}</span
-				>
+				{#key col.items.length}
+					<span
+						class="text-secondary pop ml-auto text-xs tabular-nums"
+						data-testid="count-{col.stage}">{col.items.length}</span
+					>
+				{/key}
 			</div>
 			{#if col.items.length === 0}
 				<p
-					class="text-secondary border-base-content/15 rounded-xl border border-dashed px-3 py-4 text-center text-[13px]"
+					class="fade-in text-secondary border-base-content/15 rounded-xl border border-dashed px-3 py-4 text-center text-[13px]"
 				>
 					Nothing here
 				</p>
@@ -86,7 +93,7 @@
 							out:send={{ key: idea.id }}
 							animate:flip={{ duration }}
 						>
-							<div class={firstLoad ? 'card-in' : ''} style:--i={i}>
+							<div class={firstLoad ? 'card-in' : ''} style:--i={i} style:--c={c}>
 							<BoardCard
 								pulse={pulsing.has(idea.id)}
 								{idea}

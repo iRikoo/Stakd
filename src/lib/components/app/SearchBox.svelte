@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	import { navSearch } from '#lib/nav-search.ts';
 
-	// `open` only matters below `sm`, where the box is a row that the header icon expands.
+	// `open` only matters below `lg`, where the box is a row that the header icon expands.
 	let { open = false }: { open?: boolean } = $props();
 
 	let input: HTMLInputElement | undefined = $state();
@@ -27,7 +27,7 @@
 	method="GET"
 	action={here ? undefined : '/app/list'}
 	role="search"
-	class="order-last w-full items-center sm:order-none sm:flex sm:w-[220px] {open
+	class="order-last w-full items-center lg:order-none lg:flex lg:w-[220px] {open
 		? 'flex'
 		: 'hidden target:flex'}"
 	data-sveltekit-keepfocus
@@ -60,7 +60,7 @@
 		/>
 		{#if q}
 			<a
-				class="text-secondary hover:text-base-content absolute top-1/2 right-2 grid size-5 -translate-y-1/2 place-items-center rounded-full transition-colors"
+				class="pop text-secondary hover:text-base-content absolute top-1/2 right-2 grid size-5 -translate-y-1/2 place-items-center rounded-full transition-colors"
 				href={clearHref}
 				aria-label="Clear"
 			>

@@ -11,7 +11,8 @@
 <span class="flex gap-0.5" aria-hidden="true">
 	{#each STAGES as s, i (s)}
 		<i
-			class="h-1 flex-1 rounded-full"
+			class="seg h-1 flex-1 rounded-full"
+			style:--s={i}
 			style:background={i <= reached
 				? stageColor[s]
 				: 'color-mix(in oklab, currentColor 12%, transparent)'}

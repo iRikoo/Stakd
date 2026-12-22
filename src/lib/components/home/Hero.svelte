@@ -1,23 +1,29 @@
 <script lang="ts">
+	import { page } from '$app/state';
+
 	const words = 'Every idea, from first thought to shipped'.split(' ');
 </script>
 
-<section class="mx-auto max-w-[1120px] px-6 pt-16 pb-12 text-center sm:pt-24">
+<section class="mx-auto max-w-[1120px] px-6 pt-14 pb-12 text-center sm:pt-20">
 	<div>
 		<h1
-			class="mx-auto max-w-[13ch] text-[clamp(44px,8vw,96px)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance"
+			class="mx-auto max-w-[20ch] text-[clamp(44px,6.4vw,80px)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance"
 		>
 			{#each words as word, i (i)}<span class="word" style="--i:{i}">{word}</span
 				>{i < words.length - 1 ? ' ' : ''}{/each}
 		</h1>
 		<p
-			class="rise text-secondary mx-auto mt-6 max-w-[34rem] text-[clamp(19px,2.2vw,24px)] leading-[1.35] tracking-[-0.01em]"
+			class="rise text-secondary mx-auto mt-5 max-w-[42rem] text-balance text-[clamp(19px,2.2vw,24px)] leading-[1.35] tracking-[-0.01em]"
 		>
 			A private workspace that moves each project idea through clear stages, so nothing good gets
 			lost along the way.
 		</p>
 		<div class="rise mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-			<a class="btn btn-primary h-12 px-6 text-[17px] font-medium" href="/signup">Get started</a>
+			{#if page.data.user}
+				<a class="btn btn-primary h-12 px-6 text-[17px] font-medium" href="/app">Open your board</a>
+			{:else}
+				<a class="btn btn-primary h-12 px-6 text-[17px] font-medium" href="/signup">Get started</a>
+			{/if}
 			<a
 				class="text-primary group inline-flex items-center gap-1 rounded-lg text-[17px] hover:underline"
 				href="#how-it-works"
@@ -33,7 +39,9 @@
 				></a
 			>
 		</div>
-		<p class="rise text-secondary mt-4 text-sm">Sign in with Google, or with email and a password.</p>
+		{#if !page.data.user}
+			<p class="rise text-secondary mt-4 text-sm">Sign in with email and a password.</p>
+		{/if}
 	</div>
 </section>
 
@@ -42,19 +50,19 @@
 	.word {
 		display: inline-block;
 		animation: word 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-		animation-delay: calc(var(--i) * 70ms);
+		animation-delay: calc(var(--intro, 0s) + var(--i) * 70ms);
 	}
 	.rise {
 		animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 	p.rise {
-		animation-delay: 0.45s;
+		animation-delay: calc(var(--intro, 0s) + 0.45s);
 	}
 	div.rise {
-		animation-delay: 0.55s;
+		animation-delay: calc(var(--intro, 0s) + 0.55s);
 	}
 	p.rise ~ p.rise {
-		animation-delay: 0.65s;
+		animation-delay: calc(var(--intro, 0s) + 0.65s);
 	}
 	@keyframes word {
 		from {

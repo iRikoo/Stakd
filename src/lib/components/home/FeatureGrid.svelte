@@ -9,12 +9,12 @@
 		<h2
 			class="max-w-[16ch] text-[clamp(32px,5vw,56px)] leading-[1.07] font-semibold tracking-[-0.03em]"
 		>
-			Built around how ideas actually grow
+			Quick to add, easy to come back to
 		</h2>
 		<p
 			class="text-secondary mt-4 max-w-[28em] text-[clamp(19px,2.2vw,24px)] leading-[1.3] tracking-[-0.01em]"
 		>
-			Capture in seconds, sort at your own pace, and always know what comes next.
+			Write it down now. Sort it out when you have the time.
 		</p>
 	</div>
 
@@ -24,42 +24,42 @@
 				<h3>Capture fast</h3>
 				<p>Type a thought, press enter, move on. You can add detail later, when the idea has earned it.</p>
 			</div>
-			<div
-				class="bg-base-100 flex h-12 items-center gap-3 rounded-full pr-1.5 pl-5 text-[15px]"
-				aria-hidden="true"
-			>
-				<span class="typed">Weekend bread journal</span>
-				<b class="bg-primary text-primary-content ml-auto rounded-full px-4 py-2 text-sm font-medium"
-					>Add</b
-				>
+			<div aria-hidden="true">
+				<div class="panel flex h-12 items-center gap-3 rounded-full pr-1.5 pl-5 text-[15px]">
+					<span class="typed">Weekend bread journal</span>
+					<b class="bg-primary text-primary-content ml-auto rounded-full px-4 py-2 text-sm font-medium"
+						>Add</b
+					>
+				</div>
+				<ul class="divide-base-content/10 mt-4 divide-y px-5 text-[15px]">
+					{#each ['Shared packing lists', 'Library of local trail maps'] as title (title)}
+						<li class="flex items-center gap-3 py-3">
+							<i class="size-2 rounded-full" style:background={stageColor.idea}></i>{title}
+							<small class="text-secondary ml-auto text-[13px]">Inbox</small>
+						</li>
+					{/each}
+				</ul>
 			</div>
 		</article>
 		<article class="tile lg:col-span-2" style="--i:1">
-			<div>
-				<h3>Six clear stages</h3>
-				<p>Idea, Exploring, Planned, Building, Shipped, Parked.</p>
-			</div>
-			<div class="track" aria-hidden="true"><StageTrack stage="shipped" size="lg" /></div>
-		</article>
-		<article class="tile lg:col-span-2" style="--i:2">
 			<div>
 				<h3>Park, don’t delete</h3>
 				<p>Not the right time? Set it aside and bring it back when it is.</p>
 			</div>
 			<div
-				class="park bg-base-100 flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium"
+				class="park panel flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium"
 				aria-hidden="true"
 			>
 				<i class="size-2 rounded-full" style:background={stageColor.parked}></i>Sticker subscription
 				<small class="text-secondary ml-auto font-normal">Parked</small>
 			</div>
 		</article>
-		<article class="tile lg:col-span-2" style="--i:3">
+		<article class="tile lg:col-span-2" style="--i:2">
 			<div>
 				<h3>Private by design</h3>
 				<p>Your notes are visible only to you, behind a verified sign-in.</p>
 			</div>
-			<div class="bg-base-100 flex size-14 items-center justify-center rounded-full" aria-hidden="true">
+			<div class="panel flex size-14 items-center justify-center rounded-full" aria-hidden="true">
 				<svg
 					class="size-6"
 					viewBox="0 0 24 24"
@@ -75,20 +75,23 @@
 				>
 			</div>
 		</article>
-		<article class="tile lg:col-span-2" style="--i:4">
+		<article class="tile lg:col-span-4" style="--i:3">
 			<div>
 				<h3>Light and dark</h3>
 				<p>Follows your device, day or night, or pick one yourself.</p>
 			</div>
-			<div class="modes grid grid-cols-2 gap-2" aria-hidden="true">
-				<div class="rounded-xl bg-[#f5f5f7] p-3 text-[#1d1d1f]">
-					<div class="text-xs font-medium">Reading log</div>
-					<div class="mt-2 h-1 w-3/4 rounded-full" style:background={stageColor.shipped}></div>
-				</div>
-				<div class="rounded-xl bg-[#1d1d1f] p-3 text-[#f5f5f7]">
-					<div class="text-xs font-medium">Reading log</div>
-					<div class="mt-2 h-1 w-3/4 rounded-full" style:background={stageColor.shipped}></div>
-				</div>
+			<div class="modes grid grid-cols-2 gap-3 sm:gap-4" aria-hidden="true">
+				{#each ['light', 'dark'] as mode (mode)}
+					<div class="mode {mode} rounded-2xl p-4 sm:p-5">
+						<div class="flex items-center gap-2 text-[13px] font-semibold">
+							<i class="size-2 rounded-full" style:background={stageColor.shipped}></i>Shipped
+						</div>
+						<div class="mini mt-3 rounded-xl p-3">
+							<p class="text-[13px] font-medium">Reading log</p>
+							<div class="mt-3"><StageTrack stage="shipped" /></div>
+						</div>
+					</div>
+				{/each}
 			</div>
 		</article>
 	</div>
@@ -117,12 +120,30 @@
 		letter-spacing: -0.02em;
 		font-weight: 600;
 	}
-	.tile p {
+	.tile > :first-child p {
 		color: var(--color-secondary);
 		margin-top: 8px;
 		max-width: 24em;
 		font-size: 17px;
 		line-height: 1.4;
+	}
+	.panel {
+		background: light-dark(#fff, var(--color-base-300));
+	}
+	/* These two never follow the page theme: each one shows its own. */
+	.light {
+		background: #fff;
+		color: #1d1d1f;
+	}
+	.light .mini {
+		background: #f5f5f7;
+	}
+	.dark {
+		background: #0e0e11;
+		color: #f5f5f7;
+	}
+	.dark .mini {
+		background: #27272e;
 	}
 	@media (hover: hover) {
 		.tile:hover {
@@ -138,29 +159,7 @@
 		animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 		animation-delay: calc(var(--i) * 60ms);
 	}
-	/* The stage track fills left to right, the quick-add text types itself in. */
-	.tiles:global([data-inview]) .track :global(i) {
-		animation: fill 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-		transform-origin: left;
-	}
-	.tiles:global([data-inview]) .track :global(i:nth-child(2)) {
-		animation-delay: 0.36s;
-	}
-	.tiles:global([data-inview]) .track :global(i:nth-child(3)) {
-		animation-delay: 0.42s;
-	}
-	.tiles:global([data-inview]) .track :global(i:nth-child(4)) {
-		animation-delay: 0.48s;
-	}
-	.tiles:global([data-inview]) .track :global(i:nth-child(5)) {
-		animation-delay: 0.54s;
-	}
-	.tiles:global([data-inview]) .track :global(i:nth-child(6)) {
-		animation-delay: 0.6s;
-	}
-	.tiles:global([data-inview]) .track :global(i:first-child) {
-		animation-delay: 0.3s;
-	}
+	/* The quick-add text types itself in. */
 	.typed {
 		display: inline-block;
 		white-space: nowrap;
@@ -248,14 +247,6 @@
 			transform: none;
 		}
 	}
-	@keyframes fill {
-		from {
-			transform: scaleX(0);
-		}
-		to {
-			transform: none;
-		}
-	}
 	@keyframes type {
 		from {
 			clip-path: inset(0 100% 0 0);
@@ -267,7 +258,6 @@
 	@media (prefers-reduced-motion: reduce) {
 		.tile,
 		.tiles:global([data-inview]) .tile,
-		.tiles:global([data-inview]) .track :global(i),
 		.tiles:global([data-inview]) .typed,
 		.intro:global([data-inview]),
 		.tiles:global([data-inview]) .park,

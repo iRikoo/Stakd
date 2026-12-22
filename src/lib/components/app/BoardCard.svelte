@@ -35,7 +35,7 @@
 </script>
 
 <div
-	class="bg-(--card-surface) border-base-content/10 hover:border-base-content/20 flex flex-col gap-2 rounded-xl border px-3 py-2.5 transition-[transform,border-color,box-shadow] motion-safe:hover:-translate-y-0.5 hover:[box-shadow:var(--card-hover-shadow)] {pulse
+	class="bg-(--card-surface) border-base-content/10 hover:border-base-content/20 flex flex-col gap-2 rounded-xl border px-3 py-2.5 transition-[translate,border-color,box-shadow] duration-200 motion-safe:hover:-translate-y-0.5 hover:[box-shadow:var(--card-hover-shadow)] {pulse
 		? 'ship-pulse'
 		: ''}"
 >

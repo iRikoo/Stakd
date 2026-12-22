@@ -19,7 +19,7 @@
 	let busy = $state(false);
 	let ready = $state(false);
 	let signOutError = $state(false);
-	// On a phone the search row starts open when a search is active, until the user toggles it.
+	// Below lg the search row starts open when a search is active, until the user toggles it.
 	let toggled = $state<boolean | null>(null);
 	const hasQuery = $derived(navSearch(page.url, page.route.id).q !== '');
 	const searchOpen = $derived(toggled ?? hasQuery);
@@ -66,24 +66,32 @@
 <div
 	class="bg-base-100 text-base-content flex min-h-screen flex-col overflow-x-clip text-[17px] leading-[1.47]"
 >
-	<header class="border-base-300 border-b">
-		<div class="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2">
-			<a class="rounded-lg text-sm font-semibold tracking-tight" href="/app">StackNote</a>
+	<header class="header-in border-base-300 border-b">
+		<!--
+			The row fills up as the window widens: tabs join it at md, the search box replaces its
+			icon at lg, and the name shows at xl. Below md the tabs take their own row.
+		-->
+		<div
+			class="flex min-h-14 flex-wrap items-center gap-x-1 gap-y-1 px-5 py-2 sm:gap-x-2 lg:gap-x-4"
+		>
+			<a
+				class="mr-auto rounded-lg text-sm font-semibold tracking-tight md:mr-2 lg:mr-0"
+				href="/app">StackNote</a>
 			<nav
-				class="order-last flex w-full items-center gap-1 overflow-x-auto text-sm sm:order-none sm:w-auto"
+				class="order-last flex w-full items-center gap-1 overflow-x-auto text-sm md:order-none md:mr-auto md:w-auto"
 				aria-label="Main"
 			>
 				{#each links as link (link.href)}
 					<a
-						class="relative inline-flex h-8 items-center gap-2 rounded-lg px-2 whitespace-nowrap sm:px-3 transition-colors {link.active
-							? 'text-base-content font-semibold after:bg-primary after:absolute after:inset-x-2 after:bottom-0 sm:after:inset-x-3 after:h-0.5 after:rounded-full'
+						class="nav-link relative inline-flex h-8 items-center gap-1.5 rounded-lg px-2 whitespace-nowrap sm:gap-2 lg:px-3 transition-colors {link.active
+							? 'text-base-content font-semibold after:bg-primary after:absolute after:inset-x-2 after:bottom-0 lg:after:inset-x-3 after:h-0.5 after:rounded-full'
 							: 'text-secondary hover:bg-base-200 hover:text-base-content'}"
 						href={link.href}
 						aria-current={link.active ? 'page' : undefined}
 					>
 						<svg
 							viewBox="0 0 24 24"
-							class="size-4 shrink-0"
+							class="size-4 shrink-0 max-[359px]:hidden"
 							fill="none"
 							stroke="currentColor"
 							stroke-width="1.5"
@@ -109,8 +117,8 @@
 					</a>
 				{/each}
 			</nav>
-			<!-- Below sm the group dissolves into the header row, so the search can take its own row. -->
-			<div class="contents items-center gap-3 sm:ml-auto sm:flex">
+			<!-- Below lg the group dissolves into the header row, so the search can take its own row. -->
+			<div class="contents items-center gap-3 lg:flex">
 				<SearchBox open={searchOpen} />
 				{#snippet searchIcon()}
 					<svg
@@ -127,7 +135,7 @@
 					</svg>
 				{/snippet}
 				<button
-					class="btn btn-sm btn-circle btn-ghost ml-auto sm:hidden {ready ? '' : 'hidden'}"
+					class="btn btn-sm btn-circle btn-ghost lg:hidden {ready ? '' : 'hidden'}"
 					type="button"
 					aria-label="Search"
 					aria-expanded={searchOpen}
@@ -138,7 +146,7 @@
 				</button>
 				<noscript>
 					<a
-						class="btn btn-sm btn-circle btn-ghost ml-auto sm:hidden"
+						class="btn btn-sm btn-circle btn-ghost lg:hidden"
 						href="#nav-search"
 						aria-label="Search">{@render searchIcon()}</a
 					>
@@ -166,9 +174,9 @@
 					</svg>
 				</a>
 				<ThemeToggle stored={theme} />
-				<span class="text-secondary hidden max-w-[10rem] truncate text-sm sm:inline">{userName}</span>
+				<span class="text-secondary hidden max-w-[10rem] truncate text-sm xl:inline">{userName}</span>
 				<button
-					class="btn btn-sm rounded-full px-4"
+					class="btn btn-sm rounded-full px-3 whitespace-nowrap sm:px-4"
 					type="button"
 					onclick={signOut}
 					disabled={!ready || busy}>Sign out</button
@@ -182,7 +190,9 @@
 		{/if}
 	</header>
 	<main class="mx-auto w-full {width} flex-1 px-5 py-8">
-		{@render children()}
+		{#key path}
+			<div class="page-in">{@render children()}</div>
+		{/key}
 	</main>
 	<AppFooter />
 </div>

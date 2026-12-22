@@ -11,9 +11,9 @@
 	}: { message: string; hint?: string; stage?: Stage; children?: Snippet } = $props();
 </script>
 
-<div class="mx-auto mt-10 flex max-w-sm flex-col items-center gap-1 text-center">
+<div class="rise mx-auto mt-10 flex max-w-sm flex-col items-center gap-1 text-center">
 	<span
-		class="mb-3 grid size-14 place-items-center rounded-full"
+		class="float mb-3 grid size-14 place-items-center rounded-full"
 		style:background-color="color-mix(in oklab, {stageColor[stage]} 14%, transparent)"
 		style:color={stageColor[stage]}
 		aria-hidden="true"

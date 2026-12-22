@@ -106,12 +106,77 @@
 	}
 }
 
-/* Board cards: fade and rise in on first load, and a short ring pulse when one ships. */
+/*
+ * Motion. Everything here is off when the system asks for reduced motion (see the base layer).
+ * Entrances use `backwards` fill so a finished animation never pins `transform` or `opacity`
+ * and hover lifts (which use the `translate` property) keep working.
+ */
 @media (prefers-reduced-motion: no-preference) {
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+	}
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
+	}
+	@keyframes drop-in {
+		from {
+			opacity: 0;
+			transform: translateY(-6px);
+		}
+	}
+	@keyframes pop {
+		0% {
+			transform: scale(0.6);
+			opacity: 0;
+		}
+		60% {
+			transform: scale(1.15);
+		}
+	}
+	@keyframes grow-x {
+		from {
+			transform: scaleX(0);
+		}
+	}
+	@keyframes spin-in {
+		from {
+			opacity: 0;
+			transform: rotate(-90deg) scale(0.6);
+		}
+	}
+	@keyframes float {
+		50% {
+			transform: translateY(-4px);
+		}
+	}
+	@keyframes breathe {
+		0% {
+			box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 45%, transparent);
+		}
+		70%,
+		100% {
+			box-shadow: 0 0 0 6px color-mix(in oklab, currentColor 0%, transparent);
+		}
+	}
+	@keyframes shake {
+		20%,
+		60% {
+			transform: translateX(-3px);
+		}
+		40%,
+		80% {
+			transform: translateX(3px);
+		}
+	}
 	@keyframes card-in {
 		from {
 			opacity: 0;
-			transform: translateY(6px);
+			transform: translateY(6px) scale(0.98);
 		}
 	}
 	@keyframes ship-pulse {
@@ -122,9 +187,78 @@
 			box-shadow: 0 0 0 8px color-mix(in oklab, var(--color-primary) 0%, transparent);
 		}
 	}
+
+	/* Page content eases in on every route change; the header drops in once. */
+	.page-in {
+		animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+	}
+	.header-in {
+		animation: drop-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+	}
+
+	/* Staggered entrance for lists, columns and rows: set --i to the item's index. */
+	.rise {
+		animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+		animation-delay: calc(var(--i, 0) * 45ms + var(--rise-base, 0ms));
+	}
+	.fade-in {
+		animation: fade-in 0.5s ease-out backwards;
+		animation-delay: var(--rise-base, 0ms);
+	}
+	.pop {
+		animation: pop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+	}
+	.spin-in {
+		animation: spin-in 0.35s cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+	}
+	.float {
+		animation: float 3.5s ease-in-out infinite;
+	}
+
+	/* The active tab's underline grows out from the centre. */
+	.nav-link[aria-current='page']::after {
+		animation: grow-x 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+	}
+	.nav-link svg {
+		transition: transform 0.2s ease;
+	}
+	.nav-link:hover svg {
+		transform: translateY(-1px) scale(1.1);
+	}
+
+	/* Stage track segments fill left to right, and recolour smoothly when the stage changes. */
+	.seg {
+		transform-origin: left;
+		transition: background-color 0.35s ease;
+		animation: grow-x 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+		animation-delay: calc(var(--s, 0) * 40ms + var(--rise-base, 120ms));
+	}
+
+	/* Work in progress: the Building dot breathes. */
+	.dot-live {
+		animation: breathe 2.2s ease-out infinite;
+	}
+
+	/* Errors give a short shake, confirmations fade in. */
+	[role='alert'] {
+		animation: shake 0.35s ease-in-out, fade-in 0.2s ease-out backwards;
+	}
+	[role='status'] {
+		animation: fade-in 0.3s ease-out backwards;
+	}
+
+	/* Buttons press in a little. */
+	.btn {
+		transition-property: color, background-color, border-color, box-shadow, scale;
+		transition-duration: 0.2s;
+	}
+	.btn:active:not(:disabled) {
+		scale: 0.96;
+	}
+
 	.card-in {
-		animation: card-in 0.35s ease-out backwards;
-		animation-delay: calc(var(--i, 0) * 35ms);
+		animation: card-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+		animation-delay: calc(var(--c, 0) * 60ms + var(--i, 0) * 40ms + 120ms);
 	}
 	.ship-pulse {
 		animation: ship-pulse 0.6s ease-out;

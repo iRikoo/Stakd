@@ -49,10 +49,10 @@
 		autocomplete="off"
 		maxlength="100"
 	/>
-	<button class="btn btn-primary h-12 gap-1.5 rounded-full pr-6 pl-4" type="submit">
+	<button class="group btn btn-primary h-12 gap-1.5 rounded-full pr-6 pl-4" type="submit">
 		<svg
 			viewBox="0 0 24 24"
-			class="size-4"
+			class="size-4 transition-transform duration-300 group-hover:rotate-90"
 			fill="none"
 			stroke="currentColor"
 			stroke-width="2.5"
@@ -72,9 +72,10 @@
 	<EmptyState message="No projects yet." hint="Name one above and press Enter." stage="planned" />
 {:else}
 	<ul class="mt-6 flex flex-col gap-2.5">
-		{#each data.projects as p (p.id)}
+		{#each data.projects as p, i (p.id)}
 			<li
-				class="bg-base-200 flex flex-col gap-2.5 rounded-2xl px-5 py-3.5 shadow-sm transition-shadow hover:shadow-md"
+				style:--i={Math.min(i, 12)}
+				class="rise bg-base-200 flex flex-col gap-2.5 rounded-2xl px-5 py-3.5 shadow-sm transition-[translate,box-shadow] duration-200 hover:shadow-md motion-safe:hover:-translate-y-0.5"
 			>
 				<div class="flex items-center gap-3">
 					<a class="min-w-0 flex-1 truncate font-medium" href="/app/projects/{p.id}">{p.name}</a>
@@ -89,8 +90,11 @@
 					title={stageText(p.stages)}
 					data-testid="stage-bar"
 				>
-					{#each STAGES.filter((s) => p.stages[s]) as s (s)}
+					{#each STAGES.filter((s) => p.stages[s]) as s, si (s)}
 						<span
+							class="seg"
+							style:--s={si}
+							style:--rise-base="{200 + Math.min(i, 12) * 45}ms"
 							style:width="{((p.stages[s] ?? 0) / total(p.stages)) * 100}%"
 							style:background-color={stageColor[s]}
 						></span>
