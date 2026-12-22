@@ -37,7 +37,10 @@
 		close();
 	}
 
+	// `open` follows the <details> through its `toggle` event, which fires a moment after the menu
+	// opens. Read and set the element itself, so closing right after opening isn't missed.
 	function close() {
+		if (menu) menu.open = false;
 		open = false;
 		trigger?.focus();
 	}
@@ -48,10 +51,10 @@
 
 <svelte:document
 	onclick={(e) => {
-		if (open && outside(e.target)) open = false;
+		if (menu?.open && outside(e.target)) menu.open = false;
 	}}
 	onkeydown={(e) => {
-		if (open && e.key === 'Escape') close();
+		if (menu?.open && e.key === 'Escape') close();
 	}}
 />
 
@@ -86,7 +89,7 @@
 	bind:this={menu}
 	bind:open
 	onfocusout={(e) => {
-		if (outside(e.relatedTarget)) open = false;
+		if (menu && outside(e.relatedTarget)) menu.open = false;
 	}}
 >
 	<summary
