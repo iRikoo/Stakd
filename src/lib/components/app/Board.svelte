@@ -42,6 +42,7 @@
 	});
 
 	const stageAction = $derived(actionHref(page.url, 'stage'));
+	const nextStepAction = $derived(actionHref(page.url, 'nextStep'));
 	const columns = $derived(
 		STAGES.map((stage) => ({ stage, items: ideas.filter((i) => i.stage === stage) }))
 	);
@@ -105,6 +106,7 @@
 											: null
 										: undefined}
 									{stageAction}
+									{nextStepAction}
 								/>
 							</div>
 						</li>

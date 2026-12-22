@@ -3,6 +3,7 @@
 	import Board from '#lib/components/app/Board.svelte';
 	import EmptyState from '#lib/components/app/EmptyState.svelte';
 	import QuickAdd from '#lib/components/app/QuickAdd.svelte';
+	import PickUpAgain from '#lib/components/app/PickUpAgain.svelte';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import WelcomeGuide from '#lib/components/app/WelcomeGuide.svelte';
 	import { boardSummary } from '#lib/board-summary.ts';
@@ -12,7 +13,9 @@
 
 	const names = $derived(new Map(data.projects.map((p) => [p.id, p.name])));
 	const createError = $derived(form?.action === 'create' ? String(form.message) : undefined);
-	const stageError = $derived(form?.action === 'stage' ? String(form.message) : undefined);
+	const cardError = $derived(
+		form?.action === 'stage' || form?.action === 'nextStep' ? String(form.message) : undefined
+	);
 </script>
 
 <svelte:head>
@@ -25,8 +28,8 @@
 	<QuickAdd action={actionHref(page.url, 'create')} error={createError} />
 </div>
 
-{#if stageError}
-	<p role="alert" class="text-error mb-3 px-5 text-sm">{stageError}</p>
+{#if cardError}
+	<p role="alert" class="text-error mb-3 px-5 text-sm">{cardError}</p>
 {/if}
 
 {#if data.showWelcome}
@@ -36,3 +39,7 @@
 {/if}
 
 <Board ideas={data.ideas} projectNames={names} />
+
+{#if data.quiet.length > 0}
+	<PickUpAgain items={data.quiet} stageAction={actionHref(page.url, 'stage')} />
+{/if}

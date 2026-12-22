@@ -11,7 +11,9 @@
 	let { data, form } = $props();
 
 	const createError = $derived(form?.action === 'create' ? String(form.message) : undefined);
-	const stageError = $derived(form?.action === 'stage' ? String(form.message) : undefined);
+	const cardError = $derived(
+		form?.action === 'stage' || form?.action === 'nextStep' ? String(form.message) : undefined
+	);
 	const renameError = $derived(form?.action === 'rename' ? String(form.message) : undefined);
 	const renameValue = $derived(
 		form?.action === 'rename' && form.values ? form.values.name : data.project.name
@@ -62,8 +64,8 @@
 	<QuickAdd action={actionHref(page.url, 'create')} error={createError} />
 </div>
 
-{#if stageError}
-	<p role="alert" class="text-error mb-3 px-5 text-sm">{stageError}</p>
+{#if cardError}
+	<p role="alert" class="text-error mb-3 px-5 text-sm">{cardError}</p>
 {/if}
 
 <Board ideas={data.ideas} showProject={false} />

@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { ageLabel } from '#lib/age.ts';
+	import NextStep from './NextStep.svelte';
 	import StageSelect from './StageSelect.svelte';
 	import StageTrack from '#lib/components/StageTrack.svelte';
 	import type { Idea } from '#lib/types.ts';
@@ -10,11 +11,13 @@
 		idea,
 		projectName,
 		stageAction,
+		nextStepAction,
 		pulse = false
 	}: {
 		idea: Idea;
 		projectName: string | null | undefined;
 		stageAction: string;
+		nextStepAction: string;
 		pulse?: boolean;
 	} = $props();
 
@@ -43,6 +46,7 @@
 		{idea.title}
 	</a>
 	<span class="text-secondary truncate text-xs tabular-nums" title={meta}>{meta}</span>
+	<NextStep {idea} action={nextStepAction} />
 	<form
 		method="POST"
 		action={stageAction}

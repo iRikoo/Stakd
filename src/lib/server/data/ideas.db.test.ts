@@ -71,6 +71,19 @@ describe('ideas data module', () => {
 		expect(await updateIdea(a, crypto.randomUUID(), {})).toBeNull();
 	});
 
+	it('next step is trimmed, cleared when blank, limited and private', async () => {
+		const idea = (await createIdea(a, { title: 'T' }))!;
+		expect(idea.nextStep).toBeNull();
+		expect((await updateIdea(a, idea.id, { nextStep: '  Call Sam  ' }))!.nextStep).toBe('Call Sam');
+		expect((await updateIdea(a, idea.id, { title: 'T2' }))!.nextStep).toBe('Call Sam');
+		expect((await listIdeas(a, { q: 'call s' })).map((i) => i.id)).toEqual([idea.id]);
+		await expect(updateIdea(a, idea.id, { nextStep: 'x'.repeat(201) })).rejects.toThrow(
+			ValidationError
+		);
+		expect(await updateIdea(b, idea.id, { nextStep: 'Nope' })).toBeNull();
+		expect((await updateIdea(a, idea.id, { nextStep: '  ' }))!.nextStep).toBeNull();
+	});
+
 	it('assigns and unassigns projects', async () => {
 		const p = await createProject(a, { name: 'P' });
 		const idea = (await createIdea(a, { title: 'In P', projectId: p.id }))!;
@@ -205,7 +218,16 @@ describe('ideas data module', () => {
 
 	it('rows have no user_id', async () => {
 		const idea = (await createIdea(a, { title: 'I' }))!;
-		const keys = ['body', 'createdAt', 'id', 'projectId', 'stage', 'title', 'updatedAt'];
+		const keys = [
+			'body',
+			'createdAt',
+			'id',
+			'nextStep',
+			'projectId',
+			'stage',
+			'title',
+			'updatedAt'
+		];
 		for (const row of [idea, await getIdea(a, idea.id), (await listIdeas(a))[0]]) {
 			expect(Object.keys(row!).sort()).toEqual(keys);
 		}

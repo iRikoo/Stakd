@@ -1,7 +1,8 @@
 import type { PageServerLoad } from './$types';
 import { listIdeas, listProjects } from '#lib/server/data/index.ts';
 import { requireUserId } from '#lib/server/forms.ts';
-import { createAction, stageAction } from '#lib/server/idea-actions.ts';
+import { createAction, nextStepAction, stageAction } from '#lib/server/idea-actions.ts';
+import { quietIdeas, quietLabel } from '#lib/quiet-ideas.ts';
 import { parseViewQuery } from '#lib/view-query.ts';
 import { GUIDE_COOKIE, guideSeen } from '#lib/guide.ts';
 
@@ -9,10 +10,20 @@ export const load: PageServerLoad = async ({ locals, url, cookies }) => {
 	const userId = requireUserId(locals);
 	const { q } = parseViewQuery(url, []);
 	const [ideas, projects] = await Promise.all([listIdeas(userId, { q }), listProjects(userId)]);
-	return { ideas, projects, q, showWelcome: !guideSeen(cookies.get(GUIDE_COOKIE)) };
+	const now = new Date();
+	// A search is about finding one idea, so the reminders stay out of the way.
+	const quiet = q ? [] : quietIdeas(ideas, now);
+	return {
+		ideas,
+		projects,
+		q,
+		quiet: quiet.map((idea) => ({ idea, label: quietLabel(idea.updatedAt, now) })),
+		showWelcome: !guideSeen(cookies.get(GUIDE_COOKIE))
+	};
 };
 
 export const actions = {
 	create: createAction(),
-	stage: stageAction
+	stage: stageAction,
+	nextStep: nextStepAction
 };

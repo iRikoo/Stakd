@@ -8,7 +8,7 @@ import {
 	renameProject
 } from '#lib/server/data/index.ts';
 import { isEnhanced, requireUserId, scopedError, str } from '#lib/server/forms.ts';
-import { createAction, returnTo, stageAction } from '#lib/server/idea-actions.ts';
+import { createAction, nextStepAction, returnTo, stageAction } from '#lib/server/idea-actions.ts';
 import { parseViewQuery } from '#lib/view-query.ts';
 
 export const load: PageServerLoad = async ({ locals, params, url }) => {
@@ -52,5 +52,6 @@ export const actions: Actions = {
 		redirect(303, '/app/projects');
 	},
 	create: createAction((p) => p.id),
-	stage: stageAction
+	stage: stageAction,
+	nextStep: nextStepAction
 };

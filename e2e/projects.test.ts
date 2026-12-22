@@ -174,7 +174,7 @@ test('project rows show a stage bar', async ({ page }) => {
 		.first()
 		.selectOption('building');
 	await expect(
-		page.getByRole('region', { name: 'Building', exact: true }).getByRole('link')
+		page.getByRole('region', { name: 'Building', exact: true }).getByRole('listitem')
 	).toHaveCount(1);
 	await page.goto('/app/projects');
 	await page.waitForLoadState('networkidle');

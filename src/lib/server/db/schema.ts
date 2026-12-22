@@ -40,6 +40,7 @@ export const ideas = mysqlTable(
 		}),
 		title: varchar('title', { length: 200 }).notNull(),
 		body: mediumtext('body'),
+		nextStep: varchar('next_step', { length: 200 }),
 		stage: mysqlEnum('stage', STAGES).notNull().default('idea'),
 		createdAt: timestamp('created_at', { fsp: 3 })
 			.default(sql`(now(3))`)

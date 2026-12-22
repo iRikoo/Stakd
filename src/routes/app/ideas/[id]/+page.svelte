@@ -18,6 +18,7 @@
 			: {
 					title: data.idea.title,
 					body: data.idea.body ?? '',
+					nextStep: data.idea.nextStep ?? '',
 					projectId: data.idea.projectId ?? 'inbox',
 					stage: data.idea.stage as string
 				}
@@ -73,6 +74,23 @@
 				aria-invalid={err?.field === 'title' ? 'true' : undefined}
 			/>
 			{#if err?.field === 'title'}
+				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
+			{/if}
+		</div>
+		<div>
+			<label class="text-secondary mb-2 block text-sm" for="nextStep">Next step</label>
+			<input
+				id="nextStep"
+				name="nextStep"
+				type="text"
+				class="input bg-base-200 h-12 w-full rounded-full border-0 px-5"
+				value={v.nextStep}
+				placeholder="The one thing to do next"
+				autocomplete="off"
+				maxlength="200"
+				aria-invalid={err?.field === 'nextStep' ? 'true' : undefined}
+			/>
+			{#if err?.field === 'nextStep'}
 				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
 			{/if}
 		</div>

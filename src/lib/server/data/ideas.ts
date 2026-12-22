@@ -10,6 +10,8 @@ export type Idea = {
 	id: string;
 	title: string;
 	body: string | null;
+	/** The one thing to do next, or null when none is set. */
+	nextStep: string | null;
 	stage: Stage;
 	projectId: string | null;
 	createdAt: Date;
@@ -18,6 +20,7 @@ export type Idea = {
 
 const MAX_TITLE = 200;
 const MAX_BODY = 20000;
+const MAX_NEXT_STEP = 200;
 export const MAX_QUERY = 200;
 
 export type IdeaFilter = {
@@ -32,6 +35,7 @@ const columns = {
 	id: ideas.id,
 	title: ideas.title,
 	body: ideas.body,
+	nextStep: ideas.nextStep,
 	stage: ideas.stage,
 	projectId: ideas.projectId,
 	createdAt: ideas.createdAt,
@@ -54,6 +58,16 @@ function cleanBody(raw: string | null): string | null {
 		throw new ValidationError('body', `Body must be at most ${MAX_BODY} characters`);
 	}
 	return raw.trim() === '' ? null : raw;
+}
+
+function cleanNextStep(raw: string | null): string | null {
+	if (raw === null) return null;
+	if (typeof raw !== 'string') throw new ValidationError('nextStep', 'Next step must be text');
+	const step = raw.trim();
+	if (charCount(step) > MAX_NEXT_STEP) {
+		throw new ValidationError('nextStep', `Next step must be at most ${MAX_NEXT_STEP} characters`);
+	}
+	return step === '' ? null : step;
 }
 
 // MySQL errno 1452: FK violation, e.g. the project was deleted mid-request.
@@ -83,7 +97,7 @@ export async function listIdeas(userId: string, filter: IdeaFilter = {}): Promis
 	if (q) {
 		// MySQL's default LIKE escape character is a backslash.
 		const pat = '%' + q.replace(/[\\%_]/g, (c) => '\\' + c) + '%';
-		const match = or(like(ideas.title, pat), like(ideas.body, pat));
+		const match = or(like(ideas.title, pat), like(ideas.nextStep, pat), like(ideas.body, pat));
 		if (match) conditions.push(match);
 	}
 	const order =
@@ -140,11 +154,18 @@ export async function createIdea(
 export async function updateIdea(
 	userId: string,
 	id: string,
-	changes: { title?: string; body?: string | null; stage?: Stage; projectId?: string | null }
+	changes: {
+		title?: string;
+		body?: string | null;
+		nextStep?: string | null;
+		stage?: Stage;
+		projectId?: string | null;
+	}
 ): Promise<Idea | null> {
 	const set: Partial<typeof ideas.$inferInsert> = {};
 	if (changes.title !== undefined) set.title = cleanTitle(changes.title);
 	if (changes.body !== undefined) set.body = cleanBody(changes.body);
+	if (changes.nextStep !== undefined) set.nextStep = cleanNextStep(changes.nextStep);
 	if (changes.stage !== undefined) set.stage = cleanStage(changes.stage);
 	if (changes.projectId !== undefined) {
 		if (changes.projectId !== null && !(await getProject(userId, changes.projectId))) {

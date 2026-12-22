@@ -26,6 +26,7 @@ export const actions: Actions = {
 		const values = {
 			title,
 			body: str(form, 'body'),
+			nextStep: str(form, 'nextStep'),
 			projectId: str(form, 'projectId') || 'inbox',
 			stage: str(form, 'stage')
 		};
@@ -36,6 +37,8 @@ export const actions: Actions = {
 			const updated = await updateIdea(userId, params.id, {
 				title,
 				body: values.body,
+				// Left alone when the form doesn't have the field.
+				nextStep: form.has('nextStep') ? values.nextStep : undefined,
 				projectId: optionalProjectId(form),
 				stage: stageFrom(form)
 			});

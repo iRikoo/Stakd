@@ -65,6 +65,20 @@
 				</dd>
 			</div>
 			<div>
+				<dt class="font-medium">Set a next step</dt>
+				<dd class="text-secondary">
+					Write down the one thing to do next, right on the card. Tick it off when it's done and add
+					the following one.
+				</dd>
+			</div>
+			<div>
+				<dt class="font-medium">Pick up again</dt>
+				<dd class="text-secondary">
+					Ideas you're exploring, planning or building show up under the board after a week without
+					changes. Carry on with them, or park them.
+				</dd>
+			</div>
+			<div>
 				<dt class="font-medium">Edit or delete</dt>
 				<dd class="text-secondary">
 					Click an idea's title to open it. There you can rename it, write a longer note, change its
@@ -104,7 +118,8 @@
 			<div>
 				<dt class="font-medium">Search</dt>
 				<dd class="text-secondary">
-					The search box in the top bar finds ideas by title or note on whichever page you're on.
+					The search box in the top bar finds ideas by title, next step or note on whichever page
+					you're on.
 				</dd>
 			</div>
 		</dl>
