@@ -42,13 +42,26 @@
 	<title>{data.idea.title} · StackNote</title>
 </svelte:head>
 
-<a class="text-secondary text-sm" href="/app">Back to ideas</a>
+<a
+	class="text-secondary hover:text-base-content group -ml-1 inline-flex items-center gap-1 rounded-lg pr-1 text-sm transition-colors"
+	href="/app"
+	><svg
+		class="size-4 transition-transform group-hover:-translate-x-0.5"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg
+	>Back to ideas</a
+>
 <h1 class="mt-3 mb-6 text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">Edit idea</h1>
 
 <form
 	method="POST"
 	action="?/save"
-	class="flex flex-col gap-5"
+	class="grid gap-5 md:grid-cols-[minmax(0,1fr)_260px] md:items-start md:gap-x-6"
 	{@attach (node) =>
 		enhance(node, () => {
 			saving = true;
@@ -58,37 +71,39 @@
 			};
 		}).destroy}
 >
-	<div>
-		<label class="text-secondary mb-1.5 block px-5 text-sm" for="title">Title</label>
-		<input
-			id="title"
-			name="title"
-			type="text"
-			class="input bg-base-200 h-12 w-full rounded-full border-0 px-5"
-			value={v.title}
-			maxlength="200"
-			aria-invalid={err?.field === 'title' ? 'true' : undefined}
-		/>
-		{#if err?.field === 'title'}
-			<p role="alert" class="text-error mt-2 px-5 text-sm">{err.message}</p>
-		{/if}
-	</div>
-	<div>
-		<label class="text-secondary mb-1.5 block px-5 text-sm" for="body">Note</label>
-		<textarea
-			id="body"
-			name="body"
-			rows="6"
-			class="textarea bg-base-200 w-full rounded-2xl border-0 px-5 py-3"
-			aria-invalid={err?.field === 'body' ? 'true' : undefined}>{v.body}</textarea
-		>
-		{#if err?.field === 'body'}
-			<p role="alert" class="text-error mt-2 px-5 text-sm">{err.message}</p>
-		{/if}
-	</div>
-	<div class="grid gap-5 sm:grid-cols-2">
+	<div class="flex min-w-0 flex-col gap-5">
 		<div>
-			<label class="text-secondary mb-1.5 block px-5 text-sm" for="projectId">Project</label>
+			<label class="text-secondary mb-2 block text-sm" for="title">Title</label>
+			<input
+				id="title"
+				name="title"
+				type="text"
+				class="input bg-base-200 h-12 w-full rounded-full border-0 px-5"
+				value={v.title}
+				maxlength="200"
+				aria-invalid={err?.field === 'title' ? 'true' : undefined}
+			/>
+			{#if err?.field === 'title'}
+				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
+			{/if}
+		</div>
+		<div>
+			<label class="text-secondary mb-2 block text-sm" for="body">Note</label>
+			<textarea
+				id="body"
+				name="body"
+				rows="12"
+				class="textarea bg-base-200 w-full rounded-2xl border-0 px-5 py-3"
+				aria-invalid={err?.field === 'body' ? 'true' : undefined}>{v.body}</textarea
+			>
+			{#if err?.field === 'body'}
+				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
+			{/if}
+		</div>
+	</div>
+	<div class="flex min-w-0 flex-col gap-5">
+		<div>
+			<label class="text-secondary mb-2 block text-sm" for="projectId">Project</label>
 			<select
 				id="projectId"
 				name="projectId"
@@ -100,11 +115,11 @@
 				{/each}
 			</select>
 			{#if err?.field === 'projectId'}
-				<p role="alert" class="text-error mt-2 px-5 text-sm">{err.message}</p>
+				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
 			{/if}
 		</div>
 		<div>
-			<label class="text-secondary mb-1.5 block px-5 text-sm" for="stage">Stage</label>
+			<label class="text-secondary mb-2 block text-sm" for="stage">Stage</label>
 			<select
 				id="stage"
 				name="stage"
@@ -115,11 +130,11 @@
 				{/each}
 			</select>
 			{#if err?.field === 'stage'}
-				<p role="alert" class="text-error mt-2 px-5 text-sm">{err.message}</p>
+				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
 			{/if}
 		</div>
 	</div>
-	<div class="flex items-center gap-3">
+	<div class="flex items-center gap-3 md:col-start-1">
 		<button class="btn btn-primary rounded-full px-8" type="submit" disabled={saving}
 			>Save changes</button
 		>

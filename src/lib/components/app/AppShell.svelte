@@ -32,7 +32,7 @@
 	);
 	// Only `main` changes width between pages; the header always uses the wide width so the
 	// brand and nav stay put when switching tabs.
-	const width = $derived(wide ? 'max-w-[1280px]' : 'max-w-[720px]');
+	const width = $derived(wide ? 'max-w-[1680px]' : 'max-w-[960px]');
 	const links = $derived([
 		{ href: '/app', label: 'Board', icon: 'board', active: path === '/app' },
 		{
@@ -83,15 +83,15 @@
 			>
 				{#each links as link (link.href)}
 					<a
-						class="nav-link relative inline-flex h-8 items-center gap-1.5 rounded-lg px-2 whitespace-nowrap sm:gap-2 lg:px-3 transition-colors {link.active
-							? 'text-base-content font-semibold after:bg-primary after:absolute after:inset-x-2 after:bottom-0 lg:after:inset-x-3 after:h-0.5 after:rounded-full'
+						class="nav-link inline-flex h-8 items-center gap-1.5 rounded-full px-2 font-medium whitespace-nowrap sm:gap-2 sm:px-3 transition-colors {link.active
+							? 'bg-primary/15 text-base-content'
 							: 'text-secondary hover:bg-base-200 hover:text-base-content'}"
 						href={link.href}
 						aria-current={link.active ? 'page' : undefined}
 					>
 						<svg
 							viewBox="0 0 24 24"
-							class="size-4 shrink-0 max-[359px]:hidden"
+							class="size-4 shrink-0 max-[359px]:hidden {link.active ? 'text-primary' : ''}"
 							fill="none"
 							stroke="currentColor"
 							stroke-width="1.5"
@@ -152,7 +152,7 @@
 					>
 				</noscript>
 				<a
-					class="btn btn-sm btn-circle btn-ghost {path === '/app/guide' ? 'bg-base-200' : ''}"
+					class="btn btn-sm btn-circle btn-ghost {path === '/app/guide' ? 'bg-primary/15 text-primary' : ''}"
 					href="/app/guide"
 					aria-label="Guide"
 					title="Guide"

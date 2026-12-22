@@ -53,13 +53,13 @@
 </script>
 
 <div
-	class="grid snap-x auto-cols-[260px] grid-flow-col gap-3 overflow-x-auto pb-2 md:grid-flow-row md:auto-cols-auto md:grid-cols-6 md:items-start md:overflow-x-visible"
+	class="grid snap-x auto-cols-[260px] grid-flow-col gap-3 overflow-x-auto pb-2 md:grid-flow-row md:auto-cols-auto md:grid-cols-3 md:overflow-x-visible lg:grid-cols-6"
 	data-testid="board-strip"
 >
 	{#each columns as col, c (col.stage)}
 		<section
 			style:--i={c}
-			class="rise bg-base-200/60 border-base-content/10 snap-start self-start rounded-2xl border p-3"
+			class="rise bg-base-200/60 border-base-content/10 snap-start rounded-2xl border p-3"
 			aria-labelledby="col-{col.stage}"
 		>
 			<div class="mb-2.5 flex items-center gap-2 px-1">

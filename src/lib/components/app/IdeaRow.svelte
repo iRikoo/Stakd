@@ -29,7 +29,7 @@
 	<form
 		method="POST"
 		action={stageAction}
-		class="flex items-center gap-2"
+		class="flex items-center gap-2 pl-5.5 sm:pl-0"
 		{@attach (node) =>
 			enhance(node, () => {
 				saving = true;

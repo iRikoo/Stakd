@@ -26,11 +26,12 @@
 	<title>All ideas · StackNote</title>
 </svelte:head>
 
-<h1 class="mb-6 text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">All ideas</h1>
+<div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+<h1 class="text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">All ideas</h1>
 
 <form
 	method="GET"
-	class="mb-6 grid grid-cols-2 gap-2 md:flex md:items-center md:justify-end"
+	class="grid grid-cols-2 gap-2 md:flex md:items-center md:justify-end"
 	data-sveltekit-keepfocus
 	data-sveltekit-noscroll
 >
@@ -70,6 +71,7 @@
 	</select>
 	<noscript><button class="btn btn-sm col-span-2 rounded-full" type="submit">Apply</button></noscript>
 </form>
+</div>
 
 {#if stageError}
 	<p role="alert" class="text-error mb-3 px-5 text-sm">{stageError}</p>

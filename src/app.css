@@ -215,10 +215,6 @@
 		animation: float 3.5s ease-in-out infinite;
 	}
 
-	/* The active tab's underline grows out from the centre. */
-	.nav-link[aria-current='page']::after {
-		animation: grow-x 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-	}
 	.nav-link svg {
 		transition: transform 0.2s ease;
 	}

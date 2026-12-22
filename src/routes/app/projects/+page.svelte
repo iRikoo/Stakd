@@ -71,11 +71,11 @@
 {#if data.projects.length === 0}
 	<EmptyState message="No projects yet." hint="Name one above and press Enter." stage="planned" />
 {:else}
-	<ul class="mt-6 flex flex-col gap-2.5">
+	<ul class="mt-6 grid gap-3 md:grid-cols-2">
 		{#each data.projects as p, i (p.id)}
 			<li
 				style:--i={Math.min(i, 12)}
-				class="rise bg-base-200 flex flex-col gap-2.5 rounded-2xl px-5 py-3.5 shadow-sm transition-[translate,box-shadow] duration-200 hover:shadow-md motion-safe:hover:-translate-y-0.5"
+				class="rise bg-base-200 flex min-w-0 flex-col gap-3 rounded-2xl px-5 py-4 transition-[translate,box-shadow] duration-200 hover:shadow-md motion-safe:hover:-translate-y-0.5"
 			>
 				<div class="flex items-center gap-3">
 					<a class="min-w-0 flex-1 truncate font-medium" href="/app/projects/{p.id}">{p.name}</a>
@@ -100,6 +100,7 @@
 						></span>
 					{/each}
 				</div>
+				<p class="text-secondary -mt-1 text-xs" aria-hidden="true">{stageText(p.stages)}</p>
 			</li>
 		{/each}
 	</ul>

@@ -20,7 +20,7 @@
 <header class="bg-base-100/80 sticky top-0 z-40 text-sm backdrop-blur-xl backdrop-saturate-150">
 	<nav
 		aria-label="Primary"
-		class="mx-auto flex h-14 max-w-[1120px] items-center justify-between px-6"
+		class="flex h-14 items-center justify-between px-5"
 	>
 		{#if back}
 			<a

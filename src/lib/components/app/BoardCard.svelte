@@ -42,11 +42,11 @@
 	<a class="block text-sm leading-snug font-medium wrap-anywhere" href="/app/ideas/{idea.id}"
 		>{idea.title}</a
 	>
-	<StageTrack stage={idea.stage} />
+	<span class="text-secondary truncate text-xs tabular-nums" title={meta}>{meta}</span>
 	<form
 		method="POST"
 		action={stageAction}
-		class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"
+		class="flex items-center gap-2"
 		{@attach (node) =>
 			enhance(node, () => {
 				saving = true;
@@ -57,7 +57,7 @@
 			}).destroy}
 	>
 		<input type="hidden" name="id" value={idea.id} />
-		<span class="text-secondary min-w-0 truncate text-xs tabular-nums">{meta}</span>
+		<div class="min-w-0 flex-1"><StageTrack stage={idea.stage} /></div>
 		<StageSelect value={idea.stage} disabled={saving} compact />
 	</form>
 </div>
