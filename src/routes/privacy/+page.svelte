@@ -84,11 +84,7 @@
 					<h2 id="what-we-collect-heading">What we collect</h2>
 					<ul>
 						<li>Your name and email address.</li>
-						<li>Your password, stored only as a secure hash, if you sign up with email.</li>
-						<li>
-							Your Google account ID, profile picture and the sign-in tokens Google issues, if you
-							sign in with Google. We never receive your Google password.
-						</li>
+						<li>Your password, stored only as a secure hash.</li>
 						<li>The ideas, notes and projects you create.</li>
 						<li>Your IP address and browser type, recorded with each sign-in session.</li>
 					</ul>
@@ -96,9 +92,8 @@
 				<section id="how-we-collect-it" aria-labelledby="how-we-collect-it-heading" tabindex="-1">
 					<h2 id="how-we-collect-it-heading">How we collect it</h2>
 					<p>
-						From the forms you fill in when you sign up and use StackNote, from Google if you choose
-						to sign in with it, and automatically from your browser through cookies and requests to
-						our server.
+						From the forms you fill in when you sign up and use StackNote, and automatically from
+						your browser through cookies and requests to our server.
 					</p>
 				</section>
 				<section id="why-we-use-it" aria-labelledby="why-we-use-it-heading" tabindex="-1">
@@ -123,9 +118,8 @@
 					<h2 id="cookies-and-analytics-heading">Cookies and analytics</h2>
 					<p>
 						We use a sign-in cookie to keep you signed in, a theme cookie to remember light or dark
-						mode, and a guide cookie to remember that you closed the welcome tour. Signing in with
-						Google also uses a short-lived security cookie. We do not use ads, analytics or tracking
-						cookies.
+						mode, and a guide cookie to remember that you closed the welcome tour. We do not use
+						ads, analytics or tracking cookies.
 					</p>
 				</section>
 				<section
@@ -136,9 +130,7 @@
 					<h2 id="who-we-share-it-with-heading">Who we share it with</h2>
 					<p>
 						Your ideas, notes and projects are not shown to other users. Our hosting provider stores
-						data for us: [hosting provider]. If you sign in with Google, Google handles that sign-in
-						under its own privacy policy; we do not send it your ideas or notes. We do not sell your
-						personal data.
+						data for us: [hosting provider]. We do not sell your personal data.
 					</p>
 				</section>
 				<section
