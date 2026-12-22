@@ -1,5 +1,5 @@
 /** Pages that run the navbar search against themselves; every other app page sends it to the List. */
-const SEARCH_ROUTES = ['/app', '/app/list', '/app/inbox', '/app/projects/[id]'];
+const SEARCH_ROUTES = ['/app', '/app/list', '/app/inbox', '/app/shipped', '/app/projects/[id]'];
 
 export type NavSearch = {
 	/** True when the page searches itself. */

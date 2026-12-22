@@ -10,3 +10,14 @@ export function ageLabel(from: Date, now: Date = new Date()): string {
 	if (days < 60) return `${Math.floor(days / 7)}w`;
 	return `${Math.floor(days / 30)}mo`;
 }
+
+/** A number of days in words: "1 day", "12 days", "3 weeks", "2 months". */
+export function daysLabel(days: number): string {
+	const [n, unit] =
+		days < 14
+			? [days, 'day']
+			: days < 60
+				? [Math.floor(days / 7), 'week']
+				: [Math.floor(days / 30), 'month'];
+	return `${n} ${unit}${n === 1 ? '' : 's'}`;
+}

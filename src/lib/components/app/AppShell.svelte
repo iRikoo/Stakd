@@ -43,7 +43,8 @@
 			label: 'Projects',
 			icon: 'folder',
 			active: path.startsWith('/app/projects')
-		}
+		},
+		{ href: '/app/shipped', label: 'Shipped', icon: 'rocket', active: path === '/app/shipped' }
 	]);
 
 	async function signOut() {
@@ -70,7 +71,7 @@
 	<header class="header-in border-base-300 border-b">
 		<!--
 			The row fills up as the window widens: tabs join it at md, the search box replaces its
-			icon at lg, and the name shows at xl. Below md the tabs take their own row.
+			icon and the tabs gain icons at lg, and the name shows at xl. Below md the tabs take their own row.
 		-->
 		<div
 			class="flex min-h-14 flex-wrap items-center gap-x-1 gap-y-1 px-5 py-2 sm:gap-x-2 lg:gap-x-4"
@@ -87,7 +88,7 @@
 			>
 				{#each links as link (link.href)}
 					<a
-						class="nav-link inline-flex h-8 items-center gap-1.5 rounded-full px-2 font-medium whitespace-nowrap sm:gap-2 sm:px-3 transition-colors {link.active
+						class="nav-link inline-flex h-8 items-center gap-1.5 rounded-full px-2 max-[359px]:px-1 font-medium whitespace-nowrap sm:gap-2 sm:px-3 transition-colors {link.active
 							? 'bg-primary/15 text-base-content'
 							: 'text-secondary hover:bg-base-200 hover:text-base-content'}"
 						href={link.href}
@@ -95,7 +96,7 @@
 					>
 						<Icon
 							name={link.icon}
-							class="size-4 shrink-0 max-[359px]:hidden {link.active ? 'text-primary' : ''}"
+							class="hidden size-4 shrink-0 lg:block {link.active ? 'text-primary' : ''}"
 							stroke={1.5}
 						/>
 						{link.label}

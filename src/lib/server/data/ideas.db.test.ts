@@ -84,6 +84,32 @@ describe('ideas data module', () => {
 		expect((await updateIdea(a, idea.id, { nextStep: '  ' }))!.nextStep).toBeNull();
 	});
 
+	it('ship date is set once, kept by edits and cleared on leaving Shipped', async () => {
+		const idea = (await createIdea(a, { title: 'T' }))!;
+		expect(idea.shippedAt).toBeNull();
+		const before = Date.now();
+		const shipped = (await updateIdea(a, idea.id, { stage: 'shipped' }))!;
+		expect(shipped.shippedAt).toEqual(shipped.updatedAt);
+		expect(Math.abs(shipped.shippedAt!.getTime() - before)).toBeLessThan(5000);
+		await sleep(20);
+		const edited = (await updateIdea(a, idea.id, { title: 'T2', stage: 'shipped' }))!;
+		expect(edited.shippedAt).toEqual(shipped.shippedAt);
+		expect((await updateIdea(a, idea.id, { title: 'T3' }))!.shippedAt).toEqual(shipped.shippedAt);
+		expect((await updateIdea(a, idea.id, { stage: 'building' }))!.shippedAt).toBeNull();
+	});
+
+	it('lists shipped ideas by ship date, newest first', async () => {
+		const first = (await createIdea(a, { title: 'First' }))!;
+		await sleep(20);
+		const second = (await createIdea(a, { title: 'Second' }))!;
+		await updateIdea(a, second.id, { stage: 'shipped' });
+		await sleep(20);
+		await updateIdea(a, first.id, { stage: 'shipped' });
+		await createIdea(a, { title: 'Not shipped' });
+		const list = await listIdeas(a, { stage: 'shipped', sort: 'shipped' });
+		expect(list.map((i) => i.title)).toEqual(['First', 'Second']);
+	});
+
 	it('assigns and unassigns projects', async () => {
 		const p = await createProject(a, { name: 'P' });
 		const idea = (await createIdea(a, { title: 'In P', projectId: p.id }))!;
@@ -222,8 +248,10 @@ describe('ideas data module', () => {
 			'body',
 			'createdAt',
 			'id',
+			'link',
 			'nextStep',
 			'projectId',
+			'shippedAt',
 			'stage',
 			'title',
 			'updatedAt'

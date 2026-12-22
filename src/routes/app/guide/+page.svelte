@@ -116,6 +116,13 @@
 				</dd>
 			</div>
 			<div>
+				<dt class="font-medium"><a class="link-hover" href="/app/shipped">Shipped</a></dt>
+				<dd class="text-secondary">
+					Everything you've finished, with the date and how long it took. Open an idea to add a link
+					to it.
+				</dd>
+			</div>
+			<div>
 				<dt class="font-medium">Search</dt>
 				<dd class="text-secondary">
 					The search box in the top bar finds ideas by title, next step or note on whichever page

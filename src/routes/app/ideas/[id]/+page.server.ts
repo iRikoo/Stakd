@@ -27,6 +27,7 @@ export const actions: Actions = {
 			title,
 			body: str(form, 'body'),
 			nextStep: str(form, 'nextStep'),
+			link: str(form, 'link'),
 			projectId: str(form, 'projectId') || 'inbox',
 			stage: str(form, 'stage')
 		};
@@ -38,6 +39,7 @@ export const actions: Actions = {
 				title,
 				body: values.body,
 				// Left alone when the form doesn't have the field.
+				link: form.has('link') ? values.link : undefined,
 				nextStep: form.has('nextStep') ? values.nextStep : undefined,
 				projectId: optionalProjectId(form),
 				stage: stageFrom(form)

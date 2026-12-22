@@ -1,9 +1,10 @@
-import { and, count, desc, eq, isNotNull, isNull, like, or, type SQL } from 'drizzle-orm';
+import { and, count, desc, eq, isNotNull, isNull, like, or, sql, type SQL } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.ts';
 import { ideas } from '#lib/server/db/schema.ts';
 import { isStage, type Stage } from '#lib/stages.ts';
 import { ValidationError } from './errors.ts';
 import { getProject } from './projects.ts';
+import { cleanLink } from './link.ts';
 import { charCount } from './validate.ts';
 
 export type Idea = {
@@ -12,8 +13,12 @@ export type Idea = {
 	body: string | null;
 	/** The one thing to do next, or null when none is set. */
 	nextStep: string | null;
+	/** Where to see it: a repo, design or live site. Always http or https. */
+	link: string | null;
 	stage: Stage;
 	projectId: string | null;
+	/** When it reached Shipped; null in any other stage. */
+	shippedAt: Date | null;
 	createdAt: Date;
 	updatedAt: Date;
 };
@@ -28,7 +33,7 @@ export type IdeaFilter = {
 	inbox?: boolean;
 	stage?: Stage;
 	q?: string;
-	sort?: 'created' | 'updated';
+	sort?: 'created' | 'updated' | 'shipped';
 };
 
 const columns = {
@@ -36,8 +41,10 @@ const columns = {
 	title: ideas.title,
 	body: ideas.body,
 	nextStep: ideas.nextStep,
+	link: ideas.link,
 	stage: ideas.stage,
 	projectId: ideas.projectId,
+	shippedAt: ideas.shippedAt,
 	createdAt: ideas.createdAt,
 	updatedAt: ideas.updatedAt
 };
@@ -100,15 +107,16 @@ export async function listIdeas(userId: string, filter: IdeaFilter = {}): Promis
 		const match = or(like(ideas.title, pat), like(ideas.nextStep, pat), like(ideas.body, pat));
 		if (match) conditions.push(match);
 	}
-	const order =
-		filter.sort === 'updated'
-			? [desc(ideas.updatedAt), desc(ideas.id)]
-			: [desc(ideas.createdAt), desc(ideas.id)];
+	const sortColumn = {
+		created: ideas.createdAt,
+		updated: ideas.updatedAt,
+		shipped: ideas.shippedAt
+	}[filter.sort ?? 'created'];
 	return db
 		.select(columns)
 		.from(ideas)
 		.where(and(...conditions))
-		.orderBy(...order);
+		.orderBy(desc(sortColumn), desc(ideas.id));
 }
 
 export async function getIdea(userId: string, id: string): Promise<Idea | null> {
@@ -158,6 +166,7 @@ export async function updateIdea(
 		title?: string;
 		body?: string | null;
 		nextStep?: string | null;
+		link?: string | null;
 		stage?: Stage;
 		projectId?: string | null;
 	}
@@ -166,6 +175,7 @@ export async function updateIdea(
 	if (changes.title !== undefined) set.title = cleanTitle(changes.title);
 	if (changes.body !== undefined) set.body = cleanBody(changes.body);
 	if (changes.nextStep !== undefined) set.nextStep = cleanNextStep(changes.nextStep);
+	if (changes.link !== undefined) set.link = cleanLink(changes.link);
 	if (changes.stage !== undefined) set.stage = cleanStage(changes.stage);
 	if (changes.projectId !== undefined) {
 		if (changes.projectId !== null && !(await getProject(userId, changes.projectId))) {
@@ -174,10 +184,18 @@ export async function updateIdea(
 		set.projectId = changes.projectId;
 	}
 	if (Object.keys(set).length === 0) return getIdea(userId, id);
+	const now = new Date();
+	// The ship date is set on reaching Shipped, kept by later edits and cleared on leaving it.
+	const shippedAt =
+		set.stage === undefined
+			? undefined
+			: set.stage === 'shipped'
+				? sql`coalesce(${ideas.shippedAt}, ${sql.param(now, ideas.shippedAt)})`
+				: null;
 	try {
 		await db
 			.update(ideas)
-			.set({ ...set, updatedAt: new Date() })
+			.set({ ...set, shippedAt, updatedAt: now })
 			.where(and(eq(ideas.id, id), eq(ideas.userId, userId)));
 	} catch (e) {
 		// The project vanished between the ownership check and the update.

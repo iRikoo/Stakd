@@ -19,6 +19,7 @@
 					title: data.idea.title,
 					body: data.idea.body ?? '',
 					nextStep: data.idea.nextStep ?? '',
+					link: data.idea.link ?? '',
 					projectId: data.idea.projectId ?? 'inbox',
 					stage: data.idea.stage as string
 				}
@@ -137,6 +138,26 @@
 				{/each}
 			</select>
 			{#if err?.field === 'stage'}
+				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
+			{/if}
+		</div>
+		<div>
+			<label class="text-secondary mb-2 block text-sm" for="link">Link</label>
+			<input
+				id="link"
+				name="link"
+				type="text"
+				inputmode="url"
+				class="input bg-base-200 h-12 w-full rounded-full border-0 px-5"
+				value={v.link}
+				placeholder="github.com/you/project"
+				autocomplete="off"
+				autocapitalize="none"
+				spellcheck="false"
+				maxlength="500"
+				aria-invalid={err?.field === 'link' ? 'true' : undefined}
+			/>
+			{#if err?.field === 'link'}
 				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
 			{/if}
 		</div>

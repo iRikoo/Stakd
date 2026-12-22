@@ -1,3 +1,4 @@
+import { daysLabel } from '#lib/age.ts';
 import type { Stage } from '#lib/stages.ts';
 
 /** Stages where an idea is meant to be moving, so it should have a next step. */
@@ -25,12 +26,5 @@ export function quietIdeas<T extends { stage: Stage; updatedAt: Date }>(
 
 /** "Quiet for 12 days", "Quiet for 3 weeks", "Quiet for 2 months". */
 export function quietLabel(since: Date, now: Date): string {
-	const days = Math.floor((now.getTime() - since.getTime()) / DAY);
-	const [n, unit] =
-		days < 14
-			? [days, 'day']
-			: days < 60
-				? [Math.floor(days / 7), 'week']
-				: [Math.floor(days / 30), 'month'];
-	return `Quiet for ${n} ${unit}${n === 1 ? '' : 's'}`;
+	return `Quiet for ${daysLabel(Math.floor((now.getTime() - since.getTime()) / DAY))}`;
 }
