@@ -14,6 +14,7 @@ import {
 	deleteProject,
 	getIdea,
 	listIdeas,
+	listMoves,
 	listTags,
 	updateIdea
 } from './index.ts';
@@ -104,6 +105,36 @@ describe('ideas data module', () => {
 		expect(edited.shippedAt).toEqual(shipped.shippedAt);
 		expect((await updateIdea(a, idea.id, { title: 'T3' }))!.shippedAt).toEqual(shipped.shippedAt);
 		expect((await updateIdea(a, idea.id, { stage: 'building' }))!.shippedAt).toBeNull();
+	});
+
+	it('records real stage moves only, and keeps them private', async () => {
+		const idea = (await createIdea(a, { title: 'T' }))!;
+		expect(await listMoves(a, idea.id)).toEqual([]);
+		await updateIdea(a, idea.id, { stage: 'idea', title: 'Same stage' });
+		await updateIdea(a, idea.id, { stage: 'building' });
+		await sleep(20);
+		await updateIdea(a, idea.id, { title: 'No stage' });
+		const shipped = (await updateIdea(a, idea.id, { stage: 'shipped' }))!;
+		expect(await updateIdea(b, idea.id, { stage: 'parked' })).toBeNull();
+		const moves = await listMoves(a, idea.id);
+		expect(moves.map((m) => [m.from, m.to])).toEqual([
+			['idea', 'building'],
+			['building', 'shipped']
+		]);
+		expect(moves[1].at).toEqual(shipped.shippedAt);
+		expect(await listMoves(b, idea.id)).toEqual([]);
+	});
+
+	it('records moves made at the same moment as one chain', async () => {
+		const idea = (await createIdea(a, { title: 'T' }))!;
+		await Promise.all([
+			updateIdea(a, idea.id, { stage: 'planned' }),
+			updateIdea(a, idea.id, { stage: 'building' })
+		]);
+		const moves = await listMoves(a, idea.id);
+		expect(moves).toHaveLength(2);
+		expect(new Set(moves.map((m) => m.from)).has('idea')).toBe(true);
+		expect(new Set(moves.map((m) => m.from)).size).toBe(2);
 	});
 
 	it('lists shipped ideas by ship date, newest first', async () => {

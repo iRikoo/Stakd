@@ -21,3 +21,13 @@ export function daysLabel(days: number): string {
 				: [Math.floor(days / 30), 'month'];
 	return `${n} ${unit}${n === 1 ? '' : 's'}`;
 }
+
+/** "Dec 22, 2026" in the given time zone, or the viewer's own when it is undefined. */
+export function shortDate(date: Date, timeZone?: string): string {
+	return date.toLocaleDateString('en-US', {
+		month: 'short',
+		day: 'numeric',
+		year: 'numeric',
+		timeZone
+	});
+}

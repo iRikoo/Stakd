@@ -87,6 +87,19 @@
 				</dd>
 			</div>
 			<div>
+				<dt class="font-medium">Surprise me</dt>
+				<dd class="text-secondary">
+					Not sure what to work on? This button on the Board picks a random idea you haven't
+					started.
+				</dd>
+			</div>
+			<div>
+				<dt class="font-medium">See its history</dt>
+				<dd class="text-secondary">
+					Open an idea to see when it moved between stages and how long it stayed in each.
+				</dd>
+			</div>
+			<div>
 				<dt class="font-medium">Edit or delete</dt>
 				<dd class="text-secondary">
 					Click an idea's title to open it. There you can rename it, write a longer note, change its

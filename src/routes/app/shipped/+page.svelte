@@ -2,7 +2,8 @@
 	import { onMount } from 'svelte';
 	import EmptyState from '#lib/components/app/EmptyState.svelte';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
-	import { byYear, shipDate, tookLabel } from '#lib/shipped.ts';
+	import { shortDate } from '#lib/age.ts';
+	import { byYear, tookLabel } from '#lib/shipped.ts';
 
 	let { data } = $props();
 
@@ -58,7 +59,7 @@
 								{#if idea.shippedAt}
 									<p class="text-secondary shrink-0 tabular-nums">
 										<time datetime={idea.shippedAt.toISOString()}>
-											{shipDate(idea.shippedAt, timeZone)}
+											{shortDate(idea.shippedAt, timeZone)}
 										</time>
 										· {tookLabel(idea.createdAt, idea.shippedAt)}
 									</p>

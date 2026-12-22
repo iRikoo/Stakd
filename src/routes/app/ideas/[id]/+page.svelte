@@ -6,6 +6,7 @@
 	import BackLink from '#lib/components/BackLink.svelte';
 	import Checklist from '#lib/components/app/Checklist.svelte';
 	import ConfirmDialog from '#lib/components/app/ConfirmDialog.svelte';
+	import IdeaHistory from '#lib/components/app/IdeaHistory.svelte';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import { STAGES, STAGE_LABELS } from '#lib/stages.ts';
 
@@ -184,8 +185,9 @@
 	</div>
 </form>
 
-<div class="mt-10 md:mr-[284px]">
+<div class="mt-10 grid gap-10 md:grid-cols-[minmax(0,1fr)_260px] md:items-start md:gap-x-6">
 	<Checklist idea={data.idea} failure={stepError} />
+	<IdeaHistory entries={data.history} />
 </div>
 
 <div class="border-base-300 mt-10 border-t pt-6">

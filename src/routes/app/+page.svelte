@@ -5,6 +5,7 @@
 	import QuickAdd from '#lib/components/app/QuickAdd.svelte';
 	import PickUpAgain from '#lib/components/app/PickUpAgain.svelte';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
+	import SurpriseMe from '#lib/components/app/SurpriseMe.svelte';
 	import WelcomeGuide from '#lib/components/app/WelcomeGuide.svelte';
 	import { boardSummary } from '#lib/board-summary.ts';
 	import { actionHref } from '#lib/view-query.ts';
@@ -12,6 +13,7 @@
 	let { data, form } = $props();
 
 	const names = $derived(new Map(data.projects.map((p) => [p.id, p.name])));
+	const unstarted = $derived(data.ideas.filter((i) => i.stage === 'idea'));
 	const createError = $derived(form?.action === 'create' ? String(form.message) : undefined);
 	const cardError = $derived(
 		form?.action === 'stage' || form?.action === 'step' ? String(form.message) : undefined
@@ -22,7 +24,18 @@
 	<title>Board · StackNote</title>
 </svelte:head>
 
-<PageHeader title="Board" subtitle={boardSummary(data.ideas)} testId="board-summary" inline />
+<div class="mb-6 flex items-end justify-between gap-4">
+	<PageHeader
+		title="Board"
+		subtitle={boardSummary(data.ideas)}
+		testId="board-summary"
+		inline
+		class=""
+	/>
+	{#if unstarted.length > 0 && !data.q}
+		<SurpriseMe ideas={unstarted} stageAction={actionHref(page.url, 'stage')} />
+	{/if}
+</div>
 
 <div class="mb-6">
 	<QuickAdd action={actionHref(page.url, 'create')} error={createError} />

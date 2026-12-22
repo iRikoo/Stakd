@@ -8,16 +8,6 @@ export function tookLabel(createdAt: Date, shippedAt: Date): string {
 	return days < 1 ? 'Same day' : `Took ${daysLabel(days)}`;
 }
 
-/** "Dec 22, 2026" in the given time zone, or the viewer's own when it is undefined. */
-export function shipDate(date: Date, timeZone?: string): string {
-	return date.toLocaleDateString('en-US', {
-		month: 'short',
-		day: 'numeric',
-		year: 'numeric',
-		timeZone
-	});
-}
-
 /** Groups a newest-first list by the year it shipped, keeping the order. */
 export function byYear<T extends { shippedAt: Date | null }>(
 	ideas: readonly T[],

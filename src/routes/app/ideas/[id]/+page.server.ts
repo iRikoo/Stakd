@@ -1,6 +1,14 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { deleteIdea, getIdea, listProjects, listTags, updateIdea } from '#lib/server/data/index.ts';
+import { ideaHistory } from '#lib/history.ts';
+import {
+	deleteIdea,
+	getIdea,
+	listMoves,
+	listProjects,
+	listTags,
+	updateIdea
+} from '#lib/server/data/index.ts';
 import { stepActions } from '#lib/server/step-actions.ts';
 import {
 	isEnhanced,
@@ -13,13 +21,14 @@ import {
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const userId = requireUserId(locals);
-	const [idea, projects, tags] = await Promise.all([
+	const [idea, projects, tags, moves] = await Promise.all([
 		getIdea(userId, params.id),
 		listProjects(userId),
-		listTags(userId)
+		listTags(userId),
+		listMoves(userId, params.id)
 	]);
 	if (!idea) error(404);
-	return { idea, projects, tags };
+	return { idea, projects, tags, history: ideaHistory(idea, moves, new Date()) };
 };
 
 export const actions: Actions = {

@@ -86,4 +86,19 @@ export const ideaTags = mysqlTable(
 	(table) => [uniqueIndex('idea_tags_idea_tag_idx').on(table.ideaId, table.tag)]
 );
 
+/** Each time an idea changed stage. Being added isn't a move; that date is on the idea. */
+export const stageMoves = mysqlTable(
+	'stage_moves',
+	{
+		id: varchar('id', { length: 36 }).primaryKey(),
+		ideaId: varchar('idea_id', { length: 36 })
+			.notNull()
+			.references(() => ideas.id, { onDelete: 'cascade' }),
+		fromStage: mysqlEnum('from_stage', STAGES).notNull(),
+		toStage: mysqlEnum('to_stage', STAGES).notNull(),
+		movedAt: timestamp('moved_at', { fsp: 3 }).notNull()
+	},
+	(table) => [index('stage_moves_idea_moved_idx').on(table.ideaId, table.movedAt)]
+);
+
 export * from './auth.schema.ts';

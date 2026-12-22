@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { byYear, shipDate, tookLabel } from './shipped.ts';
+import { shortDate } from './age.ts';
+import { byYear, tookLabel } from './shipped.ts';
 
 const d = (s: string) => new Date(s);
 
@@ -11,11 +12,11 @@ describe('tookLabel', () => {
 	});
 });
 
-describe('shipDate and byYear', () => {
+describe('shortDate and byYear', () => {
 	const newYear = d('2026-12-31T20:00Z');
 	it('follow the time zone', () => {
-		expect(shipDate(newYear, 'UTC')).toBe('Dec 31, 2026');
-		expect(shipDate(newYear, 'Asia/Manila')).toBe('Jan 1, 2027');
+		expect(shortDate(newYear, 'UTC')).toBe('Dec 31, 2026');
+		expect(shortDate(newYear, 'Asia/Manila')).toBe('Jan 1, 2027');
 		expect(byYear([{ shippedAt: newYear }], 'Asia/Manila')[0].year).toBe('2027');
 	});
 	it('groups by year and keeps the order', () => {

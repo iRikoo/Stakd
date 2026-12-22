@@ -14,7 +14,8 @@ import {
 	type SQL
 } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.ts';
-import { ideas, ideaTags, steps } from '#lib/server/db/schema.ts';
+import { ideas, ideaTags, stageMoves, steps } from '#lib/server/db/schema.ts';
+import type { Move } from '#lib/history.ts';
 import type { Step } from '#lib/steps.ts';
 import { isStage, type Stage } from '#lib/stages.ts';
 import { ValidationError } from './errors.ts';
@@ -243,6 +244,23 @@ export async function updateIdea(
 				: null;
 	try {
 		await db.transaction(async (tx) => {
+			if (set.stage !== undefined) {
+				// Locked, so two moves at once are recorded one after the other.
+				const [before] = await tx
+					.select({ stage: ideas.stage })
+					.from(ideas)
+					.where(and(eq(ideas.id, id), eq(ideas.userId, userId)))
+					.for('update');
+				if (before && before.stage !== set.stage) {
+					await tx.insert(stageMoves).values({
+						id: crypto.randomUUID(),
+						ideaId: id,
+						fromStage: before.stage,
+						toStage: set.stage,
+						movedAt: now
+					});
+				}
+			}
 			const [result] = await tx
 				.update(ideas)
 				.set({ ...set, shippedAt, updatedAt: now })
@@ -263,6 +281,16 @@ export async function updateIdea(
 		throw e;
 	}
 	return getIdea(userId, id);
+}
+
+/** An idea's stage changes, oldest first. Empty when the idea isn't the user's. */
+export async function listMoves(userId: string, ideaId: string): Promise<Move[]> {
+	return db
+		.select({ from: stageMoves.fromStage, to: stageMoves.toStage, at: stageMoves.movedAt })
+		.from(stageMoves)
+		.innerJoin(ideas, eq(ideas.id, stageMoves.ideaId))
+		.where(and(eq(stageMoves.ideaId, ideaId), eq(ideas.userId, userId)))
+		.orderBy(asc(stageMoves.movedAt), asc(stageMoves.id));
 }
 
 export async function deleteIdea(userId: string, id: string): Promise<boolean> {
