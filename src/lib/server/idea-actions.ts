@@ -48,17 +48,3 @@ export const stageAction: Action = async ({ locals, request, url }) => {
 	if (!isEnhanced(request)) redirect(303, returnTo(url));
 	return { ok: true };
 };
-
-/** Sets an idea's next step from a card; an empty one marks it done. */
-export const nextStepAction: Action = async ({ locals, request, url }) => {
-	const userId = requireUserId(locals);
-	const form = await request.formData();
-	try {
-		const idea = await updateIdea(userId, str(form, 'id'), { nextStep: str(form, 'nextStep') });
-		if (!idea) error(404);
-	} catch (e) {
-		return scopedError(e, 'nextStep');
-	}
-	if (!isEnhanced(request)) redirect(303, returnTo(url));
-	return { ok: true };
-};

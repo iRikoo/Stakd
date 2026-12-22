@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import BackLink from '#lib/components/BackLink.svelte';
+	import Checklist from '#lib/components/app/Checklist.svelte';
 	import ConfirmDialog from '#lib/components/app/ConfirmDialog.svelte';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import { STAGES, STAGE_LABELS } from '#lib/stages.ts';
@@ -12,18 +13,23 @@
 
 	let saving = $state(false);
 	const err = $derived(form?.action === 'save' && 'message' in form ? form : null);
+	const stepError = $derived(
+		form?.action === 'step' && 'message' in form ? String(form.message) : undefined
+	);
 	const v = $derived(
 		err && 'values' in err && err.values
 			? err.values
 			: {
 					title: data.idea.title,
 					body: data.idea.body ?? '',
-					nextStep: data.idea.nextStep ?? '',
+					tags: data.idea.tags.join(', '),
 					link: data.idea.link ?? '',
 					projectId: data.idea.projectId ?? 'inbox',
 					stage: data.idea.stage as string
 				}
 	);
+	// The form's own copy, so saving a step (which reloads the idea) keeps unsaved edits.
+	let fields = $state(untrack(() => ({ ...v })));
 	// `?saved` comes from a native save. Remember it, then drop it from the URL so a reload
 	// or a shared link doesn't show the notice again.
 	let savedFromUrl = $state(page.url.searchParams.has('saved'));
@@ -58,6 +64,7 @@
 			saving = true;
 			return async ({ update }) => {
 				await update({ reset: false });
+				fields = { ...v };
 				saving = false;
 			};
 		}).destroy}
@@ -70,7 +77,7 @@
 				name="title"
 				type="text"
 				class="input bg-base-200 h-12 w-full rounded-full border-0 px-5"
-				value={v.title}
+				bind:value={fields.title}
 				maxlength="200"
 				aria-invalid={err?.field === 'title' ? 'true' : undefined}
 			/>
@@ -79,31 +86,14 @@
 			{/if}
 		</div>
 		<div>
-			<label class="text-secondary mb-2 block text-sm" for="nextStep">Next step</label>
-			<input
-				id="nextStep"
-				name="nextStep"
-				type="text"
-				class="input bg-base-200 h-12 w-full rounded-full border-0 px-5"
-				value={v.nextStep}
-				placeholder="The one thing to do next"
-				autocomplete="off"
-				maxlength="200"
-				aria-invalid={err?.field === 'nextStep' ? 'true' : undefined}
-			/>
-			{#if err?.field === 'nextStep'}
-				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
-			{/if}
-		</div>
-		<div>
 			<label class="text-secondary mb-2 block text-sm" for="body">Note</label>
 			<textarea
 				id="body"
+				bind:value={fields.body}
 				name="body"
-				rows="12"
+				rows="9"
 				class="textarea bg-base-200 w-full rounded-2xl border-0 px-5 py-3"
-				aria-invalid={err?.field === 'body' ? 'true' : undefined}>{v.body}</textarea
-			>
+				aria-invalid={err?.field === 'body' ? 'true' : undefined}></textarea>
 			{#if err?.field === 'body'}
 				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
 			{/if}
@@ -114,12 +104,13 @@
 			<label class="text-secondary mb-2 block text-sm" for="projectId">Project</label>
 			<select
 				id="projectId"
+				bind:value={fields.projectId}
 				name="projectId"
 				class="select bg-base-200 h-12 w-full rounded-full border-0 px-5"
 			>
-				<option value="inbox" selected={v.projectId === 'inbox'}>Inbox</option>
+				<option value="inbox">Inbox</option>
 				{#each data.projects as p (p.id)}
-					<option value={p.id} selected={p.id === v.projectId}>{p.name}</option>
+					<option value={p.id}>{p.name}</option>
 				{/each}
 			</select>
 			{#if err?.field === 'projectId'}
@@ -130,11 +121,12 @@
 			<label class="text-secondary mb-2 block text-sm" for="stage">Stage</label>
 			<select
 				id="stage"
+				bind:value={fields.stage}
 				name="stage"
 				class="select bg-base-200 h-12 w-full rounded-full border-0 px-5"
 			>
 				{#each STAGES as s (s)}
-					<option value={s} selected={s === v.stage}>{STAGE_LABELS[s]}</option>
+					<option value={s}>{STAGE_LABELS[s]}</option>
 				{/each}
 			</select>
 			{#if err?.field === 'stage'}
@@ -149,7 +141,7 @@
 				type="text"
 				inputmode="url"
 				class="input bg-base-200 h-12 w-full rounded-full border-0 px-5"
-				value={v.link}
+				bind:value={fields.link}
 				placeholder="github.com/you/project"
 				autocomplete="off"
 				autocapitalize="none"
@@ -161,6 +153,28 @@
 				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
 			{/if}
 		</div>
+		<div>
+			<label class="text-secondary mb-2 block text-sm" for="tags">Tags</label>
+			<input
+				id="tags"
+				name="tags"
+				type="text"
+				class="input bg-base-200 h-12 w-full rounded-full border-0 px-5"
+				bind:value={fields.tags}
+				placeholder="web, game"
+				autocomplete="off"
+				autocapitalize="none"
+				aria-invalid={err?.field === 'tags' ? 'true' : undefined}
+				aria-describedby="tags-hint"
+			/>
+			{#if err?.field === 'tags'}
+				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
+			{/if}
+			<p id="tags-hint" class="text-secondary mt-2 px-5 text-xs wrap-anywhere">
+				Separate with commas.
+				{#if data.tags.length > 0}In use: {data.tags.slice(0, 12).join(', ')}{/if}
+			</p>
+		</div>
 	</div>
 	<div class="flex items-center gap-3 md:col-start-1">
 		<button class="btn btn-primary rounded-full px-8" type="submit" disabled={saving}>
@@ -169,6 +183,10 @@
 		{#if saved && !err}<span class="text-secondary text-sm" role="status">Saved.</span>{/if}
 	</div>
 </form>
+
+<div class="mt-10 md:mr-[284px]">
+	<Checklist idea={data.idea} failure={stepError} />
+</div>
 
 <div class="border-base-300 mt-10 border-t pt-6">
 	<ConfirmDialog

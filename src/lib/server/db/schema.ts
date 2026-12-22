@@ -1,10 +1,13 @@
 import { sql } from 'drizzle-orm';
 import {
+	boolean,
 	index,
+	int,
 	mediumtext,
 	mysqlEnum,
 	mysqlTable,
 	timestamp,
+	uniqueIndex,
 	varchar
 } from 'drizzle-orm/mysql-core';
 import { STAGES } from '../../stages.ts';
@@ -40,7 +43,6 @@ export const ideas = mysqlTable(
 		}),
 		title: varchar('title', { length: 200 }).notNull(),
 		body: mediumtext('body'),
-		nextStep: varchar('next_step', { length: 200 }),
 		link: varchar('link', { length: 500 }),
 		stage: mysqlEnum('stage', STAGES).notNull().default('idea'),
 		shippedAt: timestamp('shipped_at', { fsp: 3 }),
@@ -55,6 +57,33 @@ export const ideas = mysqlTable(
 		index('ideas_user_stage_idx').on(table.userId, table.stage),
 		index('ideas_user_project_idx').on(table.userId, table.projectId)
 	]
+);
+
+/** An idea's checklist. The first one not done is its next step. */
+export const steps = mysqlTable(
+	'steps',
+	{
+		id: varchar('id', { length: 36 }).primaryKey(),
+		ideaId: varchar('idea_id', { length: 36 })
+			.notNull()
+			.references(() => ideas.id, { onDelete: 'cascade' }),
+		text: varchar('text', { length: 200 }).notNull(),
+		done: boolean('done').notNull().default(false),
+		position: int('position').notNull()
+	},
+	(table) => [index('steps_idea_position_idx').on(table.ideaId, table.position)]
+);
+
+export const ideaTags = mysqlTable(
+	'idea_tags',
+	{
+		id: varchar('id', { length: 36 }).primaryKey(),
+		ideaId: varchar('idea_id', { length: 36 })
+			.notNull()
+			.references(() => ideas.id, { onDelete: 'cascade' }),
+		tag: varchar('tag', { length: 30 }).notNull()
+	},
+	(table) => [uniqueIndex('idea_tags_idea_tag_idx').on(table.ideaId, table.tag)]
 );
 
 export * from './auth.schema.ts';

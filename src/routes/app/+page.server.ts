@@ -1,8 +1,9 @@
 import type { PageServerLoad } from './$types';
 import { listIdeas, listProjects } from '#lib/server/data/index.ts';
 import { requireUserId } from '#lib/server/forms.ts';
-import { createAction, nextStepAction, stageAction } from '#lib/server/idea-actions.ts';
+import { createAction, stageAction } from '#lib/server/idea-actions.ts';
 import { quietIdeas, quietLabel } from '#lib/quiet-ideas.ts';
+import { stepActions } from '#lib/server/step-actions.ts';
 import { parseViewQuery } from '#lib/view-query.ts';
 import { GUIDE_COOKIE, guideSeen } from '#lib/guide.ts';
 
@@ -25,5 +26,5 @@ export const load: PageServerLoad = async ({ locals, url, cookies }) => {
 export const actions = {
 	create: createAction(),
 	stage: stageAction,
-	nextStep: nextStepAction
+	...stepActions
 };

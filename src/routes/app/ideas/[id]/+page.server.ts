@@ -1,6 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { deleteIdea, getIdea, listProjects, updateIdea } from '#lib/server/data/index.ts';
+import { deleteIdea, getIdea, listProjects, listTags, updateIdea } from '#lib/server/data/index.ts';
+import { stepActions } from '#lib/server/step-actions.ts';
 import {
 	isEnhanced,
 	optionalProjectId,
@@ -12,9 +13,13 @@ import {
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const userId = requireUserId(locals);
-	const [idea, projects] = await Promise.all([getIdea(userId, params.id), listProjects(userId)]);
+	const [idea, projects, tags] = await Promise.all([
+		getIdea(userId, params.id),
+		listProjects(userId),
+		listTags(userId)
+	]);
 	if (!idea) error(404);
-	return { idea, projects };
+	return { idea, projects, tags };
 };
 
 export const actions: Actions = {
@@ -26,7 +31,7 @@ export const actions: Actions = {
 		const values = {
 			title,
 			body: str(form, 'body'),
-			nextStep: str(form, 'nextStep'),
+			tags: str(form, 'tags'),
 			link: str(form, 'link'),
 			projectId: str(form, 'projectId') || 'inbox',
 			stage: str(form, 'stage')
@@ -40,7 +45,7 @@ export const actions: Actions = {
 				body: values.body,
 				// Left alone when the form doesn't have the field.
 				link: form.has('link') ? values.link : undefined,
-				nextStep: form.has('nextStep') ? values.nextStep : undefined,
+				tags: form.has('tags') ? values.tags : undefined,
 				projectId: optionalProjectId(form),
 				stage: stageFrom(form)
 			});
@@ -52,6 +57,7 @@ export const actions: Actions = {
 		if (!isEnhanced(request)) redirect(303, `/app/ideas/${params.id}?saved`);
 		return { action: 'save', ok: true };
 	},
+	...stepActions,
 	delete: async ({ locals, params }) => {
 		const userId = requireUserId(locals);
 		if (!(await deleteIdea(userId, params.id))) error(404);

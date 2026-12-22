@@ -2,6 +2,8 @@
 	import { onMount } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { ageLabel } from '#lib/age.ts';
+	import IdeaTags from './IdeaTags.svelte';
+	import VisitLink from './VisitLink.svelte';
 	import NextStep from './NextStep.svelte';
 	import StageSelect from './StageSelect.svelte';
 	import StageTrack from '#lib/components/StageTrack.svelte';
@@ -11,13 +13,11 @@
 		idea,
 		projectName,
 		stageAction,
-		nextStepAction,
 		pulse = false
 	}: {
 		idea: Idea;
 		projectName: string | null | undefined;
 		stageAction: string;
-		nextStepAction: string;
 		pulse?: boolean;
 	} = $props();
 
@@ -42,11 +42,21 @@
 		? 'ship-pulse'
 		: ''}"
 >
-	<a class="block text-sm leading-snug font-medium wrap-anywhere" href="/app/ideas/{idea.id}">
+	<a
+		class="block text-sm leading-snug font-medium wrap-anywhere"
+		href="/app/ideas/{idea.id}"
+		draggable="false"
+	>
 		{idea.title}
 	</a>
-	<span class="text-secondary truncate text-xs tabular-nums" title={meta}>{meta}</span>
-	<NextStep {idea} action={nextStepAction} />
+	<div class="flex items-center gap-2">
+		<span class="text-secondary min-w-0 flex-1 truncate text-xs tabular-nums" title={meta}>
+			{meta}
+		</span>
+		{#if idea.link}<VisitLink title={idea.title} link={idea.link} />{/if}
+	</div>
+	<NextStep {idea} />
+	<IdeaTags tags={idea.tags} />
 	<form
 		method="POST"
 		action={stageAction}

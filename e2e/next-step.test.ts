@@ -59,16 +59,54 @@ test('escape leaves the next step as it was', async ({ page }) => {
 	await expect(card.getByRole('link', { name: 'Add a next step' })).toBeVisible();
 });
 
-test('the edit page sets the next step and search finds it', async ({ page }) => {
+test('steps on the edit page feed the card, and search finds them', async ({ page }) => {
 	await newUser(page);
 	const id = await addAt(page, 'Garden', 'planned', 'Planned');
 	await page.goto(`/app/ideas/${id}`);
 	await page.waitForLoadState('networkidle');
-	await page.getByLabel('Next step').fill('Order seeds');
-	await page.getByRole('button', { name: 'Save changes' }).click();
-	await expect(page.getByRole('status')).toHaveText('Saved.');
+	await page.getByLabel('Title').fill('Garden plan');
+	const add = page.getByRole('textbox', { name: 'New step' });
+	for (const step of ['Order seeds', 'Dig the beds', 'Plant']) {
+		await add.fill(step);
+		await add.press('Enter');
+		await expect(page.getByRole('textbox', { name: `Step: ${step}` })).toBeVisible();
+		await expect(add).toHaveValue('');
+	}
+	await page.getByRole('button', { name: 'Mark done: Order seeds' }).click();
+	await expect(page.getByTestId('steps-progress')).toHaveText('1 of 3 done');
+	await page.getByRole('button', { name: 'Remove step: Plant' }).click();
+	await expect(page.getByTestId('steps-progress')).toHaveText('1 of 2 done');
+	const dig = page.getByRole('textbox', { name: 'Step: Dig the beds' });
+	await dig.fill('Dig two beds');
+	await dig.press('Enter');
+	await expect(page.getByRole('textbox', { name: 'Step: Dig two beds' })).toBeVisible();
+	// Steps save on their own and leave the unsaved title alone.
+	await expect(page.getByLabel('Title')).toHaveValue('Garden plan');
+
 	await page.goto('/app?q=seeds');
-	await expect(page.getByRole('link', { name: 'Garden', exact: true })).toBeVisible();
+	const card = column(page, 'Planned').getByRole('listitem');
+	await expect(card.getByText('Dig two beds')).toBeVisible();
+	await expect(card.getByText('1/2')).toBeVisible();
+});
+
+test('ticking a step on the card brings up the following one', async ({ page }) => {
+	await newUser(page);
+	const id = await addAt(page, 'Game', 'building', 'Building');
+	for (const text of ['Draw sprites', 'Add sound']) {
+		const res = await page.request.post(`/app/ideas/${id}?/addStep`, {
+			form: { id, text },
+			headers: { origin: 'http://localhost:5173' }
+		});
+		expect(res.ok()).toBe(true);
+	}
+	await page.reload();
+	await page.waitForLoadState('networkidle');
+	const card = column(page, 'Building').getByRole('listitem');
+	await card.getByRole('button', { name: 'Mark next step done' }).click();
+	await expect(card.getByText('Add sound')).toBeVisible();
+	await expect(card.getByRole('textbox')).toHaveCount(0);
+	await card.getByRole('button', { name: 'Mark next step done' }).click();
+	await expect(card.getByPlaceholder("What's next?")).toBeFocused();
 });
 
 test('quiet ideas show under the board and can be parked', async ({ page }) => {
@@ -100,8 +138,8 @@ test("another user's idea can't be given a next step", async ({ page, browser })
 	});
 	const intruder = await other.newPage();
 	await newUser(intruder);
-	const res = await intruder.request.post('/app?/nextStep', {
-		form: { id, nextStep: 'Hacked' },
+	const res = await intruder.request.post('/app?/addStep', {
+		form: { id, text: 'Hacked' },
 		headers: { origin: 'http://localhost:5173' }
 	});
 	expect(res.status()).toBe(404);
@@ -118,12 +156,14 @@ test.describe('no JS', () => {
 		await page.getByPlaceholder('Add an idea…').fill('Plain idea');
 		await page.getByPlaceholder('Add an idea…').press('Enter');
 		await page.getByRole('link', { name: 'Plain idea' }).click();
-		await page.getByLabel('Next step').fill('Do the thing');
 		await page.getByLabel('Stage').selectOption('planned');
 		await page.getByRole('button', { name: 'Save changes' }).click();
+		await page.getByRole('textbox', { name: 'New step' }).fill('Do the thing');
+		await page.getByRole('button', { name: 'Add', exact: true }).click();
+		await expect(page.getByTestId('steps-progress')).toHaveText('0 of 1 done');
 		await page.goto('/app');
 		await page.getByRole('button', { name: 'Mark next step done' }).click();
 		await page.getByRole('link', { name: 'Add a next step' }).click();
-		await expect(page).toHaveURL(/\/app\/ideas\/.+#nextStep$/);
+		await expect(page).toHaveURL(/\/app\/ideas\/.+#newStep$/);
 	});
 });

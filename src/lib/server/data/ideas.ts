@@ -1,18 +1,34 @@
-import { and, count, desc, eq, isNotNull, isNull, like, or, sql, type SQL } from 'drizzle-orm';
+import {
+	and,
+	asc,
+	count,
+	desc,
+	eq,
+	exists,
+	inArray,
+	isNotNull,
+	isNull,
+	like,
+	or,
+	sql,
+	type SQL
+} from 'drizzle-orm';
 import { db } from '#lib/server/db/index.ts';
-import { ideas } from '#lib/server/db/schema.ts';
+import { ideas, ideaTags, steps } from '#lib/server/db/schema.ts';
+import type { Step } from '#lib/steps.ts';
 import { isStage, type Stage } from '#lib/stages.ts';
 import { ValidationError } from './errors.ts';
 import { getProject } from './projects.ts';
 import { cleanLink } from './link.ts';
+import { cleanTags } from './tags.ts';
 import { charCount } from './validate.ts';
 
 export type Idea = {
 	id: string;
 	title: string;
 	body: string | null;
-	/** The one thing to do next, or null when none is set. */
-	nextStep: string | null;
+	steps: Step[];
+	tags: string[];
 	/** Where to see it: a repo, design or live site. Always http or https. */
 	link: string | null;
 	stage: Stage;
@@ -25,13 +41,13 @@ export type Idea = {
 
 const MAX_TITLE = 200;
 const MAX_BODY = 20000;
-const MAX_NEXT_STEP = 200;
 export const MAX_QUERY = 200;
 
 export type IdeaFilter = {
 	projectId?: string;
 	inbox?: boolean;
 	stage?: Stage;
+	tag?: string;
 	q?: string;
 	sort?: 'created' | 'updated' | 'shipped';
 };
@@ -40,7 +56,6 @@ const columns = {
 	id: ideas.id,
 	title: ideas.title,
 	body: ideas.body,
-	nextStep: ideas.nextStep,
 	link: ideas.link,
 	stage: ideas.stage,
 	projectId: ideas.projectId,
@@ -48,6 +63,30 @@ const columns = {
 	createdAt: ideas.createdAt,
 	updatedAt: ideas.updatedAt
 };
+
+type Row = Omit<Idea, 'steps' | 'tags'>;
+
+/** Adds each idea's steps and tags, with one query for each however many ideas there are. */
+async function withDetails(rows: Row[]): Promise<Idea[]> {
+	if (rows.length === 0) return [];
+	const ids = rows.map((r) => r.id);
+	const [stepRows, tagRows] = await Promise.all([
+		db
+			.select({ ideaId: steps.ideaId, id: steps.id, text: steps.text, done: steps.done })
+			.from(steps)
+			.where(inArray(steps.ideaId, ids))
+			.orderBy(asc(steps.position), asc(steps.id)),
+		db
+			.select({ ideaId: ideaTags.ideaId, tag: ideaTags.tag })
+			.from(ideaTags)
+			.where(inArray(ideaTags.ideaId, ids))
+			.orderBy(asc(ideaTags.tag))
+	]);
+	const byId = new Map<string, Idea>(rows.map((r) => [r.id, { ...r, steps: [], tags: [] }]));
+	for (const { ideaId, ...step } of stepRows) byId.get(ideaId)?.steps.push(step);
+	for (const { ideaId, tag } of tagRows) byId.get(ideaId)?.tags.push(tag);
+	return [...byId.values()];
+}
 
 function cleanTitle(raw: string): string {
 	const title = typeof raw === 'string' ? raw.trim() : '';
@@ -65,16 +104,6 @@ function cleanBody(raw: string | null): string | null {
 		throw new ValidationError('body', `Body must be at most ${MAX_BODY} characters`);
 	}
 	return raw.trim() === '' ? null : raw;
-}
-
-function cleanNextStep(raw: string | null): string | null {
-	if (raw === null) return null;
-	if (typeof raw !== 'string') throw new ValidationError('nextStep', 'Next step must be text');
-	const step = raw.trim();
-	if (charCount(step) > MAX_NEXT_STEP) {
-		throw new ValidationError('nextStep', `Next step must be at most ${MAX_NEXT_STEP} characters`);
-	}
-	return step === '' ? null : step;
 }
 
 // MySQL errno 1452: FK violation, e.g. the project was deleted mid-request.
@@ -100,11 +129,29 @@ export async function listIdeas(userId: string, filter: IdeaFilter = {}): Promis
 	if (filter.projectId !== undefined) conditions.push(eq(ideas.projectId, filter.projectId));
 	if (filter.inbox) conditions.push(isNull(ideas.projectId));
 	if (filter.stage !== undefined) conditions.push(eq(ideas.stage, cleanStage(filter.stage)));
+	const hasTag = (match: SQL) =>
+		exists(
+			db
+				.select({ one: sql`1` })
+				.from(ideaTags)
+				.where(and(eq(ideaTags.ideaId, ideas.id), match))
+		);
+	if (filter.tag !== undefined) conditions.push(hasTag(eq(ideaTags.tag, filter.tag)));
 	const q = typeof filter.q === 'string' ? filter.q.trim().slice(0, MAX_QUERY) : '';
 	if (q) {
 		// MySQL's default LIKE escape character is a backslash.
 		const pat = '%' + q.replace(/[\\%_]/g, (c) => '\\' + c) + '%';
-		const match = or(like(ideas.title, pat), like(ideas.nextStep, pat), like(ideas.body, pat));
+		const match = or(
+			like(ideas.title, pat),
+			like(ideas.body, pat),
+			hasTag(like(ideaTags.tag, pat)),
+			exists(
+				db
+					.select({ one: sql`1` })
+					.from(steps)
+					.where(and(eq(steps.ideaId, ideas.id), like(steps.text, pat)))
+			)
+		);
 		if (match) conditions.push(match);
 	}
 	const sortColumn = {
@@ -112,20 +159,21 @@ export async function listIdeas(userId: string, filter: IdeaFilter = {}): Promis
 		updated: ideas.updatedAt,
 		shipped: ideas.shippedAt
 	}[filter.sort ?? 'created'];
-	return db
+	const rows = await db
 		.select(columns)
 		.from(ideas)
 		.where(and(...conditions))
 		.orderBy(desc(sortColumn), desc(ideas.id));
+	return withDetails(rows);
 }
 
 export async function getIdea(userId: string, id: string): Promise<Idea | null> {
-	const [row] = await db
+	const rows = await db
 		.select(columns)
 		.from(ideas)
 		.where(and(eq(ideas.id, id), eq(ideas.userId, userId)))
 		.limit(1);
-	return row ?? null;
+	return (await withDetails(rows))[0] ?? null;
 }
 
 export async function createIdea(
@@ -165,8 +213,9 @@ export async function updateIdea(
 	changes: {
 		title?: string;
 		body?: string | null;
-		nextStep?: string | null;
 		link?: string | null;
+		/** Comma separated; replaces the tags the idea has. */
+		tags?: string;
 		stage?: Stage;
 		projectId?: string | null;
 	}
@@ -174,7 +223,6 @@ export async function updateIdea(
 	const set: Partial<typeof ideas.$inferInsert> = {};
 	if (changes.title !== undefined) set.title = cleanTitle(changes.title);
 	if (changes.body !== undefined) set.body = cleanBody(changes.body);
-	if (changes.nextStep !== undefined) set.nextStep = cleanNextStep(changes.nextStep);
 	if (changes.link !== undefined) set.link = cleanLink(changes.link);
 	if (changes.stage !== undefined) set.stage = cleanStage(changes.stage);
 	if (changes.projectId !== undefined) {
@@ -183,7 +231,8 @@ export async function updateIdea(
 		}
 		set.projectId = changes.projectId;
 	}
-	if (Object.keys(set).length === 0) return getIdea(userId, id);
+	const tags = changes.tags === undefined ? undefined : cleanTags(changes.tags);
+	if (Object.keys(set).length === 0 && tags === undefined) return getIdea(userId, id);
 	const now = new Date();
 	// The ship date is set on reaching Shipped, kept by later edits and cleared on leaving it.
 	const shippedAt =
@@ -193,10 +242,21 @@ export async function updateIdea(
 				? sql`coalesce(${ideas.shippedAt}, ${sql.param(now, ideas.shippedAt)})`
 				: null;
 	try {
-		await db
-			.update(ideas)
-			.set({ ...set, shippedAt, updatedAt: now })
-			.where(and(eq(ideas.id, id), eq(ideas.userId, userId)));
+		await db.transaction(async (tx) => {
+			const [result] = await tx
+				.update(ideas)
+				.set({ ...set, shippedAt, updatedAt: now })
+				.where(and(eq(ideas.id, id), eq(ideas.userId, userId)));
+			if (tags === undefined || result.affectedRows === 0) return;
+			await tx.delete(ideaTags).where(eq(ideaTags.ideaId, id));
+			// `ignore` because MySQL sees "cafe" and "café" as the same tag.
+			if (tags.length > 0) {
+				await tx
+					.insert(ideaTags)
+					.ignore()
+					.values(tags.map((tag) => ({ id: crypto.randomUUID(), ideaId: id, tag })));
+			}
+		});
 	} catch (e) {
 		// The project vanished between the ownership check and the update.
 		if (isForeignKeyError(e)) return null;

@@ -15,6 +15,7 @@
 		data.view.q !== '' ||
 			data.view.project !== '' ||
 			data.view.stage !== '' ||
+			data.view.tag !== '' ||
 			data.view.sort !== 'created'
 	);
 
@@ -61,6 +62,19 @@
 				<option value={s} selected={data.view.stage === s}>{STAGE_LABELS[s]}</option>
 			{/each}
 		</select>
+		{#if data.tags.length > 0}
+			<select
+				class="select select-sm bg-base-200 w-full rounded-full border-0 md:w-auto"
+				name="tag"
+				aria-label="Tag"
+				onchange={submitOnChange}
+			>
+				<option value="" selected={data.view.tag === ''}>All tags</option>
+				{#each data.tags as tag (tag)}
+					<option value={tag} selected={data.view.tag === tag}>#{tag}</option>
+				{/each}
+			</select>
+		{/if}
 		<select
 			class="select select-sm bg-base-200 w-full rounded-full border-0 md:w-auto"
 			name="sort"

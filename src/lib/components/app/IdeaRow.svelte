@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { stageColor } from '#lib/stage-colors.ts';
+	import IdeaTags from './IdeaTags.svelte';
+	import VisitLink from './VisitLink.svelte';
 	import StageSelect from './StageSelect.svelte';
 	import type { Idea } from '#lib/types.ts';
 
@@ -25,8 +27,12 @@
 	></span>
 	<div class="min-w-0 flex-1 basis-40">
 		<a class="block truncate font-medium" href="/app/ideas/{idea.id}">{idea.title}</a>
-		<span class="text-secondary text-sm">{projectName ?? 'Inbox'}</span>
+		<div class="flex flex-wrap items-baseline gap-x-3">
+			<span class="text-secondary text-sm">{projectName ?? 'Inbox'}</span>
+			<IdeaTags tags={idea.tags} />
+		</div>
 	</div>
+	{#if idea.link}<VisitLink title={idea.title} link={idea.link} />{/if}
 	<form
 		method="POST"
 		action={stageAction}

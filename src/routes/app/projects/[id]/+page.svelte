@@ -12,7 +12,7 @@
 
 	const createError = $derived(form?.action === 'create' ? String(form.message) : undefined);
 	const cardError = $derived(
-		form?.action === 'stage' || form?.action === 'nextStep' ? String(form.message) : undefined
+		form?.action === 'stage' || form?.action === 'step' ? String(form.message) : undefined
 	);
 	const renameError = $derived(form?.action === 'rename' ? String(form.message) : undefined);
 	const renameValue = $derived(

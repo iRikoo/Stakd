@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { nextStep } from '#lib/steps.ts';
 	import { stageColor } from '#lib/stage-colors.ts';
 	import { STAGE_LABELS } from '#lib/stages.ts';
 	import type { Idea } from '#lib/types.ts';
@@ -34,15 +35,15 @@
 				</div>
 				<p class="text-secondary text-sm">{STAGE_LABELS[idea.stage]} · {label}</p>
 				<div class="mt-2 flex flex-1 items-end justify-between gap-3">
-					{#if idea.nextStep}
+					{#if nextStep(idea.steps)}
 						<p class="min-w-0 self-center text-sm wrap-anywhere">
 							<span class="text-secondary">Next:</span>
-							{idea.nextStep}
+							{nextStep(idea.steps)?.text}
 						</p>
 					{:else}
 						<a
 							class="text-primary self-center text-sm"
-							href="/app/ideas/{idea.id}#nextStep"
+							href="/app/ideas/{idea.id}#newStep"
 							aria-label="Add a next step to {idea.title}"
 						>
 							Add a next step

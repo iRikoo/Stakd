@@ -61,14 +61,22 @@
 				<dt class="font-medium">Change its stage</dt>
 				<dd class="text-secondary">
 					Every card and row has a small stage menu (it shows the current stage, like “Idea”). Pick
-					a new stage and the card moves to that column.
+					a new stage and the card moves to that column. With a mouse, you can also drag a card
+					across the board.
 				</dd>
 			</div>
 			<div>
-				<dt class="font-medium">Set a next step</dt>
+				<dt class="font-medium">Break it into steps</dt>
 				<dd class="text-secondary">
-					Write down the one thing to do next, right on the card. Tick it off when it's done and add
-					the following one.
+					Add a next step right on the card, or open the idea to write a whole list. The card shows
+					the first one you haven't done; tick it off and the following one comes up.
+				</dd>
+			</div>
+			<div>
+				<dt class="font-medium">Add a link and tags</dt>
+				<dd class="text-secondary">
+					Open an idea to add a link to its repo, design or live site, and tags like “web” or
+					“game”. Click a tag to see every idea that has it.
 				</dd>
 			</div>
 			<div>
@@ -98,7 +106,7 @@
 			<div>
 				<dt class="font-medium"><a class="link-hover" href="/app/list">List</a></dt>
 				<dd class="text-secondary">
-					The same ideas as a list. Filter by project or stage, and sort by newest or recently
+					The same ideas as a list. Filter by project, stage or tag, and sort by newest or recently
 					updated.
 				</dd>
 			</div>
@@ -125,7 +133,7 @@
 			<div>
 				<dt class="font-medium">Search</dt>
 				<dd class="text-secondary">
-					The search box in the top bar finds ideas by title, next step or note on whichever page
+					The search box in the top bar finds ideas by title, note, step or tag on whichever page
 					you're on.
 				</dd>
 			</div>

@@ -14,6 +14,7 @@ import {
 	deleteProject,
 	getIdea,
 	listIdeas,
+	listTags,
 	updateIdea
 } from './index.ts';
 
@@ -71,17 +72,24 @@ describe('ideas data module', () => {
 		expect(await updateIdea(a, crypto.randomUUID(), {})).toBeNull();
 	});
 
-	it('next step is trimmed, cleared when blank, limited and private', async () => {
-		const idea = (await createIdea(a, { title: 'T' }))!;
-		expect(idea.nextStep).toBeNull();
-		expect((await updateIdea(a, idea.id, { nextStep: '  Call Sam  ' }))!.nextStep).toBe('Call Sam');
-		expect((await updateIdea(a, idea.id, { title: 'T2' }))!.nextStep).toBe('Call Sam');
-		expect((await listIdeas(a, { q: 'call s' })).map((i) => i.id)).toEqual([idea.id]);
-		await expect(updateIdea(a, idea.id, { nextStep: 'x'.repeat(201) })).rejects.toThrow(
-			ValidationError
-		);
-		expect(await updateIdea(b, idea.id, { nextStep: 'Nope' })).toBeNull();
-		expect((await updateIdea(a, idea.id, { nextStep: '  ' }))!.nextStep).toBeNull();
+	it('tags are replaced, shared, filtered and private', async () => {
+		const one = (await createIdea(a, { title: 'One' }))!;
+		const two = (await createIdea(a, { title: 'Two' }))!;
+		const other = (await createIdea(b, { title: 'Other' }))!;
+		expect((await updateIdea(a, one.id, { tags: 'Web, game' }))!.tags).toEqual(['game', 'web']);
+		await updateIdea(a, two.id, { tags: 'web' });
+		await updateIdea(b, other.id, { tags: 'secret' });
+		expect(await listTags(a)).toEqual(['game', 'web']);
+		expect((await listIdeas(a, { tag: 'game' })).map((i) => i.id)).toEqual([one.id]);
+		expect(await listIdeas(a, { tag: 'secret' })).toEqual([]);
+		expect((await listIdeas(a, { q: 'gam' })).map((i) => i.id)).toEqual([one.id]);
+
+		expect(await updateIdea(b, one.id, { tags: 'stolen' })).toBeNull();
+		expect((await updateIdea(a, one.id, { title: 'Uno' }))!.tags).toEqual(['game', 'web']);
+		expect((await updateIdea(a, one.id, { tags: '' }))!.tags).toEqual([]);
+		expect(await listTags(a)).toEqual(['web']);
+		// MySQL compares these as equal, so they must not clash.
+		expect((await updateIdea(a, one.id, { tags: 'cafe, café' }))!.tags).toHaveLength(1);
 	});
 
 	it('ship date is set once, kept by edits and cleared on leaving Shipped', async () => {
@@ -249,10 +257,11 @@ describe('ideas data module', () => {
 			'createdAt',
 			'id',
 			'link',
-			'nextStep',
 			'projectId',
 			'shippedAt',
 			'stage',
+			'steps',
+			'tags',
 			'title',
 			'updatedAt'
 		];
