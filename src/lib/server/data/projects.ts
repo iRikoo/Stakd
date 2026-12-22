@@ -1,7 +1,8 @@
-import { and, asc, eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.ts';
 import { ideas, projects } from '#lib/server/db/schema.ts';
 import { ValidationError } from './errors.ts';
+import { compareText } from './text.ts';
 import { charCount } from './validate.ts';
 
 export type Project = { id: string; name: string; createdAt: Date; updatedAt: Date };
@@ -25,11 +26,8 @@ function cleanName(raw: string): string {
 }
 
 export async function listProjects(userId: string): Promise<Project[]> {
-	return db
-		.select(columns)
-		.from(projects)
-		.where(eq(projects.userId, userId))
-		.orderBy(asc(projects.name));
+	const rows = await db.select(columns).from(projects).where(eq(projects.userId, userId));
+	return rows.sort((a, b) => compareText(a.name, b.name));
 }
 
 export async function getProject(userId: string, id: string): Promise<Project | null> {

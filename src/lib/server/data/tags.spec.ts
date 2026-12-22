@@ -15,3 +15,8 @@ describe('cleanTags', () => {
 		expect(() => cleanTags([...Array(11).keys()].join(','))).toThrow('at most 10');
 	});
 });
+
+it('merges tags that differ by accents, but not by vowel signs', () => {
+	expect(cleanTags('café, cafe')).toEqual(['café']);
+	expect(cleanTags('की, का, दिन, दान')).toEqual(['की', 'का', 'दिन', 'दान']);
+});

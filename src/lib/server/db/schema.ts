@@ -3,15 +3,14 @@ import {
 	boolean,
 	index,
 	int,
-	mediumtext,
 	mysqlEnum,
 	mysqlTable,
 	timestamp,
-	uniqueIndex,
 	varchar
 } from 'drizzle-orm/mysql-core';
 import { STAGES } from '../../stages.ts';
 import { user } from './auth.schema.ts';
+import { encryptedText } from './encryption.ts';
 
 export const projects = mysqlTable(
 	'projects',
@@ -20,7 +19,7 @@ export const projects = mysqlTable(
 		userId: varchar('user_id', { length: 36 })
 			.notNull()
 			.references(() => user.id, { onDelete: 'cascade' }),
-		name: varchar('name', { length: 100 }).notNull(),
+		name: encryptedText('name').notNull(),
 		createdAt: timestamp('created_at', { fsp: 3 })
 			.default(sql`(now(3))`)
 			.notNull(),
@@ -41,9 +40,9 @@ export const ideas = mysqlTable(
 		projectId: varchar('project_id', { length: 36 }).references(() => projects.id, {
 			onDelete: 'set null'
 		}),
-		title: varchar('title', { length: 200 }).notNull(),
-		body: mediumtext('body'),
-		link: varchar('link', { length: 500 }),
+		title: encryptedText('title').notNull(),
+		body: encryptedText('body'),
+		link: encryptedText('link'),
 		stage: mysqlEnum('stage', STAGES).notNull().default('idea'),
 		shippedAt: timestamp('shipped_at', { fsp: 3 }),
 		/** Reminders about this idea from before this moment stay hidden. */
@@ -69,7 +68,7 @@ export const steps = mysqlTable(
 		ideaId: varchar('idea_id', { length: 36 })
 			.notNull()
 			.references(() => ideas.id, { onDelete: 'cascade' }),
-		text: varchar('text', { length: 200 }).notNull(),
+		text: encryptedText('text').notNull(),
 		done: boolean('done').notNull().default(false),
 		position: int('position').notNull()
 	},
@@ -83,9 +82,9 @@ export const ideaTags = mysqlTable(
 		ideaId: varchar('idea_id', { length: 36 })
 			.notNull()
 			.references(() => ideas.id, { onDelete: 'cascade' }),
-		tag: varchar('tag', { length: 30 }).notNull()
+		tag: encryptedText('tag').notNull()
 	},
-	(table) => [uniqueIndex('idea_tags_idea_tag_idx').on(table.ideaId, table.tag)]
+	(table) => [index('idea_tags_idea_idx').on(table.ideaId)]
 );
 
 /** Each time an idea changed stage. Being added isn't a move; that date is on the idea. */

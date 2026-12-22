@@ -9,13 +9,19 @@ Built with SvelteKit 3, Svelte 5, TypeScript, Tailwind CSS 4, daisyUI 5, Drizzle
 You need Node 22.17+ and Docker Desktop running.
 
 1. `npm install`
-2. `cp .env.example .env`, then set `BETTER_AUTH_SECRET` to the output of
+2. `cp .env.example .env`, then set `NOTES_KEY` and `BETTER_AUTH_SECRET`, each to its own output of
    `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`
 3. `docker compose up -d --wait` starts MySQL on 127.0.0.1:3307
 4. `npm run db:push` creates the tables
 5. `npm run dev`, then open http://localhost:5173
 
 Google sign-in is optional. The button appears once `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are both set.
+
+## Encryption
+
+Ideas, notes, links, tags, steps and project names are encrypted with `NOTES_KEY` before they are saved, using AES-256-GCM. Stages, dates, and account names and emails are not. Keep a copy of the key somewhere safe: without it the notes can't be read, and changing it makes existing notes unreadable. Use a different key for each database, and set it on the host too. Anything saved before encryption was added must be converted first, or the app will refuse to load it.
+
+SQL can't search or sort encrypted columns, so `src/lib/server/data/` does that after reading.
 
 ## Project layout
 

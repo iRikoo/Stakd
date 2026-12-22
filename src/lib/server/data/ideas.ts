@@ -1,18 +1,4 @@
-import {
-	and,
-	asc,
-	count,
-	desc,
-	eq,
-	exists,
-	inArray,
-	isNotNull,
-	isNull,
-	like,
-	or,
-	sql,
-	type SQL
-} from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, isNotNull, isNull, sql, type SQL } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.ts';
 import { ideas, ideaTags, stageMoves, steps } from '#lib/server/db/schema.ts';
 import type { Move } from '#lib/history.ts';
@@ -22,6 +8,7 @@ import { ValidationError } from './errors.ts';
 import { getProject } from './projects.ts';
 import { cleanLink } from './link.ts';
 import { cleanTags } from './tags.ts';
+import { compareText, fold } from './text.ts';
 import { charCount } from './validate.ts';
 
 export type Idea = {
@@ -81,12 +68,13 @@ async function withDetails(rows: Row[]): Promise<Idea[]> {
 			.select({ ideaId: ideaTags.ideaId, tag: ideaTags.tag })
 			.from(ideaTags)
 			.where(inArray(ideaTags.ideaId, ids))
-			.orderBy(asc(ideaTags.tag))
 	]);
 	const byId = new Map<string, Idea>(rows.map((r) => [r.id, { ...r, steps: [], tags: [] }]));
 	for (const { ideaId, ...step } of stepRows) byId.get(ideaId)?.steps.push(step);
 	for (const { ideaId, tag } of tagRows) byId.get(ideaId)?.tags.push(tag);
-	return [...byId.values()];
+	const list = [...byId.values()];
+	for (const idea of list) idea.tags.sort(compareText);
+	return list;
 }
 
 function cleanTitle(raw: string): string {
@@ -122,6 +110,15 @@ function cleanStage(raw: unknown): Stage {
 	return raw;
 }
 
+/** Whether a search for `q` (already folded) finds the idea by its title, note, tags or steps. */
+function matches(idea: Idea, q: string): boolean {
+	if (!q) return false;
+	return [idea.title, idea.body ?? '', ...idea.tags, ...idea.steps.map((s) => s.text)].some(
+		(text) => fold(text).includes(q)
+	);
+}
+
+/** Tags and search are matched here rather than in SQL, because the text is encrypted. */
 export async function listIdeas(userId: string, filter: IdeaFilter = {}): Promise<Idea[]> {
 	if (filter.inbox && filter.projectId !== undefined) {
 		throw new ValidationError('filter', 'Pick either Inbox or a project.');
@@ -130,31 +127,7 @@ export async function listIdeas(userId: string, filter: IdeaFilter = {}): Promis
 	if (filter.projectId !== undefined) conditions.push(eq(ideas.projectId, filter.projectId));
 	if (filter.inbox) conditions.push(isNull(ideas.projectId));
 	if (filter.stage !== undefined) conditions.push(eq(ideas.stage, cleanStage(filter.stage)));
-	const hasTag = (match: SQL) =>
-		exists(
-			db
-				.select({ one: sql`1` })
-				.from(ideaTags)
-				.where(and(eq(ideaTags.ideaId, ideas.id), match))
-		);
-	if (filter.tag !== undefined) conditions.push(hasTag(eq(ideaTags.tag, filter.tag)));
 	const q = typeof filter.q === 'string' ? filter.q.trim().slice(0, MAX_QUERY) : '';
-	if (q) {
-		// MySQL's default LIKE escape character is a backslash.
-		const pat = '%' + q.replace(/[\\%_]/g, (c) => '\\' + c) + '%';
-		const match = or(
-			like(ideas.title, pat),
-			like(ideas.body, pat),
-			hasTag(like(ideaTags.tag, pat)),
-			exists(
-				db
-					.select({ one: sql`1` })
-					.from(steps)
-					.where(and(eq(steps.ideaId, ideas.id), like(steps.text, pat)))
-			)
-		);
-		if (match) conditions.push(match);
-	}
 	const sortColumn = {
 		created: ideas.createdAt,
 		updated: ideas.updatedAt,
@@ -165,7 +138,13 @@ export async function listIdeas(userId: string, filter: IdeaFilter = {}): Promis
 		.from(ideas)
 		.where(and(...conditions))
 		.orderBy(desc(sortColumn), desc(ideas.id));
-	return withDetails(rows);
+	const list = await withDetails(rows);
+	const tag = filter.tag === undefined ? undefined : fold(filter.tag);
+	return list.filter(
+		(idea) =>
+			(tag === undefined || idea.tags.some((t) => fold(t) === tag)) &&
+			(!q || matches(idea, fold(q)))
+	);
 }
 
 export async function getIdea(userId: string, id: string): Promise<Idea | null> {
@@ -267,11 +246,9 @@ export async function updateIdea(
 				.where(and(eq(ideas.id, id), eq(ideas.userId, userId)));
 			if (tags === undefined || result.affectedRows === 0) return;
 			await tx.delete(ideaTags).where(eq(ideaTags.ideaId, id));
-			// `ignore` because MySQL sees "cafe" and "café" as the same tag.
 			if (tags.length > 0) {
 				await tx
 					.insert(ideaTags)
-					.ignore()
 					.values(tags.map((tag) => ({ id: crypto.randomUUID(), ideaId: id, tag })));
 			}
 		});

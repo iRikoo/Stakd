@@ -2,6 +2,10 @@ import { defineEnvVars } from '@sveltejs/kit/env';
 
 export const variables = defineEnvVars({
 	DATABASE_URL: { description: 'The database connection string.' },
+	NOTES_KEY: {
+		description:
+			'Encrypts what users write. 32 random bytes in base64url. If it is lost, their notes cannot be read.'
+	},
 	ORIGIN: {
 		description: 'The app origin (base URL), e.g. `http://localhost:5173`.'
 	},
