@@ -46,6 +46,8 @@ export const ideas = mysqlTable(
 		link: varchar('link', { length: 500 }),
 		stage: mysqlEnum('stage', STAGES).notNull().default('idea'),
 		shippedAt: timestamp('shipped_at', { fsp: 3 }),
+		/** Reminders about this idea from before this moment stay hidden. */
+		noticesDismissedAt: timestamp('notices_dismissed_at', { fsp: 3 }),
 		createdAt: timestamp('created_at', { fsp: 3 })
 			.default(sql`(now(3))`)
 			.notNull(),

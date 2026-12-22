@@ -59,6 +59,7 @@ test('the header stays tidy at every width', async ({ page }) => {
 		const brand = await midY(header.getByRole('link', { name: 'StackNote' }));
 		const row = [
 			header.getByRole('link', { name: 'Guide' }),
+			header.locator('summary[aria-label^="Notifications"]'),
 			header.locator('summary[aria-label^="Theme:"]'),
 			header.getByRole('button', { name: 'Sign out' })
 		];
@@ -71,7 +72,7 @@ test('the header stays tidy at every width', async ({ page }) => {
 		for (const item of row) {
 			expect(Math.abs((await midY(item)) - brand), `${item} at ${width}px`).toBeLessThan(4);
 		}
-		const signOut = (await row[2].boundingBox())!;
+		const signOut = (await row[3].boundingBox())!;
 		expect(
 			Math.abs(signOut.x + signOut.width - (width - 20)),
 			`right edge at ${width}px`

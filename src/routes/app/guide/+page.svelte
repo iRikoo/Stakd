@@ -94,6 +94,13 @@
 				</dd>
 			</div>
 			<div>
+				<dt class="font-medium">Notifications</dt>
+				<dd class="text-secondary">
+					The bell at the top tells you when an idea has gone quiet, needs a next step or is ready
+					to ship. Open the idea from there, or dismiss the reminder.
+				</dd>
+			</div>
+			<div>
 				<dt class="font-medium">Surprise me</dt>
 				<dd class="text-secondary">
 					Not sure what to work on? This button on the Board picks a random idea you haven't

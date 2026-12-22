@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { closeMenu, menu } from '#lib/menu.ts';
 	import { THEME_COOKIE, type Theme, type ThemeChoice } from '#lib/theme.ts';
 
 	let { stored }: { stored: Theme | null } = $props();
@@ -18,9 +19,7 @@
 	}
 
 	let current = $derived<ThemeChoice>(initial());
-	let open = $state(false);
-	let menu: HTMLDetailsElement | undefined = $state();
-	let trigger: HTMLElement | undefined = $state();
+	let details: HTMLDetailsElement | undefined = $state();
 
 	function choose(e: MouseEvent, choice: ThemeChoice) {
 		e.preventDefault();
@@ -34,28 +33,9 @@
 			root.dataset.theme = `notes-${choice}`;
 			document.cookie = `${THEME_COOKIE}=${choice}; max-age=31536000; ${flags}`;
 		}
-		close();
+		closeMenu(details);
 	}
-
-	// `open` follows the <details> through its `toggle` event, which fires a moment after the menu
-	// opens. Read and set the element itself, so closing right after opening isn't missed.
-	function close() {
-		if (menu) menu.open = false;
-		open = false;
-		trigger?.focus();
-	}
-
-	const outside = (target: EventTarget | null) => target instanceof Node && !menu?.contains(target);
 </script>
-
-<svelte:document
-	onclick={(e) => {
-		if (menu?.open && outside(e.target)) menu.open = false;
-	}}
-	onkeydown={(e) => {
-		if (menu?.open && e.key === 'Escape') close();
-	}}
-/>
 
 {#snippet icon(choice: ThemeChoice, cls: string)}
 	<svg
@@ -83,16 +63,8 @@
 {/snippet}
 
 <!-- A native <details> and form, so the menu also works without JavaScript. -->
-<details
-	class="relative"
-	bind:this={menu}
-	bind:open
-	onfocusout={(e) => {
-		if (menu && outside(e.relatedTarget)) menu.open = false;
-	}}
->
+<details class="relative" bind:this={details} {@attach menu}>
 	<summary
-		bind:this={trigger}
 		class="btn btn-sm btn-circle btn-ghost list-none [&::-webkit-details-marker]:hidden"
 		aria-label="Theme: {current}"
 		title="Theme"

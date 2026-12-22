@@ -2,10 +2,10 @@ import { daysLabel } from '#lib/age.ts';
 import type { Stage } from '#lib/stages.ts';
 
 /** Stages where an idea is meant to be moving, so it should have a next step. */
-const ACTIVE_STAGES: readonly Stage[] = ['exploring', 'planned', 'building'];
+export const ACTIVE_STAGES: readonly Stage[] = ['exploring', 'planned', 'building'];
 
-const DAY = 24 * 60 * 60 * 1000;
-const QUIET_DAYS = 7;
+export const DAY = 24 * 60 * 60 * 1000;
+export const QUIET_DAYS = 7;
 
 export function isActive(stage: Stage): boolean {
 	return ACTIVE_STAGES.includes(stage);

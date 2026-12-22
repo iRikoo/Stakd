@@ -8,11 +8,17 @@
 	import { navSearch } from '#lib/nav-search.ts';
 	import Icon, { type IconName } from '#lib/components/Icon.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
+	import type { Notice } from '#lib/notices.ts';
+	import Bell from './Bell.svelte';
 	import SearchBox from './SearchBox.svelte';
 	import AppFooter from './AppFooter.svelte';
 
-	let { userName, theme, children }: { userName: string; theme: Theme | null; children: Snippet } =
-		$props();
+	let {
+		userName,
+		theme,
+		notices,
+		children
+	}: { userName: string; theme: Theme | null; notices: Notice[]; children: Snippet } = $props();
 
 	let busy = $state(false);
 	let ready = $state(false);
@@ -74,7 +80,7 @@
 			icon and the tabs gain icons at lg, and the name shows at xl. Below md the tabs take their own row.
 		-->
 		<div
-			class="flex min-h-14 flex-wrap items-center gap-x-1 gap-y-1 px-5 py-2 sm:gap-x-2 lg:gap-x-4"
+			class="relative flex min-h-14 flex-wrap items-center gap-x-1 gap-y-1 px-5 py-2 max-[359px]:gap-x-0 sm:gap-x-2 lg:gap-x-4"
 		>
 			<a
 				class="mr-auto rounded-lg text-sm font-semibold tracking-tight md:mr-2 lg:mr-0"
@@ -125,6 +131,7 @@
 						<Icon name="search" stroke={1.5} />
 					</a>
 				</noscript>
+				<Bell items={notices} />
 				<a
 					class="btn btn-sm btn-circle btn-ghost {path === '/app/guide'
 						? 'bg-primary/15 text-primary'
@@ -154,7 +161,7 @@
 					{userName}
 				</span>
 				<button
-					class="btn btn-sm rounded-full px-3 whitespace-nowrap sm:px-4"
+					class="btn btn-sm rounded-full px-3 whitespace-nowrap max-[359px]:px-2 sm:px-4"
 					type="button"
 					onclick={signOut}
 					disabled={!ready || busy}
