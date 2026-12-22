@@ -119,7 +119,16 @@ export async function createIdea(
 	try {
 		await db
 			.insert(ideas)
-			.values({ id, userId, title, body, projectId, stage: 'idea', createdAt: now, updatedAt: now });
+			.values({
+				id,
+				userId,
+				title,
+				body,
+				projectId,
+				stage: 'idea',
+				createdAt: now,
+				updatedAt: now
+			});
 	} catch (e) {
 		// The project vanished between the ownership check and the insert.
 		if (isForeignKeyError(e)) return null;
@@ -160,9 +169,7 @@ export async function updateIdea(
 }
 
 export async function deleteIdea(userId: string, id: string): Promise<boolean> {
-	const [result] = await db
-		.delete(ideas)
-		.where(and(eq(ideas.id, id), eq(ideas.userId, userId)));
+	const [result] = await db.delete(ideas).where(and(eq(ideas.id, id), eq(ideas.userId, userId)));
 	return result.affectedRows > 0;
 }
 

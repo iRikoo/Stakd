@@ -45,7 +45,8 @@
 <a
 	class="text-secondary hover:text-base-content group -ml-1 inline-flex items-center gap-1 rounded-lg pr-1 text-sm transition-colors"
 	href="/app"
-	><svg
+>
+	<svg
 		class="size-4 transition-transform group-hover:-translate-x-0.5"
 		viewBox="0 0 24 24"
 		fill="none"
@@ -53,9 +54,11 @@
 		stroke-width="2"
 		stroke-linecap="round"
 		stroke-linejoin="round"
-		aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg
-	>Back to ideas</a
->
+		aria-hidden="true"
+	>
+		<path d="m15 6-6 6 6 6" />
+	</svg>Back to ideas
+</a>
 <h1 class="mt-3 mb-6 text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">Edit idea</h1>
 
 <form
@@ -135,9 +138,9 @@
 		</div>
 	</div>
 	<div class="flex items-center gap-3 md:col-start-1">
-		<button class="btn btn-primary rounded-full px-8" type="submit" disabled={saving}
-			>Save changes</button
-		>
+		<button class="btn btn-primary rounded-full px-8" type="submit" disabled={saving}>
+			Save changes
+		</button>
 		{#if saved && !err}<span class="text-secondary text-sm" role="status">Saved.</span>{/if}
 	</div>
 </form>

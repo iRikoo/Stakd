@@ -10,11 +10,8 @@
 	import ThemeToggle from './ThemeToggle.svelte';
 	import AppFooter from './AppFooter.svelte';
 
-	let {
-		userName,
-		theme,
-		children
-	}: { userName: string; theme: Theme | null; children: Snippet } = $props();
+	let { userName, theme, children }: { userName: string; theme: Theme | null; children: Snippet } =
+		$props();
 
 	let busy = $state(false);
 	let ready = $state(false);
@@ -27,9 +24,7 @@
 	onMount(() => (ready = true));
 
 	const path = $derived(page.url.pathname);
-	const wide = $derived(
-		page.route.id === '/app' || page.route.id === '/app/projects/[id]'
-	);
+	const wide = $derived(page.route.id === '/app' || page.route.id === '/app/projects/[id]');
 	// Only `main` changes width between pages; the header always uses the wide width so the
 	// brand and nav stay put when switching tabs.
 	const width = $derived(wide ? 'max-w-[1680px]' : 'max-w-[960px]');
@@ -42,7 +37,12 @@
 			active: path === '/app/list' || path.startsWith('/app/ideas')
 		},
 		{ href: '/app/inbox', label: 'Inbox', icon: 'inbox', active: path === '/app/inbox' },
-		{ href: '/app/projects', label: 'Projects', icon: 'projects', active: path.startsWith('/app/projects') }
+		{
+			href: '/app/projects',
+			label: 'Projects',
+			icon: 'projects',
+			active: path.startsWith('/app/projects')
+		}
 	]);
 
 	async function signOut() {
@@ -76,7 +76,10 @@
 		>
 			<a
 				class="mr-auto rounded-lg text-sm font-semibold tracking-tight md:mr-2 lg:mr-0"
-				href="/app">StackNote</a>
+				href="/app"
+			>
+				StackNote
+			</a>
 			<nav
 				class="order-last flex w-full items-center gap-1 overflow-x-auto text-sm md:order-none md:mr-auto md:w-auto"
 				aria-label="Main"
@@ -108,9 +111,13 @@
 								<path d="M4 6h.01M4 12h.01M4 18h.01" />
 							{:else if link.icon === 'inbox'}
 								<path d="M22 12h-6l-2 3h-4l-2-3H2" />
-								<path d="M5.5 5.5 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.5A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.5z" />
+								<path
+									d="M5.5 5.5 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.5A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.5z"
+								/>
 							{:else}
-								<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+								<path
+									d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+								/>
 							{/if}
 						</svg>
 						{link.label}
@@ -148,11 +155,15 @@
 					<a
 						class="btn btn-sm btn-circle btn-ghost lg:hidden"
 						href="#nav-search"
-						aria-label="Search">{@render searchIcon()}</a
+						aria-label="Search"
 					>
+						{@render searchIcon()}
+					</a>
 				</noscript>
 				<a
-					class="btn btn-sm btn-circle btn-ghost {path === '/app/guide' ? 'bg-primary/15 text-primary' : ''}"
+					class="btn btn-sm btn-circle btn-ghost {path === '/app/guide'
+						? 'bg-primary/15 text-primary'
+						: ''}"
 					href="/app/guide"
 					aria-label="Guide"
 					title="Guide"
@@ -174,19 +185,21 @@
 					</svg>
 				</a>
 				<ThemeToggle stored={theme} />
-				<span class="text-secondary hidden max-w-[10rem] truncate text-sm xl:inline">{userName}</span>
+				<span class="text-secondary hidden max-w-[10rem] truncate text-sm xl:inline">
+					{userName}
+				</span>
 				<button
 					class="btn btn-sm rounded-full px-3 whitespace-nowrap sm:px-4"
 					type="button"
 					onclick={signOut}
-					disabled={!ready || busy}>Sign out</button
+					disabled={!ready || busy}
 				>
+					Sign out
+				</button>
 			</div>
 		</div>
 		{#if signOutError}
-			<p role="alert" class="text-error px-5 pb-2 text-sm">
-				Couldn't sign out. Try again.
-			</p>
+			<p role="alert" class="text-error px-5 pb-2 text-sm">Couldn't sign out. Try again.</p>
 		{/if}
 	</header>
 	<main class="mx-auto w-full {width} flex-1 px-5 py-8">

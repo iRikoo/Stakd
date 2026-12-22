@@ -24,7 +24,8 @@
 <a
 	class="text-secondary hover:text-base-content group -ml-1 inline-flex items-center gap-1 rounded-lg pr-1 text-sm transition-colors"
 	href="/app/projects"
-	><svg
+>
+	<svg
 		class="size-4 transition-transform group-hover:-translate-x-0.5"
 		viewBox="0 0 24 24"
 		fill="none"
@@ -32,9 +33,11 @@
 		stroke-width="2"
 		stroke-linecap="round"
 		stroke-linejoin="round"
-		aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg
-	>Back to projects</a
->
+		aria-hidden="true"
+	>
+		<path d="m15 6-6 6 6 6" />
+	</svg>Back to projects
+</a>
 <div class="mt-3 flex flex-col md:flex-row md:items-start md:gap-6">
 	<div class="min-w-0 flex-1">
 		<PageHeader title={data.project.name} />
@@ -45,7 +48,13 @@
 			method="POST"
 			action={actionHref(page.url, 'rename')}
 			class="flex gap-2"
-			{@attach (node) => enhance(node, () => async ({ update }) => update({ reset: false })).destroy}
+			{@attach (node) =>
+				enhance(
+					node,
+					() =>
+						async ({ update }) =>
+							update({ reset: false })
+				).destroy}
 		>
 			<input
 				class="input bg-base-200 h-10 min-w-0 flex-1 rounded-full border-0 px-4"

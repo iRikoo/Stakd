@@ -52,9 +52,14 @@
 			</p>
 		</header>
 
-		<div class="lg:grid lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[220px_minmax(0,1fr)] xl:gap-12">
+		<div
+			class="lg:grid lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[220px_minmax(0,1fr)] xl:gap-12"
+		>
 			<div class="hidden lg:block">
-				<nav aria-label="On this page" class="border-base-content/10 sticky top-20 border-t pt-6 text-sm">
+				<nav
+					aria-label="On this page"
+					class="border-base-content/10 sticky top-20 border-t pt-6 text-sm"
+				>
 					<p class="text-base-content mb-2 font-medium">On this page</p>
 					<ul>
 						{#each contents as { id, title } (id)}
@@ -63,8 +68,9 @@
 									href="#{id}"
 									onclickcapture={(e) => jump(e, id)}
 									class="text-secondary hover:text-base-content hover:bg-base-content/5 focus-visible:outline-primary -mx-2 block rounded-lg px-2 py-1 transition-colors focus-visible:outline-2"
-									>{title}</a
 								>
+									{title}
+								</a>
 							</li>
 						{/each}
 					</ul>
@@ -85,8 +91,8 @@
 						<li>Your name and email address.</li>
 						<li>Your password, stored only as a secure hash, if you sign up with email.</li>
 						<li>
-							Your Google account ID, profile picture and the sign-in tokens Google issues, if you sign in
-							with Google. We never receive your Google password.
+							Your Google account ID, profile picture and the sign-in tokens Google issues, if you
+							sign in with Google. We never receive your Google password.
 						</li>
 						<li>The ideas, notes and projects you create.</li>
 						<li>Your IP address and browser type, recorded with each sign-in session.</li>
@@ -100,9 +106,9 @@
 				>
 					<h2 id="how-we-collect-it-heading">How we collect it</h2>
 					<p>
-						From the forms you fill in when you sign up and use StackNote, from Google if you choose to
-						sign in with it, and automatically from your browser through cookies and requests to our
-						server.
+						From the forms you fill in when you sign up and use StackNote, from Google if you choose
+						to sign in with it, and automatically from your browser through cookies and requests to
+						our server.
 					</p>
 				</section>
 				<section
@@ -114,12 +120,12 @@
 					<h2 id="why-we-use-it-heading">Why we use it, and our basis</h2>
 					<ul>
 						<li>
-							To create your account, sign you in, and save and show your ideas. We need this to provide
-							the service you signed up for (contract).
+							To create your account, sign you in, and save and show your ideas. We need this to
+							provide the service you signed up for (contract).
 						</li>
 						<li>
-							To keep accounts secure, including counting sign-in attempts per IP address to slow down
-							password guessing (legitimate interest).
+							To keep accounts secure, including counting sign-in attempts per IP address to slow
+							down password guessing (legitimate interest).
 						</li>
 						<li>To answer your privacy requests (legal obligation).</li>
 					</ul>
@@ -132,9 +138,10 @@
 				>
 					<h2 id="cookies-and-analytics-heading">Cookies and analytics</h2>
 					<p>
-						We use a sign-in cookie to keep you signed in, a theme cookie to remember light or dark mode,
-						and a guide cookie to remember that you closed the welcome tour. Signing in with Google also
-						uses a short-lived security cookie. We do not use ads, analytics or tracking cookies.
+						We use a sign-in cookie to keep you signed in, a theme cookie to remember light or dark
+						mode, and a guide cookie to remember that you closed the welcome tour. Signing in with
+						Google also uses a short-lived security cookie. We do not use ads, analytics or tracking
+						cookies.
 					</p>
 				</section>
 				<section
@@ -145,9 +152,10 @@
 				>
 					<h2 id="who-we-share-it-with-heading">Who we share it with</h2>
 					<p>
-						Your ideas, notes and projects are not shown to other users. Our hosting provider stores data
-						for us: [hosting provider]. If you sign in with Google, Google handles that sign-in under its
-						own privacy policy; we do not send it your ideas or notes. We do not sell your personal data.
+						Your ideas, notes and projects are not shown to other users. Our hosting provider stores
+						data for us: [hosting provider]. If you sign in with Google, Google handles that sign-in
+						under its own privacy policy; we do not send it your ideas or notes. We do not sell your
+						personal data.
 					</p>
 				</section>
 				<section
@@ -158,10 +166,10 @@
 				>
 					<h2 id="storage-and-retention-heading">Storage and retention</h2>
 					<p>
-						We store data in [hosting location] and keep it while your account exists. You can delete
-						ideas and projects yourself at any time. To delete your account, email us and we will delete
-						it and everything saved in it within 30 days. Sign-in attempt counts are kept by IP address,
-						separately from your account, so they are not removed with it.
+						We store data in [hosting location] and keep it while your account exists. You can
+						delete ideas and projects yourself at any time. To delete your account, email us and we
+						will delete it and everything saved in it within 30 days. Sign-in attempt counts are
+						kept by IP address, separately from your account, so they are not removed with it.
 					</p>
 				</section>
 				<section
@@ -172,8 +180,8 @@
 				>
 					<h2 id="security-heading">Security</h2>
 					<p>
-						We protect your data with hashed passwords, limits on repeated sign-in attempts, and checks
-						that only let you open or change items in your own account.
+						We protect your data with hashed passwords, limits on repeated sign-in attempts, and
+						checks that only let you open or change items in your own account.
 					</p>
 				</section>
 				<section
@@ -184,11 +192,13 @@
 				>
 					<h2 id="your-rights-heading">Your rights</h2>
 					<p>
-						You may ask to be informed about, access, correct, erase, block, or receive a copy of your
-						data, or object to its processing. You may also claim damages where the law allows and file a
-						complaint with the National Privacy Commission (<a href="https://privacy.gov.ph"
-							>privacy.gov.ph</a
-						>).
+						You may ask to be informed about, access, correct, erase, block, or receive a copy of
+						your data, or object to its processing. You may also claim damages where the law allows
+						and file a complaint with the National Privacy Commission (<a
+							href="https://privacy.gov.ph"
+						>
+							privacy.gov.ph
+						</a>).
 					</p>
 				</section>
 				<section

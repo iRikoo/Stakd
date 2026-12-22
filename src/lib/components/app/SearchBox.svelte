@@ -71,8 +71,10 @@
 					stroke="currentColor"
 					stroke-width="2.5"
 					stroke-linecap="round"
-					aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg
+					aria-hidden="true"
 				>
+					<path d="M6 6l12 12M18 6 6 18" />
+				</svg>
 			</a>
 		{/if}
 	</div>

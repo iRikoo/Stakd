@@ -27,50 +27,52 @@
 </svelte:head>
 
 <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-<h1 class="text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">All ideas</h1>
+	<h1 class="text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">All ideas</h1>
 
-<form
-	method="GET"
-	class="grid grid-cols-2 gap-2 md:flex md:items-center md:justify-end"
-	data-sveltekit-keepfocus
-	data-sveltekit-noscroll
->
-	<!-- The search lives in the navbar; keep its query when a filter changes. -->
-	{#if data.view.q}<input type="hidden" name="q" value={data.view.q} />{/if}
-	<select
-		class="select select-sm bg-base-200 w-full rounded-full border-0 md:w-auto"
-		name="project"
-		aria-label="Project"
-		onchange={submitOnChange}
+	<form
+		method="GET"
+		class="grid grid-cols-2 gap-2 md:flex md:items-center md:justify-end"
+		data-sveltekit-keepfocus
+		data-sveltekit-noscroll
 	>
-		<option value="" selected={data.view.project === ''}>All projects</option>
-		<option value="inbox" selected={data.view.project === 'inbox'}>Inbox</option>
-		{#each data.projects as p (p.id)}
-			<option value={p.id} selected={data.view.project === p.id}>{p.name}</option>
-		{/each}
-	</select>
-	<select
-		class="select select-sm bg-base-200 w-full rounded-full border-0 md:w-auto"
-		name="stage"
-		aria-label="Stage"
-		onchange={submitOnChange}
-	>
-		<option value="" selected={data.view.stage === ''}>All stages</option>
-		{#each STAGES as s (s)}
-			<option value={s} selected={data.view.stage === s}>{STAGE_LABELS[s]}</option>
-		{/each}
-	</select>
-	<select
-		class="select select-sm bg-base-200 w-full rounded-full border-0 md:w-auto"
-		name="sort"
-		aria-label="Sort"
-		onchange={submitOnChange}
-	>
-		<option value="created" selected={data.view.sort === 'created'}>Newest</option>
-		<option value="updated" selected={data.view.sort === 'updated'}>Recently updated</option>
-	</select>
-	<noscript><button class="btn btn-sm col-span-2 rounded-full" type="submit">Apply</button></noscript>
-</form>
+		<!-- The search lives in the navbar; keep its query when a filter changes. -->
+		{#if data.view.q}<input type="hidden" name="q" value={data.view.q} />{/if}
+		<select
+			class="select select-sm bg-base-200 w-full rounded-full border-0 md:w-auto"
+			name="project"
+			aria-label="Project"
+			onchange={submitOnChange}
+		>
+			<option value="" selected={data.view.project === ''}>All projects</option>
+			<option value="inbox" selected={data.view.project === 'inbox'}>Inbox</option>
+			{#each data.projects as p (p.id)}
+				<option value={p.id} selected={data.view.project === p.id}>{p.name}</option>
+			{/each}
+		</select>
+		<select
+			class="select select-sm bg-base-200 w-full rounded-full border-0 md:w-auto"
+			name="stage"
+			aria-label="Stage"
+			onchange={submitOnChange}
+		>
+			<option value="" selected={data.view.stage === ''}>All stages</option>
+			{#each STAGES as s (s)}
+				<option value={s} selected={data.view.stage === s}>{STAGE_LABELS[s]}</option>
+			{/each}
+		</select>
+		<select
+			class="select select-sm bg-base-200 w-full rounded-full border-0 md:w-auto"
+			name="sort"
+			aria-label="Sort"
+			onchange={submitOnChange}
+		>
+			<option value="created" selected={data.view.sort === 'created'}>Newest</option>
+			<option value="updated" selected={data.view.sort === 'updated'}>Recently updated</option>
+		</select>
+		<noscript>
+			<button class="btn btn-sm col-span-2 rounded-full" type="submit">Apply</button>
+		</noscript>
+	</form>
 </div>
 
 {#if stageError}
@@ -82,8 +84,10 @@
 		<EmptyState message="No ideas match these filters." stage="exploring">
 			<a
 				class="text-secondary hover:text-base-content mt-1 text-sm underline transition-colors"
-				href="/app/list">Clear filters</a
+				href="/app/list"
 			>
+				Clear filters
+			</a>
 		</EmptyState>
 	{:else}
 		<EmptyState

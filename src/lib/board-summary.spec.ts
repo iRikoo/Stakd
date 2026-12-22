@@ -15,6 +15,8 @@ describe('boardSummary', () => {
 	it('leaves out zero parts', () => {
 		expect(boardSummary(of('idea', 'building', 'building'))).toBe('3 ideas · 2 building');
 		expect(boardSummary(of('idea', 'shipped'))).toBe('2 ideas · 1 shipped');
-		expect(boardSummary(of('building', 'shipped', 'idea'))).toBe('3 ideas · 1 building · 1 shipped');
+		expect(boardSummary(of('building', 'shipped', 'idea'))).toBe(
+			'3 ideas · 1 building · 1 shipped'
+		);
 	});
 });

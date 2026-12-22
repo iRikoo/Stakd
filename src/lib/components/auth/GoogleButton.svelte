@@ -7,8 +7,11 @@
 		redirectTo,
 		disabled = false,
 		onerror
-	}: { redirectTo: string | null; disabled?: boolean; onerror: (message: string) => void } =
-		$props();
+	}: {
+		redirectTo: string | null;
+		disabled?: boolean;
+		onerror: (message: string) => void;
+	} = $props();
 
 	let pending = $state(false);
 

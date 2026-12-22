@@ -64,8 +64,10 @@
 					class={[
 						'name mt-3 block text-center text-[11px] transition-colors sm:text-left sm:text-[17px]',
 						s.id === current ? 'font-semibold' : 'text-secondary'
-					]}>{s.label}</span
+					]}
 				>
+					{s.label}
+				</span>
 			</label>
 		{/each}
 	</fieldset>
@@ -87,7 +89,9 @@
 				Budget planner for trips
 			</p>
 			{#key current}
-				<p class="fresh text-secondary mt-2 min-h-[4.5em] text-[17px] leading-normal sm:min-h-[3em]">
+				<p
+					class="fresh text-secondary mt-2 min-h-[4.5em] text-[17px] leading-normal sm:min-h-[3em]"
+				>
 					{story[current].note}
 				</p>
 			{/key}

@@ -75,7 +75,9 @@ test('delete confirm', async ({ page }) => {
 	await page.getByRole('button', { name: 'Delete idea' }).click();
 	await page.getByRole('button', { name: 'Delete', exact: true }).click();
 	await expect(page).toHaveURL(/\/app$/);
-	await expect(page.getByRole('region', { name: 'Idea', exact: true }).getByText('Nothing here')).toBeVisible();
+	await expect(
+		page.getByRole('region', { name: 'Idea', exact: true }).getByText('Nothing here')
+	).toBeVisible();
 	await expect(page.getByRole('listitem')).toHaveCount(0);
 });
 
@@ -100,7 +102,9 @@ test.describe('no JS', () => {
 		await expect(page.getByText("Delete this idea? This can't be undone.")).toBeVisible();
 		await page.getByRole('button', { name: 'Delete', exact: true }).click();
 		await expect(page).toHaveURL(/\/app$/);
-		await expect(page.getByRole('region', { name: 'Idea', exact: true }).getByText('Nothing here')).toBeVisible();
+		await expect(
+			page.getByRole('region', { name: 'Idea', exact: true }).getByText('Nothing here')
+		).toBeVisible();
 		await expect(page.getByRole('listitem')).toHaveCount(0);
 	});
 });

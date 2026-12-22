@@ -7,7 +7,8 @@ test.beforeEach(async ({ context }) => {
 	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
 });
 
-const trigger = (page: Page, current: string) => page.locator(`summary[aria-label="Theme: ${current}"]`);
+const trigger = (page: Page, current: string) =>
+	page.locator(`summary[aria-label="Theme: ${current}"]`);
 const option = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 async function pick(page: Page, from: string, to: string) {
 	await trigger(page, from).click();

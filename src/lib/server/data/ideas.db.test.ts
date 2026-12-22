@@ -179,9 +179,10 @@ describe('ideas data module', () => {
 		await expect(updateIdea(a, idea.id, { body: longBody })).rejects.toMatchObject({
 			field: 'body'
 		});
-		await expect(
-			updateIdea(a, idea.id, { stage: 'done' as never })
-		).rejects.toMatchObject({ name: 'ValidationError', field: 'stage' });
+		await expect(updateIdea(a, idea.id, { stage: 'done' as never })).rejects.toMatchObject({
+			name: 'ValidationError',
+			field: 'stage'
+		});
 
 		expect(await countIdeas(a)).toBe(before);
 		expect(await getIdea(a, idea.id)).toEqual(idea);
@@ -246,7 +247,7 @@ describe('ideas data module', () => {
 });
 
 describe('countIdeasByProject', () => {
-	it('counts only the caller\'s ideas per project', async () => {
+	it("counts only the caller's ideas per project", async () => {
 		const p1 = await createProject(a, { name: 'P1' });
 		const p2 = await createProject(a, { name: 'P2' });
 		const pb = await createProject(b, { name: 'PB' });
@@ -333,7 +334,7 @@ describe('listIdeas search and sort', () => {
 });
 
 describe('countIdeasByProjectStage', () => {
-	it('counts the caller\'s ideas per project and stage', async () => {
+	it("counts the caller's ideas per project and stage", async () => {
 		const p1 = await createProject(a, { name: 'P1' });
 		const p2 = await createProject(a, { name: 'P2' });
 		const pb = await createProject(b, { name: 'PB' });

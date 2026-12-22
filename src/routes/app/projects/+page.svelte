@@ -79,9 +79,10 @@
 			>
 				<div class="flex items-center gap-3">
 					<a class="min-w-0 flex-1 truncate font-medium" href="/app/projects/{p.id}">{p.name}</a>
-					<span class="text-secondary shrink-0 text-sm"
-						>{p.ideaCount} {p.ideaCount === 1 ? 'idea' : 'ideas'}</span
-					>
+					<span class="text-secondary shrink-0 text-sm">
+						{p.ideaCount}
+						{p.ideaCount === 1 ? 'idea' : 'ideas'}
+					</span>
 				</div>
 				<div
 					class="bg-base-300 flex h-1.5 overflow-hidden rounded-full"

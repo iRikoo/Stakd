@@ -39,7 +39,8 @@
 		if (!idea) return false;
 		const notes = () => [...board.querySelectorAll<HTMLElement>('[data-idea]')];
 		// Small screens hide some columns.
-		const shown = (id: Stage) => !!board.querySelector<HTMLElement>(`[data-stage="${id}"]`)?.offsetWidth;
+		const shown = (id: Stage) =>
+			!!board.querySelector<HTMLElement>(`[data-stage="${id}"]`)?.offsetWidth;
 		const leaves = shown(from);
 		const arrives = shown(to);
 		// A shipped card doesn't travel back to Idea: it fades out and a fresh idea fades in.
@@ -47,7 +48,9 @@
 
 		if (leaves && !glides) {
 			const card = notes().find((n) => n.dataset.idea === idea.title);
-			await card?.animate({ opacity: 0 }, { duration: 300, fill: 'forwards' }).finished.catch(() => {});
+			await card
+				?.animate({ opacity: 0 }, { duration: 300, fill: 'forwards' })
+				.finished.catch(() => {});
 		}
 
 		const before = new Map(notes().map((n) => [n.dataset.idea, n.getBoundingClientRect()]));
@@ -141,14 +144,17 @@
 		{@attach inview}
 		{@attach loop}
 	>
-		<div aria-hidden="true" class="border-base-content/10 flex h-12 items-center gap-2 border-b px-4">
+		<div
+			aria-hidden="true"
+			class="border-base-content/10 flex h-12 items-center gap-2 border-b px-4"
+		>
 			<span class="light bg-base-300 size-3 rounded-full" style="--c:#ff5f57;--n:0"></span>
 			<span class="light bg-base-300 size-3 rounded-full" style="--c:#febc2e;--n:1"></span>
 			<span class="light bg-base-300 size-3 rounded-full" style="--c:#28c840;--n:2"></span>
 			<span class="ml-3 text-[13px] font-semibold">Board</span>
-			<span class="summary text-secondary ml-2 hidden text-xs tabular-nums sm:inline"
-				>{ideas.length} ideas · {ideasFor('building').length} building · {ideasFor('shipped').length} shipped</span
-			>
+			<span class="summary text-secondary ml-2 hidden text-xs tabular-nums sm:inline">
+				{ideas.length} ideas · {ideasFor('building').length} building · {ideasFor('shipped').length} shipped
+			</span>
 		</div>
 		<div
 			aria-hidden="true"
@@ -156,7 +162,10 @@
 		>
 			{#each stages as stage, n (stage.id)}
 				<!-- Planned and Building always show, so the moving card is visible on phones. -->
-				<div data-stage={stage.id} class={n === 2 || n === 3 ? '' : n === 1 ? 'hidden sm:block' : 'hidden md:block'}>
+				<div
+					data-stage={stage.id}
+					class={n === 2 || n === 3 ? '' : n === 1 ? 'hidden sm:block' : 'hidden md:block'}
+				>
 					<div
 						class="col-head text-secondary mb-3 flex items-center gap-2 px-1 text-xs font-semibold"
 						style="--n:{n}"
@@ -168,13 +177,17 @@
 						></i>
 						{stage.label}
 						{#key ideasFor(stage.id).length}
-							<span class={['ml-auto font-medium tabular-nums', !intro && 'tick']}
-								>{ideasFor(stage.id).length}</span
-							>
+							<span class={['ml-auto font-medium tabular-nums', !intro && 'tick']}>
+								{ideasFor(stage.id).length}
+							</span>
 						{/key}
 					</div>
 					<!-- Room for the fullest column: two cards on a phone, three once Exploring shows. -->
-					<div class="flex min-h-[200px] flex-col gap-2 sm:min-h-[301px] {stage.id === 'parked' ? 'opacity-60' : ''}">
+					<div
+						class="flex min-h-[200px] flex-col gap-2 sm:min-h-[301px] {stage.id === 'parked'
+							? 'opacity-60'
+							: ''}"
+					>
 						{#each ideasFor(stage.id) as idea, j (idea.title)}
 							<div
 								class={[

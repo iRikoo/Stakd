@@ -45,8 +45,7 @@
 		trigger?.focus();
 	}
 
-	const outside = (target: EventTarget | null) =>
-		target instanceof Node && !menu?.contains(target);
+	const outside = (target: EventTarget | null) => target instanceof Node && !menu?.contains(target);
 </script>
 
 <svelte:document
@@ -130,8 +129,10 @@
 						stroke-width="2.5"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-						aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg
+						aria-hidden="true"
 					>
+						<path d="m5 12.5 4.5 4.5L19 7.5" />
+					</svg>
 				{/if}
 			</button>
 		{/each}

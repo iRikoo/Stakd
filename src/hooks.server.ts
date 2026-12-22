@@ -26,10 +26,7 @@ const handleBetterAuth: Handle = async ({ event, resolve }) => {
 		// malformed escape: the route id check still applies
 	}
 	const isApp =
-		id === '/app' ||
-		!!id?.startsWith('/app/') ||
-		decoded === '/app' ||
-		decoded.startsWith('/app/');
+		id === '/app' || !!id?.startsWith('/app/') || decoded === '/app' || decoded.startsWith('/app/');
 	if (isApp && !session) {
 		redirect(303, loginRedirectPath(event.url));
 	}

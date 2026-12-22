@@ -12,9 +12,9 @@
 		{#if page.data.user}
 			<a class="btn btn-primary h-12 px-6 text-[17px] font-medium" href="/app">Open your board</a>
 		{:else}
-			<a class="btn btn-primary h-12 px-6 text-[17px] font-medium" href="/signup"
-				>Create your account</a
-			>
+			<a class="btn btn-primary h-12 px-6 text-[17px] font-medium" href="/signup">
+				Create your account
+			</a>
 		{/if}
 	</div>
 </section>

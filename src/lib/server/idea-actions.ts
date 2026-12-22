@@ -28,7 +28,8 @@ export function createAction(
 ): Action {
 	return async ({ locals, params, request, url }) => {
 		const userId = requireUserId(locals);
-		const fixedId = typeof project === 'function' ? project(params as Record<string, string>) : null;
+		const fixedId =
+			typeof project === 'function' ? project(params as Record<string, string>) : null;
 		if (fixedId !== null && !(await getProject(userId, fixedId))) error(404);
 		const form = await request.formData();
 		const title = str(form, 'title');

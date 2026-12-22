@@ -8,7 +8,8 @@ const DB_CLIENT_ALLOWED = ['src/lib/server/auth.ts'];
 // `from '…'` (import/export), dynamic `import('…')`, and side-effect `import '…'`.
 const specifierRe = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)(['"`])([^'"`\n]+)\1/g;
 const clientRe = /^(?:[#$]lib\/server\/db|(?:\.{1,2}\/)+(?:[^'"`\n]*\/)?db)(?:\/index)?$/;
-const schemaRe = /^(?:[#$]lib\/server\/db\/schema|(?:\.{1,2}\/)+(?:[^'"`\n]*\/)?db\/schema)(?:\/[^'"`\n]*)?$/;
+const schemaRe =
+	/^(?:[#$]lib\/server\/db\/schema|(?:\.{1,2}\/)+(?:[^'"`\n]*\/)?db\/schema)(?:\/[^'"`\n]*)?$/;
 
 function specifiers(source: string): string[] {
 	return [...source.matchAll(specifierRe)].map((m) => m[2].replace(/\.(?:ts|js)$/, ''));
@@ -49,5 +50,5 @@ export function findViolations(root: string): string[] {
 	walk(join(root, 'src'), files);
 	return files
 		.map((f) => relative(root, f).split(sep).join('/'))
-			.filter((f) => checkFile(f, readFileSync(join(root, f), 'utf8')));
+		.filter((f) => checkFile(f, readFileSync(join(root, f), 'utf8')));
 }

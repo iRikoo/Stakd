@@ -97,19 +97,27 @@
 
 		<div role="alert" class="empty:hidden">
 			{#if errorMessage}
-				<p class="bg-error/10 border-error/30 rounded-2xl border px-4 py-3 text-[15px] leading-snug">
+				<p
+					class="bg-error/10 border-error/30 rounded-2xl border px-4 py-3 text-[15px] leading-snug"
+				>
 					{errorMessage}
 				</p>
 			{/if}
 		</div>
 
-		<button class="btn btn-primary btn-lg mt-1 w-full text-[17px]" type="submit" disabled={!ready || pending}>
+		<button
+			class="btn btn-primary btn-lg mt-1 w-full text-[17px]"
+			type="submit"
+			disabled={!ready || pending}
+		>
 			{#if pending}<span class="loading loading-spinner loading-sm" aria-hidden="true"></span>{/if}
 			Create account
 		</button>
 	</form>
 
 	{#snippet footer()}
-		Already have an account? <a class="text-primary rounded hover:underline" href={loginHref}>Sign in</a>
+		Already have an account? <a class="text-primary rounded hover:underline" href={loginHref}>
+			Sign in
+		</a>
 	{/snippet}
 </AuthCard>

@@ -12,7 +12,9 @@
 	{#each stages as s, i (s.id)}
 		<i
 			class="flex-1 rounded-full {size === 'lg' ? 'h-2' : 'h-1'}"
-			style:background={i <= reached ? stageColor[s.id] : 'color-mix(in oklab, currentColor 12%, transparent)'}
+			style:background={i <= reached
+				? stageColor[s.id]
+				: 'color-mix(in oklab, currentColor 12%, transparent)'}
 		></i>
 	{/each}
 </span>

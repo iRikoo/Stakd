@@ -130,6 +130,8 @@ test.describe('no JS', () => {
 		await page.getByRole('listitem').first().getByRole('combobox').selectOption('planned');
 		await page.getByRole('listitem').first().getByRole('button', { name: 'Save' }).click();
 		await expect(page).toHaveURL(/\/app\?q=gard$/);
-		await expect(page.getByRole('region', { name: 'Planned' }).getByRole('link', { name: 'Garden' })).toBeVisible();
+		await expect(
+			page.getByRole('region', { name: 'Planned' }).getByRole('link', { name: 'Garden' })
+		).toBeVisible();
 	});
 });

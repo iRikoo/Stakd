@@ -16,7 +16,9 @@ test('the brand and nav stay put on every page', async ({ page }) => {
 		await page.waitForLoadState('networkidle');
 		const brand = page.getByRole('link', { name: 'StackNote' });
 		xs.push((await brand.boundingBox())!.x);
-		const board = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Board' });
+		const board = page
+			.getByRole('navigation', { name: 'Main' })
+			.getByRole('link', { name: 'Board' });
 		navXs.push((await board.boundingBox())!.x);
 	}
 	expect(new Set(xs).size).toBe(1);
@@ -32,7 +34,10 @@ test('the active link is marked', async ({ page }) => {
 	await page.waitForLoadState('networkidle');
 	const nav = page.getByRole('navigation', { name: 'Main' });
 	await expect(nav.getByRole('link', { name: 'List' })).toHaveAttribute('aria-current', 'page');
-	await expect(nav.getByRole('link', { name: 'Board' })).not.toHaveAttribute('aria-current', 'page');
+	await expect(nav.getByRole('link', { name: 'Board' })).not.toHaveAttribute(
+		'aria-current',
+		'page'
+	);
 });
 
 test('the header stays tidy at every width', async ({ page }) => {
@@ -67,7 +72,10 @@ test('the header stays tidy at every width', async ({ page }) => {
 			expect(Math.abs((await midY(item)) - brand), `${item} at ${width}px`).toBeLessThan(4);
 		}
 		const signOut = (await row[2].boundingBox())!;
-		expect(Math.abs(signOut.x + signOut.width - (width - 20)), `right edge at ${width}px`).toBeLessThan(2);
+		expect(
+			Math.abs(signOut.x + signOut.width - (width - 20)),
+			`right edge at ${width}px`
+		).toBeLessThan(2);
 		// Every tab fits without scrolling sideways.
 		expect(await nav.evaluate((n) => n.scrollWidth - n.clientWidth), `tabs at ${width}px`).toBe(0);
 	}

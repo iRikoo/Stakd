@@ -79,7 +79,7 @@
 	aria-label="How StackNote works"
 >
 	<div class="flex flex-col gap-1">
-		{#each steps.map((s, i) => ({ ...s, i, active: i === step })) as { title, text, i, active } (title)}
+		{#each steps.map( (s, i) => ({ ...s, i, active: i === step }) ) as { title, text, i, active } (title)}
 			<button
 				type="button"
 				class="rounded-2xl px-4 py-3 text-left transition-colors {active
@@ -93,8 +93,10 @@
 						aria-hidden="true"
 						class="grid size-6 shrink-0 place-items-center rounded-full text-xs font-semibold tabular-nums transition-colors {active
 							? 'bg-primary text-primary-content'
-							: 'bg-base-content/10 text-secondary'}">{i + 1}</span
+							: 'bg-base-content/10 text-secondary'}"
 					>
+						{i + 1}
+					</span>
 					<span class="text-sm font-medium {active ? '' : 'text-secondary'}">{title}</span>
 				</span>
 				<span
@@ -142,7 +144,8 @@
 							<span class="text-primary text-base leading-none">+</span>
 							<span class="min-w-0 flex-1 truncate">
 								{#if typed}
-									{typed}<i class="caret bg-base-content ml-px inline-block h-3 w-px align-middle"></i>
+									{typed}<i class="caret bg-base-content ml-px inline-block h-3 w-px align-middle"
+									></i>
 								{:else}
 									<span class="text-secondary">Add an idea…</span>
 								{/if}
@@ -150,8 +153,10 @@
 							<span
 								class="bg-primary text-primary-content rounded-full px-3 py-1 text-[11px] font-semibold transition-transform {pressed
 									? 'scale-90'
-									: ''}">Add</span
+									: ''}"
 							>
+								Add
+							</span>
 						</div>
 						<div class="grid flex-1 grid-cols-3 gap-2">
 							{#each ['idea', 'exploring', 'planned'] as const as col (col)}
@@ -204,7 +209,9 @@
 							<StageTrack stage={walkStage} />
 							<p class="text-secondary flex items-center gap-0.5 truncate text-[9px]">
 								{STAGE_LABELS[walkStage]}
-								<svg viewBox="0 0 10 10" class="size-2"><path d="M2 4l3 3 3-3" fill="currentColor" /></svg>
+								<svg viewBox="0 0 10 10" class="size-2">
+									<path d="M2 4l3 3 3-3" fill="currentColor" />
+								</svg>
 							</p>
 						</div>
 					</div>
@@ -212,9 +219,18 @@
 					<div class="relative grid h-full grid-cols-2 gap-3">
 						<div class="border-base-content/10 rounded-xl border p-2.5">
 							<p class="mb-2 flex items-center gap-1.5 text-[11px] font-semibold">
-								<svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+								<svg
+									viewBox="0 0 24 24"
+									class="size-3.5"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linejoin="round"
+								>
 									<path d="M22 12h-6l-2 3h-4l-2-3H2" />
-									<path d="M5.5 5.5 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.5A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.5z" />
+									<path
+										d="M5.5 5.5 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.5A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.5z"
+									/>
 								</svg>
 								Inbox
 							</p>
@@ -230,8 +246,17 @@
 									: ''}"
 							>
 								<p class="flex items-center gap-1.5 text-[11px] font-semibold">
-									<svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-										<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+									<svg
+										viewBox="0 0 24 24"
+										class="size-3.5"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linejoin="round"
+									>
+										<path
+											d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+										/>
 									</svg>
 									Side projects
 									<span class="text-secondary ml-auto tabular-nums">{counted ? 3 : 2}</span>
@@ -239,8 +264,17 @@
 							</div>
 							<div class="border-base-content/10 rounded-xl border p-2.5 opacity-60">
 								<p class="flex items-center gap-1.5 text-[11px] font-semibold">
-									<svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-										<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+									<svg
+										viewBox="0 0 24 24"
+										class="size-3.5"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linejoin="round"
+									>
+										<path
+											d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+										/>
 									</svg>
 									Work
 									<span class="text-secondary ml-auto tabular-nums">5</span>

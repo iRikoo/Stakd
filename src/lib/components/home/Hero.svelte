@@ -9,8 +9,10 @@
 		<h1
 			class="mx-auto max-w-[20ch] text-[clamp(44px,6.4vw,80px)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance"
 		>
-			{#each words as word, i (i)}<span class="word" style="--i:{i}">{word}</span
-				>{i < words.length - 1 ? ' ' : ''}{/each}
+			{#each words as word, i (i)}<span class="word" style="--i:{i}">{word}</span>{i <
+				words.length - 1
+					? ' '
+					: ''}{/each}
 		</h1>
 		<p
 			class="rise text-secondary mx-auto mt-5 max-w-[42rem] text-balance text-[clamp(19px,2.2vw,24px)] leading-[1.35] tracking-[-0.01em]"
@@ -27,7 +29,8 @@
 			<a
 				class="text-primary group inline-flex items-center gap-1 rounded-lg text-[17px] hover:underline"
 				href="#how-it-works"
-				>See how it works<svg
+			>
+				See how it works<svg
 					class="size-4 transition-transform group-hover:translate-x-0.5"
 					viewBox="0 0 24 24"
 					fill="none"
@@ -35,9 +38,11 @@
 					stroke-width="1.5"
 					stroke-linecap="round"
 					stroke-linejoin="round"
-					aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg
-				></a
-			>
+					aria-hidden="true"
+				>
+					<path d="m9 6 6 6-6 6" />
+				</svg>
+			</a>
 		</div>
 		{#if !page.data.user}
 			<p class="rise text-secondary mt-4 text-sm">Sign in with email and a password.</p>

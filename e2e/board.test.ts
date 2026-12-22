@@ -93,7 +93,9 @@ test.describe('phone', () => {
 			.getByRole('navigation', { name: 'Main' })
 			.evaluate((el) => el.scrollWidth <= el.clientWidth);
 		expect(navFits).toBe(true);
-		const projects = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Projects' });
+		const projects = page
+			.getByRole('navigation', { name: 'Main' })
+			.getByRole('link', { name: 'Projects' });
 		await projects.scrollIntoViewIfNeeded();
 		const box = await projects.boundingBox();
 		expect(box!.x).toBeGreaterThanOrEqual(0);
@@ -121,7 +123,11 @@ test('summary line counts ideas by stage', async ({ page }) => {
 	await addIdeaUi(page, 'One');
 	await expect(summary).toHaveText('1 idea');
 	await addIdeaUi(page, 'Two');
-	await column(page, 'Idea').getByRole('listitem').first().getByRole('combobox').selectOption('building');
+	await column(page, 'Idea')
+		.getByRole('listitem')
+		.first()
+		.getByRole('combobox')
+		.selectOption('building');
 	await expect(summary).toHaveText('2 ideas · 1 building');
 	await column(page, 'Idea').getByRole('combobox').selectOption('shipped');
 	await expect(summary).toHaveText('2 ideas · 1 building · 1 shipped');

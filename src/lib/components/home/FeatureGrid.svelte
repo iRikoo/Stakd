@@ -22,14 +22,19 @@
 		<article class="tile lg:col-span-4" style="--i:0">
 			<div>
 				<h3>Capture fast</h3>
-				<p>Type a thought, press enter, move on. You can add detail later, when the idea has earned it.</p>
+				<p>
+					Type a thought, press enter, move on. You can add detail later, when the idea has earned
+					it.
+				</p>
 			</div>
 			<div aria-hidden="true">
 				<div class="panel flex h-12 items-center gap-3 rounded-full pr-1.5 pl-5 text-[15px]">
 					<span class="typed">Weekend bread journal</span>
-					<b class="bg-primary text-primary-content ml-auto rounded-full px-4 py-2 text-sm font-medium"
-						>Add</b
+					<b
+						class="bg-primary text-primary-content ml-auto rounded-full px-4 py-2 text-sm font-medium"
 					>
+						Add
+					</b>
 				</div>
 				<ul class="divide-base-content/10 mt-4 divide-y px-5 text-[15px]">
 					{#each ['Shared packing lists', 'Library of local trail maps'] as title (title)}
@@ -68,11 +73,12 @@
 					stroke-width="1.5"
 					stroke-linecap="round"
 					stroke-linejoin="round"
-					><rect x="5" y="11" width="14" height="10" rx="2" /><path
-							class="shackle"
-							d="M8 11V7a4 4 0 0 1 8 0v4"
-						/></svg
 				>
+					<rect x="5" y="11" width="14" height="10" rx="2" /><path
+						class="shackle"
+						d="M8 11V7a4 4 0 0 1 8 0v4"
+					/>
+				</svg>
 			</div>
 		</article>
 		<article class="tile lg:col-span-4" style="--i:3">

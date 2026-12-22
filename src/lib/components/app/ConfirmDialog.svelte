@@ -47,9 +47,9 @@
 				};
 			}).destroy}
 	>
-		<button class="btn btn-error rounded-full px-6" type="submit" disabled={busy}
-			>{confirmLabel}</button
-		>
+		<button class="btn btn-error rounded-full px-6" type="submit" disabled={busy}>
+			{confirmLabel}
+		</button>
 		{@render cancel()}
 	</form>
 {/snippet}
@@ -60,21 +60,27 @@
 
 {#snippet dialogCancel()}
 	<!-- svelte-ignore a11y_autofocus -->
-	<button class="btn rounded-full px-6" type="button" autofocus onclick={() => dialog?.close()}
-		>Cancel</button
-	>
+	<button class="btn rounded-full px-6" type="button" autofocus onclick={() => dialog?.close()}>
+		Cancel
+	</button>
 {/snippet}
 
 {#if inlineConfirm}
 	<div class="bg-base-200 rounded-2xl p-5">{@render confirmForm(inlineCancel)}</div>
 {:else if ready}
-	<button class="btn btn-error btn-soft rounded-full px-6" type="button" onclick={() => dialog?.showModal()}
-		>{triggerLabel}</button
+	<button
+		class="btn btn-error btn-soft rounded-full px-6"
+		type="button"
+		onclick={() => dialog?.showModal()}
 	>
+		{triggerLabel}
+	</button>
 	<dialog bind:this={dialog} class="modal">
 		<div class="modal-box bg-base-200 rounded-[28px]">{@render confirmForm(dialogCancel)}</div>
 		<form method="dialog" class="modal-backdrop"><button aria-label="Close">close</button></form>
 	</dialog>
 {:else}
-	<a class="btn btn-error btn-soft rounded-full px-6" href="?confirm={confirmParam}">{triggerLabel}</a>
+	<a class="btn btn-error btn-soft rounded-full px-6" href="?confirm={confirmParam}">
+		{triggerLabel}
+	</a>
 {/if}

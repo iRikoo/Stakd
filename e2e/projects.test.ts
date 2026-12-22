@@ -87,9 +87,13 @@ test('foreign id', async ({ page, browser }) => {
 	const url = `${origin}/app/projects/${id}`;
 	expect((await b.goto(url))!.status()).toBe(404);
 	const headers = { origin };
-	expect((await b.request.post(`${url}?/rename`, { headers, form: { name: 'Hacked' } })).status()).toBe(404);
+	expect(
+		(await b.request.post(`${url}?/rename`, { headers, form: { name: 'Hacked' } })).status()
+	).toBe(404);
 	expect((await b.request.post(`${url}?/delete`, { headers, form: {} })).status()).toBe(404);
-	expect((await b.request.post(`${url}?/create`, { headers, form: { title: 'x' } })).status()).toBe(404);
+	expect((await b.request.post(`${url}?/create`, { headers, form: { title: 'x' } })).status()).toBe(
+		404
+	);
 	await ctxB.close();
 	await page.goto('/app/projects');
 	await expect(page.getByRole('link', { name: 'Mine' })).toBeVisible();
@@ -164,8 +168,14 @@ test('project rows show a stage bar', async ({ page }) => {
 	await addIdeaUi(page, 'A');
 	await addIdeaUi(page, 'B');
 	await addIdeaUi(page, 'C');
-	await page.getByRole('region', { name: 'Idea', exact: true }).getByRole('combobox').first().selectOption('building');
-	await expect(page.getByRole('region', { name: 'Building', exact: true }).getByRole('link')).toHaveCount(1);
+	await page
+		.getByRole('region', { name: 'Idea', exact: true })
+		.getByRole('combobox')
+		.first()
+		.selectOption('building');
+	await expect(
+		page.getByRole('region', { name: 'Building', exact: true }).getByRole('link')
+	).toHaveCount(1);
 	await page.goto('/app/projects');
 	await page.waitForLoadState('networkidle');
 	const garden = page.getByRole('listitem').filter({ hasText: 'Garden' });

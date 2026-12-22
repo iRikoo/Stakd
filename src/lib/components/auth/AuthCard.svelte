@@ -17,7 +17,9 @@
 	<main class="w-full max-w-[420px]">
 		<div class="bg-base-200 rounded-[28px] px-6 py-9 sm:px-10 sm:py-11">
 			<header class="mb-8 text-center">
-				<h1 class="text-[32px] leading-[1.1] font-bold tracking-[-0.03em] sm:text-[36px]">{title}</h1>
+				<h1 class="text-[32px] leading-[1.1] font-bold tracking-[-0.03em] sm:text-[36px]">
+					{title}
+				</h1>
 				<p class="text-secondary mt-2.5 text-[17px] leading-[1.35] text-balance">{subtitle}</p>
 			</header>
 			{@render children()}

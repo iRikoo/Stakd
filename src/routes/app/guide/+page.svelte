@@ -29,8 +29,8 @@
 	<section aria-labelledby="g-stages" class="reveal" {@attach inview}>
 		<h2 id="g-stages" class="mb-3 text-xl font-semibold tracking-tight">The six stages</h2>
 		<p class="text-secondary mb-4">
-			Each idea sits in one stage. The board shows one column per stage, and the bar on each
-			card fills up as the idea moves along.
+			Each idea sits in one stage. The board shows one column per stage, and the bar on each card
+			fills up as the idea moves along.
 		</p>
 		<ul class="bg-base-200 divide-base-content/10 divide-y rounded-2xl">
 			{#each STAGES as s (s)}
@@ -53,22 +53,22 @@
 			<div>
 				<dt class="font-medium">Add an idea</dt>
 				<dd class="text-secondary">
-					Type in the “Add an idea…” bar on the Board, Inbox or a project and press Enter. Just
-					a title is enough; add details later.
+					Type in the “Add an idea…” bar on the Board, Inbox or a project and press Enter. Just a
+					title is enough; add details later.
 				</dd>
 			</div>
 			<div>
 				<dt class="font-medium">Change its stage</dt>
 				<dd class="text-secondary">
-					Every card and row has a small stage menu (it shows the current stage, like “Idea”).
-					Pick a new stage and the card moves to that column.
+					Every card and row has a small stage menu (it shows the current stage, like “Idea”). Pick
+					a new stage and the card moves to that column.
 				</dd>
 			</div>
 			<div>
 				<dt class="font-medium">Edit or delete</dt>
 				<dd class="text-secondary">
-					Click an idea's title to open it. There you can rename it, write a longer note,
-					change its project or stage, or delete it.
+					Click an idea's title to open it. There you can rename it, write a longer note, change its
+					project or stage, or delete it.
 				</dd>
 			</div>
 		</dl>
@@ -91,22 +91,20 @@
 			<div>
 				<dt class="font-medium"><a class="link-hover" href="/app/inbox">Inbox</a></dt>
 				<dd class="text-secondary">
-					Ideas that don't belong to a project yet. A good place to sort things out once in a
-					while.
+					Ideas that don't belong to a project yet. A good place to sort things out once in a while.
 				</dd>
 			</div>
 			<div>
 				<dt class="font-medium"><a class="link-hover" href="/app/projects">Projects</a></dt>
 				<dd class="text-secondary">
-					Group related ideas. Create a project, then open it to see its own board and add
-					ideas straight into it. To move an existing idea, open it and pick the project.
+					Group related ideas. Create a project, then open it to see its own board and add ideas
+					straight into it. To move an existing idea, open it and pick the project.
 				</dd>
 			</div>
 			<div>
 				<dt class="font-medium">Search</dt>
 				<dd class="text-secondary">
-					The search box in the top bar finds ideas by title or note on whichever page you're
-					on.
+					The search box in the top bar finds ideas by title or note on whichever page you're on.
 				</dd>
 			</div>
 		</dl>
@@ -117,7 +115,9 @@
 		<ul class="text-secondary list-disc space-y-1 pl-5 text-sm">
 			<li>Capture first, sort later. A messy Inbox is fine.</li>
 			<li>Park ideas instead of deleting them; you might come back to them.</li>
-			<li>The theme menu in the top bar offers system, light and dark. System follows your device.</li>
+			<li>
+				The theme menu in the top bar offers system, light and dark. System follows your device.
+			</li>
 			<li>This guide is always one click away: the ? button in the top bar.</li>
 		</ul>
 	</section>

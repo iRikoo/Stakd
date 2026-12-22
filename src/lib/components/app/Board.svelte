@@ -75,8 +75,10 @@
 				{#key col.items.length}
 					<span
 						class="text-secondary pop ml-auto text-xs tabular-nums"
-						data-testid="count-{col.stage}">{col.items.length}</span
+						data-testid="count-{col.stage}"
 					>
+						{col.items.length}
+					</span>
 				{/key}
 			</div>
 			{#if col.items.length === 0}
@@ -94,16 +96,16 @@
 							animate:flip={{ duration }}
 						>
 							<div class={firstLoad ? 'card-in' : ''} style:--i={i} style:--c={c}>
-							<BoardCard
-								pulse={pulsing.has(idea.id)}
-								{idea}
-								projectName={showProject
-									? idea.projectId
-										? (projectNames.get(idea.projectId) ?? null)
-										: null
-									: undefined}
-								{stageAction}
-							/>
+								<BoardCard
+									pulse={pulsing.has(idea.id)}
+									{idea}
+									projectName={showProject
+										? idea.projectId
+											? (projectNames.get(idea.projectId) ?? null)
+											: null
+										: undefined}
+									{stageAction}
+								/>
 							</div>
 						</li>
 					{/each}

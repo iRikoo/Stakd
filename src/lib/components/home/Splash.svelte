@@ -72,7 +72,8 @@
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.column {
-			animation: lift 0.7s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--lift) + var(--i) * 45ms) backwards;
+			animation: lift 0.7s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--lift) + var(--i) * 45ms)
+				backwards;
 		}
 		.column i {
 			animation: fill 0.22s linear calc(0.1s + var(--i) * 0.15s) backwards;

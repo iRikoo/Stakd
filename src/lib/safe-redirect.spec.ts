@@ -11,12 +11,19 @@ describe('safeRedirect', () => {
 		expect(safeRedirect(value)).toBe('/app');
 	});
 
-	it.each(['//evil.example', '/\\evil.example', 'https://evil.example', 'javascript:alert(1)', 'app', '/\t/evil.example', '/\n/evil.example', '/\r/evil.example', '/\t\\evil.example'])(
-		'rejects hostile or relative value %j',
-		(value) => {
-			expect(safeRedirect(value)).toBe('/app');
-		}
-	);
+	it.each([
+		'//evil.example',
+		'/\\evil.example',
+		'https://evil.example',
+		'javascript:alert(1)',
+		'app',
+		'/\t/evil.example',
+		'/\n/evil.example',
+		'/\r/evil.example',
+		'/\t\\evil.example'
+	])('rejects hostile or relative value %j', (value) => {
+		expect(safeRedirect(value)).toBe('/app');
+	});
 
 	it('uses a custom fallback', () => {
 		expect(safeRedirect('https://x', '/')).toBe('/');

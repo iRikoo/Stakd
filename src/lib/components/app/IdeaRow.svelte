@@ -16,7 +16,8 @@
 
 <li
 	style:--i={Math.min(index, 12)}
-	class="rise bg-base-200 hover:bg-base-300/60 motion-safe:hover:-translate-y-0.5 transition-[translate,background-color] duration-200 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl px-5 py-3.5">
+	class="rise bg-base-200 hover:bg-base-300/60 motion-safe:hover:-translate-y-0.5 transition-[translate,background-color] duration-200 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl px-5 py-3.5"
+>
 	<span
 		class="size-2.5 shrink-0 rounded-full transition-colors duration-300"
 		style:background-color={stageColor[idea.stage]}

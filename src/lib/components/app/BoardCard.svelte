@@ -39,9 +39,9 @@
 		? 'ship-pulse'
 		: ''}"
 >
-	<a class="block text-sm leading-snug font-medium wrap-anywhere" href="/app/ideas/{idea.id}"
-		>{idea.title}</a
-	>
+	<a class="block text-sm leading-snug font-medium wrap-anywhere" href="/app/ideas/{idea.id}">
+		{idea.title}
+	</a>
 	<span class="text-secondary truncate text-xs tabular-nums" title={meta}>{meta}</span>
 	<form
 		method="POST"

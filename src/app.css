@@ -75,8 +75,7 @@
 	body {
 		font-family:
 			-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter Variable',
-			'Helvetica Neue',
-			Helvetica, Arial, sans-serif;
+			'Helvetica Neue', Helvetica, Arial, sans-serif;
 		-webkit-font-smoothing: antialiased;
 	}
 
@@ -237,7 +236,9 @@
 
 	/* Errors give a short shake, confirmations fade in. */
 	[role='alert'] {
-		animation: shake 0.35s ease-in-out, fade-in 0.2s ease-out backwards;
+		animation:
+			shake 0.35s ease-in-out,
+			fade-in 0.2s ease-out backwards;
 	}
 	[role='status'] {
 		animation: fade-in 0.3s ease-out backwards;
