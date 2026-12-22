@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- The last resort, when the app itself can't answer (the database is down, say). No scripts. -->
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Something went wrong · StackNote</title>
+		<style>
+			:root {
+				color-scheme: light dark;
+			}
+			body {
+				margin: 0;
+				min-height: 100vh;
+				display: grid;
+				place-items: center;
+				text-align: center;
+				font:
+					17px/1.47 'Inter Variable',
+					system-ui,
+					sans-serif;
+				background: light-dark(#ffffff, #0e0e11);
+				color: light-dark(#1d1d1f, #f5f5f7);
+			}
+			main {
+				padding: 32px 20px;
+			}
+			h1 {
+				margin: 12px 0 16px;
+				font-size: clamp(32px, 5vw, 48px);
+				line-height: 1.1;
+				font-weight: 600;
+				letter-spacing: -0.03em;
+			}
+			p {
+				margin: 0;
+				color: light-dark(#6e6e73, #86868b);
+			}
+			small {
+				font-size: 14px;
+			}
+			a {
+				display: inline-block;
+				margin-top: 32px;
+				padding: 10px 24px;
+				border-radius: 999px;
+				font-weight: 500;
+				text-decoration: none;
+				background: light-dark(#0071e3, #2997ff);
+				color: light-dark(#ffffff, #000000);
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<p><small>Error %sveltekit.status%</small></p>
+			<h1>Something went wrong</h1>
+			<p>It is a problem on our side. Try again in a moment.</p>
+			<a href="/">Go to the home page</a>
+		</main>
+	</body>
+</html>

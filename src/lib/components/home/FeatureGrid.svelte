@@ -62,7 +62,7 @@
 		<article class="tile lg:col-span-2" style="--i:2">
 			<div>
 				<h3>Private by design</h3>
-				<p>Your notes are visible only to you, behind a verified sign-in.</p>
+				<p>Your notes are visible only to you, behind your own sign-in.</p>
 			</div>
 			<div class="panel flex size-14 items-center justify-center rounded-full" aria-hidden="true">
 				<svg
