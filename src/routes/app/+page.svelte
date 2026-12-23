@@ -56,7 +56,7 @@
 
 <!-- A search is about finding one idea, so both lists stay out of the way. -->
 {#if data.ideas.length > 0 && !data.q}
-	<div class="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-6">
+	<div class="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-6">
 		<NextSteps items={data.upNext} tickAction={actionHref(page.url, 'tickStep')} />
 		<PickUpAgain items={data.quiet} stageAction={actionHref(page.url, 'stage')} />
 	</div>
