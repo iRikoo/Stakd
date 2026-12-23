@@ -79,20 +79,22 @@
 				<p>
 					What you save is not shown to other users. It is encrypted in our database, so it cannot
 					be read there directly. As the operator, we hold the key, so we could technically unlock
-					it. We cannot see your password. Our database provider, TiDB Cloud by PingCAP, stores your
-					data for us on Amazon Web Services servers. Password reset emails are sent through Gmail
-					by Google, which receives your email address and the message. We do not sell your personal
-					data.
+					it. We cannot see your password. Vercel runs the site for us, so everything you send and
+					your IP address pass through its servers. Our database provider, TiDB Cloud by PingCAP,
+					stores your data for us on Amazon Web Services servers. Password reset emails are sent
+					through Gmail by Google, which receives your email address and the message. We do not sell
+					your personal data.
 				</p>
 			</section>
 			<section id="storage-and-retention" aria-labelledby="storage-and-retention-heading">
 				<h2 id="storage-and-retention-heading">Storage and retention</h2>
 				<p>
-					Our database is in Singapore, so your data is stored outside the Philippines. We keep it
-					while your account exists. You can delete ideas, projects or your whole account yourself
-					at any time. Deleting your account, from your profile, removes it and everything saved in
-					it from our database right away. Sign-in attempt counts are kept by IP address, separately
-					from your account, so they are not removed with it.
+					The site's server and database are in Singapore, so your data is handled and stored
+					outside the Philippines. We keep it while your account exists. You can delete ideas,
+					projects or your whole account yourself at any time. Deleting your account, from your
+					profile, removes it and everything saved in it from our database right away. Sign-in
+					attempt counts are kept by IP address, separately from your account, so they are not
+					removed with it.
 				</p>
 			</section>
 			<section id="security" aria-labelledby="security-heading">
