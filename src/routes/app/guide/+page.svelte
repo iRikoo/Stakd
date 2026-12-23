@@ -129,7 +129,7 @@
 <PageHeader title="How Stakd works" subtitle="Four steps to get going, then answers by topic." />
 
 <div class="flex flex-col gap-10">
-	<div class="tour bg-base-200 rounded-[28px] p-4 sm:p-5">
+	<div class="tour bg-base-200 rounded-[1.75rem] p-4 sm:p-5">
 		<GuideTour />
 		{#if data.canReopen}
 			<form

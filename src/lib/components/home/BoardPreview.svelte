@@ -128,16 +128,16 @@
 
 {#snippet body(idea: (typeof sampleIdeas)[number])}
 	<!-- Always two lines tall, so every card is the same height and the board never resizes. -->
-	<p class="line-clamp-2 min-h-[2.7em] text-[13px] leading-[1.35] font-medium">{idea.title}</p>
-	<p class="text-base-content/70 mt-1 truncate text-[11px]">{idea.meta}</p>
+	<p class="line-clamp-2 min-h-[2.7em] text-[0.8125rem] leading-[1.35] font-medium">{idea.title}</p>
+	<p class="text-base-content/70 mt-1 truncate text-[0.6875rem]">{idea.meta}</p>
 	<div class="mt-3"><StageTrack stage={idea.stage} /></div>
 {/snippet}
 
 <!-- Decorative preview: exposed as a single labelled image, inner content hidden. -->
-<section class="mx-auto max-w-[1120px] px-6 pb-24 sm:pb-32">
+<section class="mx-auto max-w-[70rem] px-6 pb-24 sm:pb-32">
 	<div
 		class={[
-			'window bg-base-200 border-base-content/10 overflow-hidden rounded-[20px] border',
+			'window bg-base-200 border-base-content/10 overflow-hidden rounded-[1.25rem] border',
 			intro && 'intro'
 		]}
 		role="img"
@@ -152,20 +152,20 @@
 			<span class="light bg-base-300 size-3 rounded-full" style="--c:#ff5f57;--n:0"></span>
 			<span class="light bg-base-300 size-3 rounded-full" style="--c:#febc2e;--n:1"></span>
 			<span class="light bg-base-300 size-3 rounded-full" style="--c:#28c840;--n:2"></span>
-			<span class="ml-3 text-[13px] font-semibold">Board</span>
+			<span class="ml-3 text-[0.8125rem] font-semibold">Board</span>
 			<span class="summary text-secondary ml-2 hidden text-xs tabular-nums sm:inline">
 				{ideas.length} ideas · {ideasFor('building').length} building · {ideasFor('shipped').length} shipped
 			</span>
 		</div>
 		<div
 			aria-hidden="true"
-			class="grid grid-cols-2 items-start gap-3 p-4 sm:grid-cols-3 md:grid-cols-6"
+			class="grid grid-cols-2 items-start gap-3 p-4 sm:grid-cols-3 lg:grid-cols-6"
 		>
 			{#each stages as stage, n (stage.id)}
 				<!-- Planned and Building always show, so the moving card is visible on phones. -->
 				<div
 					data-stage={stage.id}
-					class={n === 2 || n === 3 ? '' : n === 1 ? 'hidden sm:block' : 'hidden md:block'}
+					class={n === 2 || n === 3 ? '' : n === 1 ? 'hidden sm:block' : 'hidden lg:block'}
 				>
 					<div
 						class="col-head text-secondary mb-3 flex items-center gap-2 px-1 text-xs font-semibold"
@@ -185,7 +185,7 @@
 					</div>
 					<!-- Room for the fullest column: two cards on a phone, three once Exploring shows. -->
 					<div
-						class="flex min-h-[200px] flex-col gap-2 sm:min-h-[301px] {stage.id === 'parked'
+						class="flex min-h-[12.5rem] flex-col gap-2 sm:min-h-[18.8125rem] {stage.id === 'parked'
 							? 'opacity-60'
 							: ''}"
 					>

@@ -10,7 +10,7 @@
 </script>
 
 <button
-	class="group/tick -m-1.5 grid size-[30px] shrink-0 place-items-center"
+	class="group/tick -m-1.5 grid size-[1.875rem] shrink-0 place-items-center"
 	type="submit"
 	aria-label={label}
 	title={done ? 'Mark not done' : 'Mark done'}

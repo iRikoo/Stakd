@@ -51,7 +51,7 @@
 		<Icon name="bell" />
 		{#if items.length > 0}
 			<span
-				class="bg-primary text-primary-content absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-full px-1 text-[10px] leading-none font-semibold tabular-nums"
+				class="bg-primary text-primary-content absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-full px-1 text-[0.625rem] leading-none font-semibold tabular-nums"
 				data-testid="bell-count"
 				aria-hidden="true"
 			>
@@ -102,7 +102,7 @@
 							}}
 						>
 							<span
-								class="mt-[5px] size-2.5 shrink-0 rounded-full"
+								class="mt-[0.3125rem] size-2.5 shrink-0 rounded-full"
 								style:background-color={stageColor[stage]}
 								title={STAGE_LABELS[stage]}
 							></span>

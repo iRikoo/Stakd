@@ -35,7 +35,7 @@
 				<StepTick label="Mark done: {step.text}" disabled={savingId === step.id} />
 			</form>
 			<div class="min-w-0 flex-1">
-				<p class="text-[15px] leading-snug wrap-anywhere">{step.text}</p>
+				<p class="text-[0.9375rem] leading-snug wrap-anywhere">{step.text}</p>
 				<a
 					class="text-secondary hover:text-primary mt-0.5 block truncate text-sm transition-colors"
 					href="/app/ideas/{idea.id}"

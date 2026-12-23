@@ -4,15 +4,15 @@
 	import StageTrack from '#lib/components/StageTrack.svelte';
 </script>
 
-<section class="mx-auto max-w-[1120px] px-6 pb-24 sm:pb-32">
+<section class="mx-auto max-w-[70rem] px-6 pb-24 sm:pb-32">
 	<div class="intro mb-12" {@attach inview}>
 		<h2
-			class="max-w-[16ch] text-[clamp(32px,5vw,56px)] leading-[1.07] font-semibold tracking-[-0.03em]"
+			class="max-w-[16ch] text-[clamp(2rem,5vw,3.5rem)] leading-[1.07] font-semibold tracking-[-0.03em]"
 		>
 			Quick to add, easy to come back to
 		</h2>
 		<p
-			class="text-secondary mt-4 max-w-[28em] text-[clamp(19px,2.2vw,24px)] leading-[1.3] tracking-[-0.01em]"
+			class="text-secondary mt-4 max-w-[28em] text-[clamp(1.1875rem,2.2vw,1.5rem)] leading-[1.3] tracking-[-0.01em]"
 		>
 			Write it down now. Sort it out when you have the time.
 		</p>
@@ -28,7 +28,7 @@
 				</p>
 			</div>
 			<div aria-hidden="true">
-				<div class="panel flex h-12 items-center gap-3 rounded-full pr-1.5 pl-5 text-[15px]">
+				<div class="panel flex h-12 items-center gap-3 rounded-full pr-1.5 pl-5 text-[0.9375rem]">
 					<span class="typed">Weekend bread journal</span>
 					<b
 						class="bg-primary text-primary-content ml-auto rounded-full px-4 py-2 text-sm font-medium"
@@ -36,11 +36,11 @@
 						Add
 					</b>
 				</div>
-				<ul class="divide-base-content/10 mt-4 divide-y px-5 text-[15px]">
+				<ul class="divide-base-content/10 mt-4 divide-y px-5 text-[0.9375rem]">
 					{#each ['Shared packing lists', 'Library of local trail maps'] as title (title)}
 						<li class="flex items-center gap-3 py-3">
 							<i class="size-2 rounded-full" style:background={stageColor.idea}></i>{title}
-							<small class="text-secondary ml-auto text-[13px]">Inbox</small>
+							<small class="text-secondary ml-auto text-[0.8125rem]">Inbox</small>
 						</li>
 					{/each}
 				</ul>
@@ -89,11 +89,11 @@
 			<div class="modes grid grid-cols-2 gap-3 sm:gap-4" aria-hidden="true">
 				{#each ['light', 'dark'] as mode (mode)}
 					<div class="mode {mode} rounded-2xl p-4 sm:p-5">
-						<div class="flex items-center gap-2 text-[13px] font-semibold">
+						<div class="flex items-center gap-2 text-[0.8125rem] font-semibold">
 							<i class="size-2 rounded-full" style:background={stageColor.shipped}></i>Shipped
 						</div>
 						<div class="mini mt-3 rounded-xl p-3">
-							<p class="text-[13px] font-medium">Reading log</p>
+							<p class="text-[0.8125rem] font-medium">Reading log</p>
 							<div class="mt-3"><StageTrack stage="shipped" /></div>
 						</div>
 					</div>
@@ -106,31 +106,31 @@
 <style>
 	.tile {
 		background: var(--color-base-200);
-		border-radius: 28px;
-		padding: 32px;
+		border-radius: 1.75rem;
+		padding: 2rem;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		gap: 24px;
+		gap: 1.5rem;
 		overflow: hidden;
 		transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 	@media (min-width: 1024px) {
 		.tile {
-			min-height: 280px;
+			min-height: 17.5rem;
 		}
 	}
 	.tile h3 {
-		font-size: clamp(24px, 2.8vw, 32px);
+		font-size: clamp(1.5rem, 2.8vw, 2rem);
 		line-height: 1.1;
 		letter-spacing: -0.02em;
 		font-weight: 600;
 	}
 	.tile > :first-child p {
 		color: var(--color-secondary);
-		margin-top: 8px;
+		margin-top: 0.5rem;
 		max-width: 24em;
-		font-size: 17px;
+		font-size: 1.0625rem;
 		line-height: 1.4;
 	}
 	.panel {

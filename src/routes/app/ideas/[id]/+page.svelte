@@ -66,7 +66,7 @@
 <form
 	method="POST"
 	action="?/save"
-	class="grid gap-5 md:grid-cols-[minmax(0,1fr)_260px] md:items-start md:gap-x-6"
+	class="grid gap-5 md:grid-cols-[minmax(0,1fr)_16.25rem] md:items-start md:gap-x-6"
 	{@attach (node) =>
 		enhance(node, () => {
 			saving = true;
@@ -180,7 +180,7 @@
 	</div>
 </form>
 
-<div class="mt-10 grid gap-10 md:grid-cols-[minmax(0,1fr)_260px] md:items-start md:gap-x-6">
+<div class="mt-10 grid gap-10 md:grid-cols-[minmax(0,1fr)_16.25rem] md:items-start md:gap-x-6">
 	<Checklist idea={data.idea} failure={stepError} />
 	<IdeaHistory entries={data.history} />
 </div>

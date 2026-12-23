@@ -28,12 +28,15 @@
 	{#each items as { idea, label } (idea.id)}
 		<li class="flex items-center gap-3 py-3.5" data-testid="quiet-idea">
 			<!-- As wide as a tick box, so the text lines up with the Next steps list. -->
-			<span class="grid w-[18px] shrink-0 place-items-center self-start pt-1.5" aria-hidden="true">
+			<span
+				class="grid w-[1.125rem] shrink-0 place-items-center self-start pt-1.5"
+				aria-hidden="true"
+			>
 				<span class="size-2.5 rounded-full" style:background-color={stageColor[idea.stage]}></span>
 			</span>
 			<div class="min-w-0 flex-1">
 				<a
-					class="hover:text-primary block text-[15px] leading-snug wrap-anywhere transition-colors"
+					class="hover:text-primary block text-[0.9375rem] leading-snug wrap-anywhere transition-colors"
 					href="/app/ideas/{idea.id}"
 				>
 					{idea.title}

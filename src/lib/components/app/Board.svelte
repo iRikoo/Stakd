@@ -152,7 +152,7 @@
 </form>
 
 <div
-	class="grid snap-x auto-cols-[260px] grid-flow-col gap-3 overflow-x-auto pb-2 md:grid-flow-row md:auto-cols-auto md:grid-cols-3 md:overflow-x-visible lg:grid-cols-6"
+	class="grid snap-x auto-cols-[16.25rem] grid-flow-col gap-3 overflow-x-auto pb-2 md:grid-flow-row md:auto-cols-auto md:grid-cols-3 md:overflow-x-visible lg:grid-cols-6"
 	data-testid="board-strip"
 >
 	{#each columns as col, c (col.stage)}
@@ -189,7 +189,7 @@
 			</div>
 			{#if col.items.length === 0}
 				<p
-					class="fade-in text-secondary border-base-content/15 rounded-xl border border-dashed px-3 py-4 text-center text-[13px]"
+					class="fade-in text-secondary border-base-content/15 rounded-xl border border-dashed px-3 py-4 text-center text-[0.8125rem]"
 				>
 					Nothing here
 				</p>

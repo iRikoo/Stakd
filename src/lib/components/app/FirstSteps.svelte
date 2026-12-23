@@ -37,7 +37,7 @@
 
 {#if !hidden}
 	<aside
-		class="rise bg-base-200 mb-6 rounded-[28px] p-5 sm:p-6"
+		class="rise bg-base-200 mb-6 rounded-[1.75rem] p-5 sm:p-6"
 		aria-labelledby="first-steps-title"
 		data-testid="first-steps"
 	>

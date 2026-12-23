@@ -4,7 +4,7 @@
 	let { id, password }: { id: string; password: string } = $props();
 </script>
 
-<ul {id} class="text-secondary flex flex-col gap-1 px-1 text-[13px]">
+<ul {id} class="text-secondary flex flex-col gap-1 px-1 text-[0.8125rem]">
 	{#each passwordRules(password) as rule (rule.id)}
 		<li class={['flex items-center gap-2', rule.met && 'text-base-content']}>
 			<svg

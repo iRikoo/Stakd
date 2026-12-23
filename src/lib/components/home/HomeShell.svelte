@@ -7,7 +7,9 @@
 	let { children, back = false }: { children: Snippet; back?: boolean } = $props();
 </script>
 
-<div class="bg-base-100 text-base-content min-h-screen overflow-x-clip text-[17px] leading-[1.47]">
+<div
+	class="bg-base-100 text-base-content min-h-screen overflow-x-clip text-[1.0625rem] leading-[1.47]"
+>
 	<HomeNav {back} />
 	<main id="top">
 		{@render children()}

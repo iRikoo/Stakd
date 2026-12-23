@@ -39,7 +39,9 @@
 				{@render children()}
 			</ul>
 			{#if note}
-				<p class="text-secondary border-base-content/8 border-t py-3.5 pl-[30px] text-sm">{note}</p>
+				<p class="text-secondary border-base-content/8 border-t py-3.5 pl-[1.875rem] text-sm">
+					{note}
+				</p>
 			{/if}
 		</div>
 	{/if}

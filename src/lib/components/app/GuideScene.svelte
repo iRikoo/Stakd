@@ -90,7 +90,7 @@
 						{/if}
 					</span>
 					<span
-						class="bg-primary text-primary-content rounded-full px-3 py-1 text-[11px] font-semibold transition-transform {pressed
+						class="bg-primary text-primary-content rounded-full px-3 py-1 text-[0.6875rem] font-semibold transition-transform {pressed
 							? 'scale-90'
 							: ''}"
 					>
@@ -100,7 +100,7 @@
 				<div class="grid flex-1 grid-cols-3 gap-2">
 					{#each ['idea', 'exploring', 'planned'] as const as col (col)}
 						<div class="border-base-content/10 rounded-xl border p-2">
-							<p class="mb-2 flex items-center gap-1.5 text-[11px] font-semibold">
+							<p class="mb-2 flex items-center gap-1.5 text-[0.6875rem] font-semibold">
 								<i class="size-1.5 rounded-full" style:background={stageColor[col]}></i>
 								{STAGE_LABELS[col]}
 							</p>
@@ -130,7 +130,7 @@
 							? 'border-base-content/25 bg-base-200/60'
 							: 'border-base-content/10'}"
 					>
-						<p class="flex items-center gap-1 truncate text-[10px] font-semibold">
+						<p class="flex items-center gap-1 truncate text-[0.625rem] font-semibold">
 							<i class="size-1.5 shrink-0 rounded-full" style:background={stageColor[col]}></i>
 							<span class="truncate">{STAGE_LABELS[col]}</span>
 						</p>
@@ -140,13 +140,13 @@
 					class="mini walker absolute top-8 ring-1 {walkStage === 'shipped' && t > 36
 						? 'shipped'
 						: ''}"
-					style:left="calc({pos} * ((100% - 24px) / 5 + 6px) + 6px)"
-					style:width="calc((100% - 24px) / 5 - 12px)"
+					style:left="calc({pos} * ((100% - 1.5rem) / 5 + 0.375rem) + 0.375rem)"
+					style:width="calc((100% - 1.5rem) / 5 - 0.75rem)"
 					style:--ring={stageColor[walkStage]}
 				>
 					<p class="truncate">Teleprompter</p>
 					<StageTrack stage={walkStage} animate />
-					<p class="text-secondary flex items-center gap-0.5 truncate text-[9px]">
+					<p class="text-secondary flex items-center gap-0.5 truncate text-[0.5625rem]">
 						{STAGE_LABELS[walkStage]}
 						<svg viewBox="0 0 10 10" class="size-2">
 							<path d="M2 4l3 3 3-3" fill="currentColor" />
@@ -182,17 +182,17 @@
 						<p class="text-primary font-normal">Add a next step</p>
 					{/if}
 					<StageTrack stage="building" animate />
-					<p class="text-secondary text-[9px]">{STAGE_LABELS.building}</p>
+					<p class="text-secondary text-[0.5625rem]">{STAGE_LABELS.building}</p>
 				</div>
 			</div>
 		{:else}
 			<div class="relative grid h-full grid-cols-2 gap-3">
 				<div class="border-base-content/10 rounded-xl border p-2.5">
-					<p class="mb-2 flex items-center gap-1.5 text-[11px] font-semibold">
+					<p class="mb-2 flex items-center gap-1.5 text-[0.6875rem] font-semibold">
 						<Icon name="inbox" class="size-3.5" />
 						Inbox
 					</p>
-					<div class="inbox-list flex flex-col gap-1.5 {filed ? 'pt-0' : 'pt-[50px]'}">
+					<div class="inbox-list flex flex-col gap-1.5 {filed ? 'pt-0' : 'pt-[3.125rem]'}">
 						<div class="mini opacity-60"><p class="truncate">Garden planner</p></div>
 						<div class="mini opacity-60"><p class="truncate">Trip budget</p></div>
 					</div>
@@ -203,14 +203,14 @@
 							? 'bump border-primary/50'
 							: ''}"
 					>
-						<p class="flex items-center gap-1.5 text-[11px] font-semibold">
+						<p class="flex items-center gap-1.5 text-[0.6875rem] font-semibold">
 							<Icon name="folder" class="size-3.5" />
 							Side projects
 							<span class="text-secondary ml-auto tabular-nums">{counted ? 3 : 2}</span>
 						</p>
 					</div>
 					<div class="border-base-content/10 rounded-xl border p-2.5 opacity-60">
-						<p class="flex items-center gap-1.5 text-[11px] font-semibold">
+						<p class="flex items-center gap-1.5 text-[0.6875rem] font-semibold">
 							<Icon name="folder" class="size-3.5" />
 							Work
 							<span class="text-secondary ml-auto tabular-nums">5</span>
@@ -219,10 +219,12 @@
 				</div>
 				<div
 					class="mini filer absolute ring-1 {filed ? 'filed' : ''}"
-					style:width="calc(50% - 26px)"
+					style:width="calc(50% - 1.625rem)"
 				>
 					<p class="truncate">Podcast about maps</p>
-					<p class="text-secondary truncate text-[9px]">{filed ? 'Side projects' : 'Inbox'}</p>
+					<p class="text-secondary truncate text-[0.5625rem]">
+						{filed ? 'Side projects' : 'Inbox'}
+					</p>
 				</div>
 			</div>
 		{/if}
@@ -235,7 +237,7 @@
 		border: 1px solid color-mix(in oklab, currentColor 10%, transparent);
 		border-radius: 0.6rem;
 		padding: 0.4rem 0.5rem;
-		font-size: 11px;
+		font-size: 0.6875rem;
 		font-weight: 500;
 		display: flex;
 		flex-direction: column;
@@ -254,13 +256,13 @@
 	}
 	/* The filed card starts on top of the Inbox list and glides into the first project. */
 	.filer {
-		left: 10px;
-		top: 34px;
+		left: 0.625rem;
+		top: 2.125rem;
 		box-shadow: 0 10px 20px -10px rgb(0 0 0 / 0.35);
 	}
 	.filer.filed {
-		left: calc(50% + 16px);
-		top: 28px;
+		left: calc(50% + 1rem);
+		top: 1.75rem;
 		opacity: 0;
 		transform: scale(0.85);
 	}

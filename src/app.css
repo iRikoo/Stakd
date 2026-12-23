@@ -72,6 +72,21 @@
 }
 
 @layer base {
+	/*
+	 * Sizes are in rem, so on wide screens the whole site grows together. It goes in steps because
+	 * a size based on the window's width would cancel out zooming in.
+	 */
+	@media (min-width: 1600px) {
+		html {
+			font-size: 112.5%;
+		}
+	}
+	@media (min-width: 1840px) {
+		html {
+			font-size: 120%;
+		}
+	}
+
 	body {
 		font-family:
 			-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter Variable',

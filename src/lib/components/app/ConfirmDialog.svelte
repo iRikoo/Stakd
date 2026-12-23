@@ -71,7 +71,7 @@
 		{triggerLabel}
 	</button>
 	<dialog bind:this={dialog} class="modal">
-		<div class="modal-box bg-base-200 rounded-[28px]">{@render confirmForm(dialogCancel)}</div>
+		<div class="modal-box bg-base-200 rounded-[1.75rem]">{@render confirmForm(dialogCancel)}</div>
 		<form method="dialog" class="modal-backdrop"><button aria-label="Close">close</button></form>
 	</dialog>
 {:else}

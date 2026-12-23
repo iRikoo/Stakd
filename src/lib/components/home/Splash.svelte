@@ -58,7 +58,7 @@
 	.column i {
 		position: absolute;
 		inset: auto 0 0;
-		height: 10px;
+		height: 0.625rem;
 		transform-origin: left;
 	}
 	.mark {
@@ -66,7 +66,7 @@
 		inset: 0;
 		display: grid;
 		place-items: center;
-		font-size: clamp(36px, 6vw, 72px);
+		font-size: clamp(2.25rem, 6vw, 4.5rem);
 		font-weight: 600;
 		letter-spacing: -0.035em;
 	}

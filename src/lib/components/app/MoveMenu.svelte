@@ -18,17 +18,20 @@
 	let saving = $state(false);
 	let place = $state('');
 
-	const WIDTH = 160;
-	const HEIGHT = 122;
+	// In rem, like the menu itself, which grows with the text.
+	const WIDTH = 10;
+	const HEIGHT = 7.625;
 
 	// A popover isn't cut off by the board's edges, but has to be put next to its button by hand.
 	// Without JavaScript it opens in the middle of the screen.
 	function put(e: ToggleEvent) {
 		if (e.newState !== 'open' || !button) return;
+		const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+		const height = HEIGHT * rem;
 		const r = button.getBoundingClientRect();
-		const left = Math.max(8, r.right - WIDTH) + scrollX;
-		const fits = r.bottom + 4 + HEIGHT <= innerHeight;
-		const top = (fits ? r.bottom + 4 : r.top - 4 - HEIGHT) + scrollY;
+		const left = Math.max(8, r.right - WIDTH * rem) + scrollX;
+		const fits = r.bottom + 4 + height <= innerHeight;
+		const top = (fits ? r.bottom + 4 : r.top - 4 - height) + scrollY;
 		place = `position: absolute; inset: auto; margin: 0; left: ${left}px; top: ${top}px`;
 	}
 

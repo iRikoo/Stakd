@@ -26,12 +26,12 @@
 			>
 				{#if i !== current}
 					<span
-						class="bg-base-content/10 absolute top-4 bottom-[-4px] left-[4.5px] w-px"
+						class="bg-base-content/10 absolute top-4 bottom-[-0.25rem] left-[0.28125rem] w-px"
 						aria-hidden="true"
 					></span>
 				{/if}
 				<span
-					class="mt-[5px] size-2.5 shrink-0 rounded-full"
+					class="mt-[0.3125rem] size-2.5 shrink-0 rounded-full"
 					style:background-color={stageColor[entry.stage]}
 					aria-hidden="true"
 				></span>

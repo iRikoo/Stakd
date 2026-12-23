@@ -28,7 +28,7 @@
 	method="GET"
 	action={here ? undefined : '/app/list'}
 	role="search"
-	class="order-last w-full items-center lg:order-none lg:flex lg:w-[170px] xl:w-[220px] {open
+	class="order-last w-full items-center lg:order-none lg:flex lg:w-[10.625rem] xl:w-[13.75rem] {open
 		? 'flex'
 		: 'hidden target:flex'}"
 	data-sveltekit-keepfocus

@@ -11,11 +11,11 @@
 </svelte:head>
 
 <HomeShell back>
-	<div class="mx-auto max-w-[1920px] px-5 pt-10 pb-12 leading-[1.6]">
+	<div class="mx-auto max-w-[120rem] px-5 pt-10 pb-12 leading-[1.6]">
 		<header class="flex flex-col gap-4 pb-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
 			<div>
 				<h1
-					class="text-base-content text-[clamp(32px,4.4vw,48px)] leading-[1.1] font-medium tracking-[-0.02em]"
+					class="text-base-content text-[clamp(2rem,4.4vw,3rem)] leading-[1.1] font-medium tracking-[-0.02em]"
 				>
 					Privacy Notice
 				</h1>
@@ -23,7 +23,7 @@
 					Last updated: <time datetime="2026-12-23">December 23, 2026</time>
 				</p>
 			</div>
-			<p class="text-secondary max-w-[640px] text-justify text-lg hyphens-auto">
+			<p class="text-secondary max-w-[40rem] text-justify text-lg hyphens-auto">
 				Stakd is operated by Raiven Ramos. This notice explains how we handle your personal data
 				under the Data Privacy Act of 2012 (RA 10173).
 			</p>

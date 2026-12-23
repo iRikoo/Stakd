@@ -146,7 +146,7 @@
 <div class="flex items-center gap-4 sm:gap-5">
 	<Avatar name={data.user.name} class="size-16 text-2xl sm:size-20 sm:text-3xl" />
 	<div class="min-w-0">
-		<h1 class="text-[32px] leading-[1.1] font-semibold tracking-[-0.03em] wrap-anywhere">
+		<h1 class="text-[2rem] leading-[1.1] font-semibold tracking-[-0.03em] wrap-anywhere">
 			{data.user.name}
 		</h1>
 		<p class="text-secondary mt-1">Joined {joined}</p>
@@ -269,7 +269,7 @@
 					onsubmit={changePassword}
 					{@attach cancelOnEscape('password')}
 				>
-					<p class="text-secondary text-[15px]">This signs you out on your other devices.</p>
+					<p class="text-secondary text-[0.9375rem]">This signs you out on your other devices.</p>
 					<!-- Tells password managers which account the new password is for. -->
 					<input
 						class="hidden"

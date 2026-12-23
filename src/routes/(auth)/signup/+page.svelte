@@ -62,7 +62,7 @@
 			<label class="px-1 text-sm font-medium" for="name">Name</label>
 			<input
 				id="name"
-				class="input bg-base-100 h-12 w-full px-5 text-[17px]"
+				class="input bg-base-100 h-12 w-full px-5 text-[1.0625rem]"
 				type="text"
 				name="name"
 				autocomplete="name"
@@ -75,7 +75,7 @@
 			<label class="px-1 text-sm font-medium" for="email">Email</label>
 			<input
 				id="email"
-				class="input bg-base-100 h-12 w-full px-5 text-[17px]"
+				class="input bg-base-100 h-12 w-full px-5 text-[1.0625rem]"
 				type="email"
 				name="email"
 				autocomplete="email"
@@ -87,7 +87,7 @@
 			<label class="px-1 text-sm font-medium" for="password">Password</label>
 			<input
 				id="password"
-				class="input bg-base-100 h-12 w-full px-5 text-[17px]"
+				class="input bg-base-100 h-12 w-full px-5 text-[1.0625rem]"
 				type="password"
 				name="password"
 				autocomplete="new-password"

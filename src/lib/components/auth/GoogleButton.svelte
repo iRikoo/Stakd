@@ -39,7 +39,7 @@
 
 <button
 	type="button"
-	class="google btn btn-lg bg-base-100 text-base-content hover:bg-base-300 w-full gap-3 text-[17px] font-medium shadow-none"
+	class="google btn btn-lg bg-base-100 text-base-content hover:bg-base-300 w-full gap-3 text-[1.0625rem] font-medium shadow-none"
 	disabled={disabled || pending}
 	onclick={continueWithGoogle}
 >

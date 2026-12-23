@@ -37,14 +37,14 @@
 	const label = $derived(stages[reached].label);
 </script>
 
-<section id="how-it-works" class="mx-auto max-w-[1120px] scroll-mt-20 px-6 pb-24 sm:pb-32">
+<section id="how-it-works" class="mx-auto max-w-[70rem] scroll-mt-20 px-6 pb-24 sm:pb-32">
 	<h2
-		class="max-w-[18ch] text-[clamp(32px,5vw,56px)] leading-[1.07] font-semibold tracking-[-0.03em] text-balance"
+		class="max-w-[18ch] text-[clamp(2rem,5vw,3.5rem)] leading-[1.07] font-semibold tracking-[-0.03em] text-balance"
 	>
 		Follow one idea through six stages
 	</h2>
 	<p
-		class="text-secondary mt-4 max-w-[30em] text-[clamp(19px,2.2vw,24px)] leading-[1.3] tracking-[-0.01em]"
+		class="text-secondary mt-4 max-w-[30em] text-[clamp(1.1875rem,2.2vw,1.5rem)] leading-[1.3] tracking-[-0.01em]"
 	>
 		Pick a stage to see where a trip budget planner stands, and what its note says by then.
 	</p>
@@ -63,7 +63,7 @@
 				></span>
 				<span
 					class={[
-						'name mt-3 block text-center text-[11px] transition-colors sm:text-left sm:text-[17px]',
+						'name mt-3 block text-center text-[0.6875rem] transition-colors sm:text-left sm:text-[1.0625rem]',
 						s.id === current ? 'font-semibold' : 'text-secondary'
 					]}
 				>
@@ -74,24 +74,26 @@
 	</fieldset>
 
 	<div
-		class="bg-base-200 mt-4 grid items-center gap-8 rounded-[28px] p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14"
+		class="bg-base-200 mt-4 grid items-center gap-8 rounded-[1.75rem] p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14"
 		aria-live="polite"
 	>
 		{#key current}
 			<div class="fresh min-h-[7rem] lg:min-h-0">
-				<h3 class="text-[clamp(28px,3.6vw,40px)] leading-[1.1] tracking-[-0.025em]">{label}</h3>
-				<p class="text-secondary mt-3 max-w-[22em] text-[19px] leading-[1.4]">
+				<h3 class="text-[clamp(1.75rem,3.6vw,2.5rem)] leading-[1.1] tracking-[-0.025em]">
+					{label}
+				</h3>
+				<p class="text-secondary mt-3 max-w-[22em] text-[1.1875rem] leading-[1.4]">
 					{story[current].means}
 				</p>
 			</div>
 		{/key}
 		<div class="idea rounded-2xl p-6 sm:p-7">
-			<p class="text-[19px] leading-snug font-semibold tracking-[-0.01em]">
+			<p class="text-[1.1875rem] leading-snug font-semibold tracking-[-0.01em]">
 				Budget planner for trips
 			</p>
 			{#key current}
 				<p
-					class="fresh text-secondary mt-2 min-h-[4.5em] text-[17px] leading-normal sm:min-h-[3em]"
+					class="fresh text-secondary mt-2 min-h-[4.5em] text-[1.0625rem] leading-normal sm:min-h-[3em]"
 				>
 					{story[current].note}
 				</p>

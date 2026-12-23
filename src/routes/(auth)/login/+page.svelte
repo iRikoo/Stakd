@@ -60,7 +60,7 @@
 
 	<div role="status" class="empty:hidden">
 		{#if justReset}
-			<p class="bg-base-100 mb-5 rounded-2xl px-4 py-3 text-[15px] leading-snug">
+			<p class="bg-base-100 mb-5 rounded-2xl px-4 py-3 text-[0.9375rem] leading-snug">
 				Password changed. Sign in with your new password.
 			</p>
 		{/if}
@@ -71,7 +71,7 @@
 			<label class="px-1 text-sm font-medium" for="email">Email</label>
 			<input
 				id="email"
-				class="input bg-base-100 h-12 w-full px-5 text-[17px]"
+				class="input bg-base-100 h-12 w-full px-5 text-[1.0625rem]"
 				type="email"
 				name="email"
 				autocomplete="email"
@@ -83,14 +83,14 @@
 			<div class="flex items-baseline justify-between px-1">
 				<label class="text-sm font-medium" for="password">Password</label>
 				{#if data.emailEnabled}
-					<a class="text-primary rounded text-[13px] hover:underline" href="/forgot-password">
+					<a class="text-primary rounded text-[0.8125rem] hover:underline" href="/forgot-password">
 						Forgot password?
 					</a>
 				{/if}
 			</div>
 			<input
 				id="password"
-				class="input bg-base-100 h-12 w-full px-5 text-[17px]"
+				class="input bg-base-100 h-12 w-full px-5 text-[1.0625rem]"
 				type="password"
 				name="password"
 				autocomplete="current-password"

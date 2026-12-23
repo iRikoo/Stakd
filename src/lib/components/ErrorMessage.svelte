@@ -27,7 +27,7 @@
 <div class="mx-auto flex max-w-xl flex-col items-center px-5 py-16 text-center sm:py-24">
 	<p class="text-secondary text-sm tabular-nums">Error {page.status}</p>
 	<h1
-		class="mt-3 text-[clamp(32px,5vw,48px)] leading-[1.1] font-semibold tracking-[-0.03em] text-balance"
+		class="mt-3 text-[clamp(2rem,5vw,3rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-balance"
 	>
 		{title}
 	</h1>

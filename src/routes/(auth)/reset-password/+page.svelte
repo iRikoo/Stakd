@@ -52,7 +52,7 @@
 				<label class="px-1 text-sm font-medium" for="password">New password</label>
 				<input
 					id="password"
-					class="input bg-base-100 h-12 w-full px-5 text-[17px]"
+					class="input bg-base-100 h-12 w-full px-5 text-[1.0625rem]"
 					type="password"
 					name="password"
 					autocomplete="new-password"
@@ -75,7 +75,9 @@
 		title="This link doesn't work"
 		subtitle="It may have expired or been used already. Links work once, for one hour."
 	>
-		<a class="btn btn-primary btn-lg w-full text-[17px]" href="/forgot-password">Send a new link</a>
+		<a class="btn btn-primary btn-lg w-full text-[1.0625rem]" href="/forgot-password">
+			Send a new link
+		</a>
 
 		{#snippet footer()}
 			<a class="text-primary rounded hover:underline" href="/login">Back to sign in</a>

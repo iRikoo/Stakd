@@ -56,7 +56,7 @@
 				<label class="px-1 text-sm font-medium" for="email">Email</label>
 				<input
 					id="email"
-					class="input bg-base-100 h-12 w-full px-5 text-[17px]"
+					class="input bg-base-100 h-12 w-full px-5 text-[1.0625rem]"
 					type="email"
 					name="email"
 					autocomplete="email"

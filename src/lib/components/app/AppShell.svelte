@@ -41,7 +41,7 @@
 	const wide = $derived(page.route.id === '/app' || page.route.id === '/app/projects/[id]');
 	// Only `main` changes width between pages; the header always uses the wide width so the
 	// brand and nav stay put when switching tabs.
-	const width = $derived(wide ? 'max-w-[1680px]' : 'max-w-[960px]');
+	const width = $derived(wide ? 'max-w-[105rem]' : 'max-w-[60rem]');
 	const links: { href: string; label: string; icon: IconName; active: boolean }[] = $derived([
 		{ href: '/app', label: 'Board', icon: 'board', active: path === '/app' },
 		{
@@ -79,7 +79,7 @@
 </script>
 
 <div
-	class="bg-base-100 text-base-content flex min-h-screen flex-col overflow-x-clip text-[17px] leading-[1.47]"
+	class="bg-base-100 text-base-content flex min-h-screen flex-col overflow-x-clip text-[1.0625rem] leading-[1.47]"
 >
 	<header class="header-in border-base-300 border-b">
 		<!--

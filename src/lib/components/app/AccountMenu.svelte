@@ -30,7 +30,7 @@
 		aria-label="Account: {name}"
 		title="Account"
 	>
-		<Avatar {name} class="size-7 text-[13px]" />
+		<Avatar {name} class="size-7 text-[0.8125rem]" />
 	</summary>
 	<div
 		class="border-base-content/10 absolute top-full right-0 z-30 mt-2 w-60 rounded-2xl border bg-(--card-surface) p-1.5 text-sm shadow-lg"

@@ -38,7 +38,7 @@
 </button>
 
 <dialog bind:this={dialog} class="modal" aria-labelledby="surprise-heading">
-	<div class="modal-box bg-base-200 rounded-[28px] p-6">
+	<div class="modal-box bg-base-200 rounded-[1.75rem] p-6">
 		<h2 id="surprise-heading" class="text-secondary text-sm">How about this one?</h2>
 		{#if picked}
 			{#key picked.id}

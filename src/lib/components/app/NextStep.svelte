@@ -55,7 +55,7 @@
 	>
 		<input type="hidden" name="id" value={next?.id ?? idea.id} />
 		<input
-			class="bg-base-content/5 focus-visible:ring-primary h-8 min-w-0 flex-1 rounded-lg px-2 text-[13px] outline-none focus-visible:ring-2"
+			class="bg-base-content/5 focus-visible:ring-primary h-8 min-w-0 flex-1 rounded-lg px-2 text-[0.8125rem] outline-none focus-visible:ring-2"
 			name="text"
 			type="text"
 			bind:value={draft}
@@ -77,7 +77,7 @@
 		</button>
 	</form>
 {:else if next && idea.stage !== 'shipped'}
-	<div class="flex items-start gap-2 text-[13px] leading-snug">
+	<div class="flex items-start gap-2 text-[0.8125rem] leading-snug">
 		<form
 			method="POST"
 			action={actionHref(page.url, 'tickStep')}
@@ -110,7 +110,7 @@
 		</a>
 		{#if idea.steps.length > 1}
 			<span
-				class="text-secondary shrink-0 text-xs leading-[18px] tabular-nums"
+				class="text-secondary shrink-0 text-xs leading-[1.125rem] tabular-nums"
 				title="{doneCount(idea.steps)} of {idea.steps.length} steps done"
 			>
 				{doneCount(idea.steps)}/{idea.steps.length}
@@ -119,7 +119,7 @@
 	</div>
 {:else if isActive(idea.stage)}
 	<a
-		class="text-secondary hover:text-primary self-start text-[13px] transition-colors"
+		class="text-secondary hover:text-primary self-start text-[0.8125rem] transition-colors"
 		href={editHref}
 		draggable="false"
 		onclick={edit}
