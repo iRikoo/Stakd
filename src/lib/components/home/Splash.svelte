@@ -6,6 +6,7 @@
 
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import Logo from '#lib/components/Logo.svelte';
 	import { stageColor } from '#lib/stage-colors.ts';
 	import { stages } from './sample-ideas.ts';
 
@@ -31,7 +32,7 @@
 				<i style:background={stageColor[s.id]}></i>
 			</div>
 		{/each}
-		<div class="mark">Stakd</div>
+		<div class="mark"><Logo /></div>
 	</div>
 {/if}
 

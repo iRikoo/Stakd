@@ -37,6 +37,7 @@ test('the opening plays on every load, clears itself and can be skipped', async 
 	for (const visit of [() => page.goto('/'), () => page.reload()]) {
 		await visit();
 		await expect(page.locator('[data-splash]')).toHaveCount(1);
+		await expect(mark.locator('svg')).toHaveCount(1);
 		await expect(mark).toBeHidden();
 		await expect(heading).toBeVisible();
 	}
