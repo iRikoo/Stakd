@@ -20,5 +20,5 @@
 		/>
 		<path d="M27 21.5h-4a2.5 2.5 0 0 0-2.5 2.5v4" />
 	</svg>
-	StackNote
+	Stakd
 </span>
