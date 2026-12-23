@@ -3,7 +3,7 @@ import { isStage, type Stage } from '#lib/stages.ts';
 
 const MAX_Q = 200;
 
-export type ViewQuery = {
+type ViewQuery = {
 	q: string;
 	project: '' | 'inbox' | string;
 	stage: '' | Stage;

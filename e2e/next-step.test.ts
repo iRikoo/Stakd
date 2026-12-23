@@ -1,16 +1,11 @@
-import { expect, test, type Page } from '@playwright/test';
 import { backdateIdea } from './db';
-import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
+import { expect, type Page, password, signUp, test, uniqueClientIp, uniqueEmail } from './helpers';
 import { addIdeaUi } from './ui';
-
-test.beforeEach(async ({ context }) => {
-	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
-});
 
 const column = (page: Page, name: string) => page.getByRole('region', { name, exact: true });
 
 async function newUser(page: Page) {
-	await signUp(page, { name: 'Stepper', email: uniqueEmail(), password: 'Correct-horse-7' });
+	await signUp(page, { name: 'Stepper', email: uniqueEmail(), password });
 	await page.goto('/app');
 	await page.waitForLoadState('networkidle');
 }
@@ -208,7 +203,7 @@ test("another user's idea can't be given a next step", async ({ page, browser })
 test.describe('no JS', () => {
 	test.use({ javaScriptEnabled: false });
 	test('ticking off works, and the add link opens the edit page', async ({ page }) => {
-		await signUp(page, { name: 'Plain', email: uniqueEmail(), password: 'Correct-horse-7' });
+		await signUp(page, { name: 'Plain', email: uniqueEmail(), password });
 		await page.goto('/app');
 		await page.getByPlaceholder('Add an idea…').fill('Plain idea');
 		await page.getByPlaceholder('Add an idea…').press('Enter');

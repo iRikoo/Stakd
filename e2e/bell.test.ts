@@ -1,11 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
 import { backdateIdea } from './db';
-import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
+import { expect, type Page, password, signUp, test, uniqueEmail } from './helpers';
 import { addIdeaUi } from './ui';
-
-test.beforeEach(async ({ context }) => {
-	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
-});
 
 const bell = (page: Page) => page.locator('summary[aria-label^="Notifications"]');
 const panel = (page: Page) => page.getByRole('region', { name: 'Notifications', exact: true });
@@ -35,7 +30,7 @@ async function building(page: Page, title: string, days: number, step?: string):
 }
 
 test('the bell counts reminders, opens ideas and dismisses them', async ({ page }) => {
-	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'Correct-horse-7' });
+	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password });
 	await open(page);
 	await expect(page.getByTestId('bell-count')).toHaveCount(0);
 	await bell(page).click();
@@ -80,7 +75,7 @@ test('the bell counts reminders, opens ideas and dismisses them', async ({ page 
 });
 
 test('dismissing keeps a name being typed on the profile', async ({ page }) => {
-	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'Correct-horse-7' });
+	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password });
 	await open(page);
 	await building(page, 'Stuck', 9);
 	await open(page, '/app/profile');
@@ -94,7 +89,7 @@ test('dismissing keeps a name being typed on the profile', async ({ page }) => {
 });
 
 test('a failed dismiss says so and keeps the reminder', async ({ page }) => {
-	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'Correct-horse-7' });
+	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password });
 	await open(page);
 	await building(page, 'Stuck', 9);
 	await open(page);
@@ -107,7 +102,7 @@ test('a failed dismiss says so and keeps the reminder', async ({ page }) => {
 
 test('the list fits a small phone', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 640 });
-	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'Correct-horse-7' });
+	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password });
 	await open(page, '/app/list');
 	await bell(page).click();
 	const box = (await panel(page).boundingBox())!;
@@ -116,7 +111,7 @@ test('the list fits a small phone', async ({ page }) => {
 });
 
 test('without JavaScript the bell still opens and dismisses', async ({ page, browser }) => {
-	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'Correct-horse-7' });
+	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password });
 	await open(page);
 	await building(page, 'Plain', 9);
 	const context = await browser.newContext({

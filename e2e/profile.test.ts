@@ -1,15 +1,9 @@
 import { readFile } from 'node:fs/promises';
-import { expect, test, type Page } from '@playwright/test';
 import { countRows, makeGoogleOnly, userIdOf } from './db';
-import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
+import { expect, type Page, password, signUp, test, uniqueClientIp, uniqueEmail } from './helpers';
 import { addIdeaUi, createProjectUi } from './ui';
 
-const password = 'Correct-horse-7';
 const newPassword = 'Better-staple-8';
-
-test.beforeEach(async ({ context }) => {
-	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
-});
 
 async function newUser(page: Page, name = 'ada Lovelace') {
 	const email = uniqueEmail();

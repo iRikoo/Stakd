@@ -21,7 +21,7 @@ export function importsSchema(source: string): boolean {
 }
 
 /** True when the source imports the db client module (which exposes db.query.*). */
-export function importsDbClient(source: string): boolean {
+function importsDbClient(source: string): boolean {
 	return specifiers(source).some((sp) => clientRe.test(sp));
 }
 

@@ -1,10 +1,9 @@
 import { redirect } from '@sveltejs/kit';
-import type { Handle } from '@sveltejs/kit/hooks';
+import { sequence, type Handle } from '@sveltejs/kit/hooks';
 import { building } from '$app/env';
 import { auth } from '#lib/server/auth.ts';
 import { loginRedirectPath } from '#lib/login-redirect.ts';
 import { safeRedirect } from '#lib/safe-redirect.ts';
-import { sequence } from '@sveltejs/kit/hooks';
 import { THEME_COOKIE, injectTheme, parseTheme, themeAttr } from '#lib/theme.ts';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 

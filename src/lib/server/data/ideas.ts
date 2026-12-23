@@ -30,7 +30,7 @@ export type Idea = {
 
 const MAX_TITLE = 200;
 const MAX_BODY = 20000;
-export const MAX_QUERY = 200;
+const MAX_QUERY = 200;
 
 export type IdeaFilter = {
 	projectId?: string;

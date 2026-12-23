@@ -1,4 +1,4 @@
-export type PasswordRule = { id: string; label: string; met: boolean };
+type PasswordRule = { id: string; label: string; met: boolean };
 
 const RULES = [
 	{ id: 'length', label: 'At least 8 characters', test: (pw: string) => [...pw].length >= 8 },

@@ -1,4 +1,9 @@
-import type { Page } from '@playwright/test';
+import { test as base, type Page } from '@playwright/test';
+
+export { expect, type Browser, type Locator, type Page } from '@playwright/test';
+
+/** Meets every password rule. */
+export const password = 'Correct-horse-7';
 
 export function uniqueEmail(): string {
 	return `e2e+${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.test`;
@@ -22,3 +27,11 @@ export function uniqueClientIp(): string {
 	const octet = () => 1 + Math.floor(Math.random() * 254);
 	return `10.${octet()}.${octet()}.${octet()}`;
 }
+
+/** Playwright's `test`, with a client address of its own for each test. */
+export const test = base.extend({
+	context: async ({ context }, use) => {
+		await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
+		await use(context);
+	}
+});

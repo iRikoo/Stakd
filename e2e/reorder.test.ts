@@ -1,10 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
+import { expect, type Page, password, signUp, test, uniqueEmail } from './helpers';
 import { addIdeaUi, createProjectUi } from './ui';
-
-test.beforeEach(async ({ context }) => {
-	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
-});
 
 const column = (page: Page, name: string) => page.getByRole('region', { name, exact: true });
 const cards = (page: Page, name: string) => column(page, name).locator('[data-card]');
@@ -14,7 +9,7 @@ const line = (page: Page) => page.getByTestId('drop-line');
 
 /** A new account with these ideas, added in order, so the last one is on top. */
 async function start(page: Page, ...ideas: string[]) {
-	await signUp(page, { name: 'Sorter', email: uniqueEmail(), password: 'Correct-horse-7' });
+	await signUp(page, { name: 'Sorter', email: uniqueEmail(), password });
 	// The Get started checklist would push the board below the fold, out of the mouse's reach.
 	await page.context().addCookies([{ name: 'guide', value: 'seen', url: 'http://localhost:5173' }]);
 	await page.goto('/app');
@@ -164,7 +159,7 @@ test.describe('on a phone', () => {
 test.describe('without JavaScript', () => {
 	test.use({ javaScriptEnabled: false });
 	test('the card menu still works', async ({ page }) => {
-		await signUp(page, { name: 'Plain', email: uniqueEmail(), password: 'Correct-horse-7' });
+		await signUp(page, { name: 'Plain', email: uniqueEmail(), password });
 		await page.goto('/app');
 		for (const t of ['Low', 'High']) {
 			await page.getByPlaceholder('Add an idea…').fill(t);

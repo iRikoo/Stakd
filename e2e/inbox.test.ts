@@ -1,12 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
+import { expect, type Page, password, signUp, test, uniqueEmail } from './helpers';
 import { addIdeaUi, createProjectUi } from './ui';
-
-const password = 'Correct-horse-7';
-
-test.beforeEach(async ({ context }) => {
-	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
-});
 
 async function newUser(page: Page) {
 	await signUp(page, { name: 'Inboxer', email: uniqueEmail(), password });

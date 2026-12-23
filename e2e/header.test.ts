@@ -1,14 +1,9 @@
-import { expect, test, type Locator } from '@playwright/test';
-import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
-
-test.beforeEach(async ({ context }) => {
-	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
-});
+import { expect, type Locator, password, signUp, test, uniqueEmail } from './helpers';
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
 test('the brand and nav stay put on every page', async ({ page }) => {
-	await signUp(page, { name: 'Header', email: uniqueEmail(), password: 'Correct-horse-7' });
+	await signUp(page, { name: 'Header', email: uniqueEmail(), password });
 	const xs: number[] = [];
 	const navXs: number[] = [];
 	for (const path of ['/app', '/app/list', '/app/inbox', '/app/projects']) {
@@ -29,7 +24,7 @@ test('the brand and nav stay put on every page', async ({ page }) => {
 });
 
 test('the active link is marked', async ({ page }) => {
-	await signUp(page, { name: 'Header', email: uniqueEmail(), password: 'Correct-horse-7' });
+	await signUp(page, { name: 'Header', email: uniqueEmail(), password });
 	await page.goto('/app/list');
 	await page.waitForLoadState('networkidle');
 	const nav = page.getByRole('navigation', { name: 'Main' });
@@ -44,7 +39,7 @@ test('the header stays tidy at every width', async ({ page }) => {
 	await signUp(page, {
 		name: 'Bartholomew Featherstonehaugh',
 		email: uniqueEmail(),
-		password: 'Correct-horse-7'
+		password
 	});
 	await page.goto('/app/list');
 	await page.waitForLoadState('networkidle');

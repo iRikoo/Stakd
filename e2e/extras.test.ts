@@ -1,15 +1,10 @@
-import { expect, test, type Page } from '@playwright/test';
-import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
+import { expect, type Page, password, signUp, test, uniqueEmail } from './helpers';
 import { addIdeaUi } from './ui';
-
-test.beforeEach(async ({ context }) => {
-	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
-});
 
 const column = (page: Page, name: string) => page.getByRole('region', { name, exact: true });
 
 async function newUser(page: Page) {
-	await signUp(page, { name: 'Extra', email: uniqueEmail(), password: 'Correct-horse-7' });
+	await signUp(page, { name: 'Extra', email: uniqueEmail(), password });
 	await page.goto('/app');
 	await page.waitForLoadState('networkidle');
 }

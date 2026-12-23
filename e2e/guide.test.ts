@@ -1,12 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
+import { expect, type Page, password, signUp, test, uniqueClientIp, uniqueEmail } from './helpers';
 import { addIdeaUi, createProjectUi } from './ui';
-
-const password = 'Correct-horse-7';
-
-test.beforeEach(async ({ context }) => {
-	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
-});
 
 const column = (page: Page, name: string) => page.getByRole('region', { name, exact: true });
 const checklist = (page: Page) => page.getByTestId('first-steps');

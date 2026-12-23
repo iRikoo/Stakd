@@ -1,11 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
-import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
-
-const password = 'Correct-horse-7';
-
-test.beforeEach(async ({ context }) => {
-	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
-});
+import { expect, type Page, password, signUp, test, uniqueEmail } from './helpers';
 
 const trigger = (page: Page, current: string) =>
 	page.locator(`summary[aria-label="Theme: ${current}"]`);
@@ -95,7 +88,7 @@ test.describe('without JavaScript', () => {
 	});
 });
 
-test('native post', async ({ page, request, baseURL }) => {
+test('native post', async ({ request, baseURL }) => {
 	const origin = new URL(baseURL!).origin;
 	const ok = await request.post('/theme', {
 		form: { theme: 'dark' },

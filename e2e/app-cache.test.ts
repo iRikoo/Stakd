@@ -1,11 +1,4 @@
-import { expect, test } from '@playwright/test';
-import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
-
-const password = 'Correct-horse-7';
-
-test.beforeEach(async ({ context }) => {
-	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
-});
+import { expect, password, signUp, test, uniqueEmail } from './helpers';
 
 test('app pages are not cached', async ({ page }) => {
 	await signUp(page, { name: 'Cache', email: uniqueEmail(), password });

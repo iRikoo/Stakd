@@ -4,6 +4,7 @@
 	import { authClient } from '#lib/auth-client.ts';
 	import { authErrorMessage, type AuthError } from '#lib/auth-errors.ts';
 	import AuthCard from '#lib/components/auth/AuthCard.svelte';
+	import AuthSubmit from '#lib/components/auth/AuthSubmit.svelte';
 	import GoogleButton from '#lib/components/auth/GoogleButton.svelte';
 	import PasswordRules from '#lib/components/auth/PasswordRules.svelte';
 	import { passwordProblem } from '#lib/password.ts';
@@ -97,24 +98,7 @@
 			<PasswordRules id="password-rules" {password} />
 		</div>
 
-		<div role="alert" class="empty:hidden">
-			{#if errorMessage}
-				<p
-					class="bg-error/10 border-error/30 rounded-2xl border px-4 py-3 text-[15px] leading-snug"
-				>
-					{errorMessage}
-				</p>
-			{/if}
-		</div>
-
-		<button
-			class="btn btn-primary btn-lg mt-1 w-full text-[17px]"
-			type="submit"
-			disabled={!ready || pending}
-		>
-			{#if pending}<span class="loading loading-spinner loading-sm" aria-hidden="true"></span>{/if}
-			Create account
-		</button>
+		<AuthSubmit label="Create account" error={errorMessage} {pending} disabled={!ready} />
 	</form>
 
 	{#snippet footer()}

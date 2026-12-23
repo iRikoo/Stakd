@@ -1,13 +1,7 @@
 import { readFile } from 'node:fs/promises';
-import { expect, test, type Page } from '@playwright/test';
-import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
+import { expect, type Page, password, signUp, test, uniqueEmail } from './helpers';
 
-const password = 'Correct-horse-7';
 const newPassword = 'Better-staple-8';
-
-test.beforeEach(async ({ context }) => {
-	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
-});
 
 async function askForLink(page: Page, email: string) {
 	await page.goto('/login');

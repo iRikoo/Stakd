@@ -1,9 +1,4 @@
-import { expect, test } from '@playwright/test';
-import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
-
-test.beforeEach(async ({ context }) => {
-	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
-});
+import { expect, password, signUp, test, uniqueEmail } from './helpers';
 
 test('a wrong link leads back home when signed out', async ({ page }) => {
 	const res = await page.goto('/nope');
@@ -15,7 +10,7 @@ test('a wrong link leads back home when signed out', async ({ page }) => {
 });
 
 test('a missing idea or project keeps the navbar and leads to the board', async ({ page }) => {
-	await signUp(page, { name: 'Lost', email: uniqueEmail(), password: 'Correct-horse-7' });
+	await signUp(page, { name: 'Lost', email: uniqueEmail(), password });
 	for (const [path, title] of [
 		['/app/ideas/gone', "This idea isn't here"],
 		['/app/projects/gone', "This project isn't here"]
