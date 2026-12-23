@@ -7,6 +7,7 @@
 	import type { Theme } from '#lib/theme.ts';
 	import { navSearch } from '#lib/nav-search.ts';
 	import Icon, { type IconName } from '#lib/components/Icon.svelte';
+	import Logo from '#lib/components/Logo.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import type { Notice } from '#lib/notices.ts';
 	import AccountMenu from './AccountMenu.svelte';
@@ -92,7 +93,7 @@
 				class="mr-auto rounded-lg text-sm font-semibold tracking-tight md:mr-2 lg:mr-0"
 				href="/app"
 			>
-				Stakd
+				<Logo />
 			</a>
 			<nav
 				class="order-last flex w-full items-center gap-1 overflow-x-auto text-sm md:order-none md:mr-auto md:w-auto"

@@ -2,6 +2,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import BackLink from '#lib/components/BackLink.svelte';
+	import Logo from '#lib/components/Logo.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 
 	let { back = false }: { back?: boolean } = $props();
@@ -23,7 +24,7 @@
 		{#if back}
 			<BackLink href="/" label="Back" onclick={goBack} />
 		{:else}
-			<a class="rounded-lg text-base font-semibold" href="/">Stakd</a>
+			<a class="rounded-lg text-base font-semibold" href="/"><Logo /></a>
 		{/if}
 		<div class="flex items-center gap-3">
 			<ThemeToggle stored={page.data.theme ?? null} />
