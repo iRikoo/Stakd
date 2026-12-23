@@ -10,6 +10,13 @@ const base = process.env.E2E_GOOGLE_BASE_URL;
 test.describe('google enabled', () => {
 	test.skip(!base, 'set E2E_GOOGLE_BASE_URL to a server started with Google keys');
 
+	test('the landing page mentions Google', async ({ page }) => {
+		await page.goto(`${base}/`);
+		await expect(
+			page.getByText('Sign in with Google, or with email and a password.', { exact: true })
+		).toBeVisible();
+	});
+
 	for (const path of ['/login', '/signup']) {
 		test(`google button on ${path}`, async ({ page }) => {
 			let body: Record<string, unknown> | null = null;

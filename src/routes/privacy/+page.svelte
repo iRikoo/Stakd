@@ -36,7 +36,11 @@
 				<h2 id="what-we-collect-heading">What we collect</h2>
 				<ul>
 					<li>Your name and email address.</li>
-					<li>Your password, stored only as a secure hash.</li>
+					<li>Your password, stored only as a secure hash, if you sign up with email.</li>
+					<li>
+						Your Google account ID, profile picture address and the sign-in tokens Google issues, if
+						you sign in with Google. We never receive your Google password.
+					</li>
 					<li>
 						What you save in Stakd: ideas, notes, projects, steps, tags and links, with the dates
 						you added or changed them and moved them between stages.
@@ -47,8 +51,9 @@
 			<section id="how-we-collect-it" aria-labelledby="how-we-collect-it-heading">
 				<h2 id="how-we-collect-it-heading">How we collect it</h2>
 				<p>
-					From the forms you fill in when you sign up and use Stakd, and automatically from your
-					browser through cookies and requests to our server.
+					From the forms you fill in when you sign up and use Stakd, from Google if you choose to
+					sign in with it, and automatically from your browser through cookies and requests to our
+					server.
 				</p>
 			</section>
 			<section id="why-we-use-it" aria-labelledby="why-we-use-it-heading">
@@ -71,7 +76,8 @@
 				<p>
 					We use a sign-in cookie to keep you signed in, a theme cookie to remember light or dark
 					mode, and a guide cookie to remember whether you started, finished or hid the “Get
-					started” checklist. We do not use ads, analytics or tracking cookies.
+					started” checklist. Signing in with Google also uses a short-lived security cookie. We do
+					not use ads, analytics or tracking cookies.
 				</p>
 			</section>
 			<section id="who-we-share-it-with" aria-labelledby="who-we-share-it-with-heading">
@@ -82,8 +88,9 @@
 					it. We cannot see your password. Vercel runs the site for us, so everything you send and
 					your IP address pass through its servers. Our database provider, TiDB Cloud by PingCAP,
 					stores your data for us on Amazon Web Services servers. Password reset emails are sent
-					through Gmail by Google, which receives your email address and the message. We do not sell
-					your personal data.
+					through Gmail by Google, which receives your email address and the message. If you sign in
+					with Google, Google handles that sign-in under its own privacy policy; we do not send it
+					your ideas or notes. We do not sell your personal data.
 				</p>
 			</section>
 			<section id="storage-and-retention" aria-labelledby="storage-and-retention-heading">

@@ -49,7 +49,11 @@
 			</a>
 		</div>
 		{#if !page.data.user}
-			<p class="rise text-secondary mt-4 text-sm">Sign in with email and a password.</p>
+			<p class="rise text-secondary mt-4 text-sm">
+				{page.data.googleEnabled
+					? 'Sign in with Google, or with email and a password.'
+					: 'Sign in with email and a password.'}
+			</p>
 		{/if}
 	</div>
 </section>
