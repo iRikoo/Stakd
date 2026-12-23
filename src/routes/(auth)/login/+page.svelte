@@ -49,7 +49,7 @@
 </script>
 
 <svelte:head>
-	<title>Sign in · StackNote</title>
+	<title>Sign in · Stakd</title>
 </svelte:head>
 
 <AuthCard title="Sign in" subtitle="Welcome back. Your ideas are waiting.">

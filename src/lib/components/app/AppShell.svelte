@@ -92,7 +92,7 @@
 				class="mr-auto rounded-lg text-sm font-semibold tracking-tight md:mr-2 lg:mr-0"
 				href="/app"
 			>
-				StackNote
+				Stakd
 			</a>
 			<nav
 				class="order-last flex w-full items-center gap-1 overflow-x-auto text-sm md:order-none md:mr-auto md:w-auto"

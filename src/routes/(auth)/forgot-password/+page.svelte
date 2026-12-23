@@ -32,7 +32,7 @@
 </script>
 
 <svelte:head>
-	<title>Forgot password · StackNote</title>
+	<title>Forgot password · Stakd</title>
 </svelte:head>
 
 <AuthCard title="Forgot password?" subtitle="We'll email you a link to choose a new one.">

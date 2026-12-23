@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Icon from '#lib/components/Icon.svelte';
+
 	// The round tick box in front of a step. Submits the form it sits in.
 	let {
 		done = false,
@@ -19,17 +21,6 @@
 			? 'border-primary bg-primary text-primary-content'
 			: 'border-secondary group-hover/tick:border-primary group-hover/tick:text-primary text-transparent'}"
 	>
-		<svg
-			viewBox="0 0 24 24"
-			class="size-2.5"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="4"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-			aria-hidden="true"
-		>
-			<path d="m5 12.5 4.5 4.5L19 7.5" />
-		</svg>
+		<Icon name="check" class="size-2.5" stroke={4} />
 	</span>
 </button>

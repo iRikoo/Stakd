@@ -16,7 +16,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 	return new Response(text, {
 		headers: {
 			'content-type': 'text/plain; charset=utf-8',
-			'content-disposition': `attachment; filename="stacknote-${now.toISOString().slice(0, 10)}.txt"`
+			'content-disposition': `attachment; filename="stakd-${now.toISOString().slice(0, 10)}.txt"`
 		}
 	});
 };

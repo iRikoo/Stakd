@@ -1,26 +1,16 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import {
-	countIdeasByProject,
-	countIdeasByProjectStage,
-	createProject,
-	listProjects
-} from '#lib/server/data/index.ts';
+import { countIdeasByProjectStage, createProject, listProjects } from '#lib/server/data/index.ts';
 import { isEnhanced, requireUserId, scopedError, str } from '#lib/server/forms.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const userId = requireUserId(locals);
-	const [projects, counts, byStage] = await Promise.all([
+	const [projects, byStage] = await Promise.all([
 		listProjects(userId),
-		countIdeasByProject(userId),
 		countIdeasByProjectStage(userId)
 	]);
 	return {
-		projects: projects.map((p) => ({
-			...p,
-			ideaCount: counts[p.id] ?? 0,
-			stages: byStage[p.id] ?? {}
-		}))
+		projects: projects.map((p) => ({ ...p, stages: byStage[p.id] ?? {} }))
 	};
 };
 

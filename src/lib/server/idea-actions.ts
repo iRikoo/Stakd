@@ -1,6 +1,6 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Action } from '@sveltejs/kit';
-import { createIdea, getProject, placeIdea, updateIdea } from '#lib/server/data/index.ts';
+import { createIdea, placeIdea, updateIdea } from '#lib/server/data/index.ts';
 import { isEnhanced, requireUserId, scopedError, stageFrom, str } from '#lib/server/forms.ts';
 import { queryWithoutActions } from '#lib/view-query.ts';
 
@@ -18,7 +18,6 @@ export function createAction(projectFrom?: (params: Record<string, string>) => s
 	return async ({ locals, params, request, url }) => {
 		const userId = requireUserId(locals);
 		const projectId = projectFrom ? projectFrom(params as Record<string, string>) : null;
-		if (projectId !== null && !(await getProject(userId, projectId))) error(404);
 		const form = await request.formData();
 		const title = str(form, 'title');
 		if (title.trim() === '') {
@@ -26,7 +25,7 @@ export function createAction(projectFrom?: (params: Record<string, string>) => s
 		}
 		try {
 			const idea = await createIdea(userId, { title, projectId });
-			// Null means the project was deleted since the check above.
+			// Null means the project isn't the user's.
 			if (!idea) error(404);
 		} catch (e) {
 			return scopedError(e, 'create');

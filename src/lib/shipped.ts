@@ -1,6 +1,4 @@
-import { daysLabel } from '#lib/age.ts';
-
-const DAY = 24 * 60 * 60 * 1000;
+import { DAY, daysLabel } from '#lib/age.ts';
 
 /** "Took 3 weeks", or "Same day" when it shipped within a day of being added. */
 export function tookLabel(createdAt: Date, shippedAt: Date): string {

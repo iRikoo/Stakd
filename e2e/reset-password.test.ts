@@ -16,6 +16,8 @@ async function askForLink(page: Page, email: string) {
 const readMail = (email: string) => readFile(`.mail/${email}.txt`, 'utf8');
 
 async function linkFor(email: string): Promise<string> {
+	// It is sent after the page has its answer.
+	await expect.poll(() => readMail(email).catch(() => '')).toContain('http');
 	return (await readMail(email)).match(/http\S+/)![0];
 }
 

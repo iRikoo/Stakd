@@ -35,9 +35,8 @@ describe('optionalProjectId', () => {
 		expect(optionalProjectId(form({ projectId: 'inbox' }))).toBeNull();
 		expect(optionalProjectId(form({}))).toBeNull();
 	});
-	it('passes ids through and honours the name', () => {
+	it('passes ids through', () => {
 		expect(optionalProjectId(form({ projectId: 'abc' }))).toBe('abc');
-		expect(optionalProjectId(form({ p: 'z' }), 'p')).toBe('z');
 	});
 });
 

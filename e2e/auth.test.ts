@@ -96,6 +96,6 @@ test('pages link to each other and home', async ({ page }) => {
 	await expect(page).toHaveURL(/\/signup$/);
 	await page.getByRole('link', { name: 'Sign in' }).click();
 	await expect(page).toHaveURL(/\/login$/);
-	await page.getByRole('link', { name: 'StackNote' }).click();
+	await page.getByRole('link', { name: 'Stakd' }).click();
 	await expect(page).toHaveURL('http://localhost:5173/');
 });

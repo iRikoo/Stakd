@@ -57,17 +57,7 @@
 				href={clearHref}
 				aria-label="Clear"
 			>
-				<svg
-					viewBox="0 0 24 24"
-					class="size-3.5"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2.5"
-					stroke-linecap="round"
-					aria-hidden="true"
-				>
-					<path d="M6 6l12 12M18 6 6 18" />
-				</svg>
+				<Icon name="close" class="size-3.5" stroke={2.5} />
 			</a>
 		{/if}
 	</div>

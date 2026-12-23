@@ -5,17 +5,15 @@
 	import { MediaQuery } from 'svelte/reactivity';
 	import { crossfade } from 'svelte/transition';
 	import { page } from '$app/state';
+	import { finishSave } from '#lib/save-form.ts';
 	import { STAGES, STAGE_LABELS, type Stage } from '#lib/stages.ts';
 	import { stageColor } from '#lib/stage-colors.ts';
 	import { actionHref } from '#lib/view-query.ts';
 	import BoardCard from './BoardCard.svelte';
 	import type { Idea } from '#lib/types.ts';
 
-	let {
-		ideas,
-		projectNames = new Map<string, string>(),
-		showProject = true
-	}: { ideas: Idea[]; projectNames?: Map<string, string>; showProject?: boolean } = $props();
+	// Cards only say which project they are in when `projectNames` is given.
+	let { ideas, projectNames }: { ideas: Idea[]; projectNames?: Map<string, string> } = $props();
 
 	// Cards rise in on first load only; a card that moves to Shipped gets a short ring pulse.
 	let firstLoad = $state(true);
@@ -141,8 +139,8 @@
 		enhance(node, ({ formData }) => {
 			const id = String(formData.get('id'));
 			moving = id;
-			return async ({ update }) => {
-				await update({ reset: false });
+			return async (saved) => {
+				await finishSave(saved);
 				if (moving === id) moving = null;
 			};
 		}).destroy}
@@ -226,11 +224,7 @@
 									pulse={pulsing.has(idea.id)}
 									{idea}
 									column={col.items}
-									projectName={showProject
-										? idea.projectId
-											? (projectNames.get(idea.projectId) ?? null)
-											: null
-										: undefined}
+									projectName={projectNames && (projectNames.get(idea.projectId ?? '') ?? 'Inbox')}
 									{stageAction}
 								/>
 							</div>

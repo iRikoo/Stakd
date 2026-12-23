@@ -13,7 +13,7 @@
 	class="auth-page bg-base-100 text-base-content relative flex min-h-screen flex-col items-center overflow-x-clip px-5 pt-10 pb-16 text-[17px] leading-[1.47] sm:justify-center sm:pt-16"
 >
 	<div class="glow" aria-hidden="true"></div>
-	<a class="mb-8 rounded-lg text-sm font-semibold tracking-tight sm:mb-10" href="/">StackNote</a>
+	<a class="mb-8 rounded-lg text-sm font-semibold tracking-tight sm:mb-10" href="/">Stakd</a>
 	<main class="w-full max-w-[420px]">
 		<div class="bg-base-200 rounded-[28px] px-6 py-9 sm:px-10 sm:py-11">
 			<header class="mb-8 text-center">
@@ -42,19 +42,13 @@
 		transform: translateX(-50%);
 		background: radial-gradient(
 			closest-side,
-			color-mix(in oklab, var(--color-primary) 10%, transparent),
+			light-dark(
+				color-mix(in oklab, var(--color-primary) 10%, transparent),
+				color-mix(in oklab, var(--color-primary) 22%, transparent)
+			),
 			transparent
 		);
 		pointer-events: none;
 		z-index: -1;
-	}
-	@media (prefers-color-scheme: dark) {
-		.glow {
-			background: radial-gradient(
-				closest-side,
-				color-mix(in oklab, var(--color-primary) 22%, transparent),
-				transparent
-			);
-		}
 	}
 </style>

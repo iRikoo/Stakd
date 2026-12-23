@@ -52,7 +52,10 @@ test('move to inbox', async ({ page }) => {
 	await page.getByRole('button', { name: 'Save changes' }).click();
 	await expect(page.getByText('Saved.')).toBeVisible();
 	await page.getByLabel('Project').selectOption({ label: 'Inbox' });
-	await page.getByRole('button', { name: 'Save changes' }).click();
+	const save = page.getByRole('button', { name: 'Save changes' });
+	await save.click();
+	// Off until the save is done. "Saved." is still showing from the first save.
+	await expect(save).toBeEnabled();
 	await expect(page.getByLabel('Project')).toHaveValue('inbox');
 	await page.getByRole('link', { name: 'Back to ideas' }).click();
 	await expect(

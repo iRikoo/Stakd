@@ -30,6 +30,8 @@ export type Idea = {
 
 const MAX_TITLE = 200;
 const MAX_BODY = 20000;
+/** Far more than anyone needs; stops one account from filling the database. */
+const MAX_IDEAS = 2000;
 const MAX_QUERY = 200;
 
 export type IdeaFilter = {
@@ -173,6 +175,12 @@ export async function createIdea(
 	const body = input.body === undefined ? null : cleanBody(input.body);
 	const projectId = input.projectId ?? null;
 	if (projectId !== null && !(await getProject(userId, projectId))) return null;
+	if ((await db.$count(ideas, eq(ideas.userId, userId))) >= MAX_IDEAS) {
+		throw new ValidationError(
+			'title',
+			`You can have at most ${MAX_IDEAS} ideas. Delete some first.`
+		);
+	}
 	const id = crypto.randomUUID();
 	const now = new Date();
 	try {
@@ -334,18 +342,6 @@ export async function listMovesByIdea(userId: string): Promise<Map<string, Move[
 export async function deleteIdea(userId: string, id: string): Promise<boolean> {
 	const [result] = await db.delete(ideas).where(and(eq(ideas.id, id), eq(ideas.userId, userId)));
 	return result.affectedRows > 0;
-}
-
-/** Idea counts per project for one user. Projects without ideas, and the Inbox, are not listed. */
-export async function countIdeasByProject(userId: string): Promise<Record<string, number>> {
-	const rows = await db
-		.select({ projectId: ideas.projectId, n: count() })
-		.from(ideas)
-		.where(and(eq(ideas.userId, userId), isNotNull(ideas.projectId)))
-		.groupBy(ideas.projectId);
-	const out: Record<string, number> = {};
-	for (const r of rows) if (r.projectId) out[r.projectId] = Number(r.n);
-	return out;
 }
 
 /** Idea counts per stage for one user, Inbox included. Empty stages are not listed. */

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/components/Icon.svelte';
 	import { closeMenu, menu } from '#lib/menu.ts';
 	import { THEME_COOKIE, type Theme, type ThemeChoice } from '#lib/theme.ts';
 
@@ -93,18 +94,7 @@
 				{@render icon(c.id, '')}
 				{c.label}
 				{#if current === c.id}
-					<svg
-						viewBox="0 0 24 24"
-						class="text-primary ml-auto size-4"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2.5"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<path d="m5 12.5 4.5 4.5L19 7.5" />
-					</svg>
+					<Icon name="check" class="text-primary ml-auto size-4" stroke={2.5} />
 				{/if}
 			</button>
 		{/each}

@@ -1,4 +1,4 @@
-import { test as base, type Page } from '@playwright/test';
+import { expect, test as base, type Page } from '@playwright/test';
 
 export { expect, type Browser, type Locator, type Page } from '@playwright/test';
 
@@ -28,10 +28,18 @@ export function uniqueClientIp(): string {
 	return `10.${octet()}.${octet()}.${octet()}`;
 }
 
-/** Playwright's `test`, with a client address of its own for each test. */
+/**
+ * Playwright's `test`, with a client address of its own for each test. Also fails a test when the
+ * content security policy blocked something on its pages.
+ */
 export const test = base.extend({
 	context: async ({ context }, use) => {
 		await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
+		const blocked: string[] = [];
+		context.on('console', (m) => {
+			if (m.text().includes('Content Security Policy')) blocked.push(m.text());
+		});
 		await use(context);
+		expect(blocked).toEqual([]);
 	}
 });

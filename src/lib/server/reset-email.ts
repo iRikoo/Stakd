@@ -13,12 +13,12 @@ function escapeHtml(s: string): string {
  * greeting by name would let them put their own words and links in an email we send.
  */
 export function resetEmail(url: string): Email {
-	const intro = 'Someone asked to reset the password for your StackNote account.';
+	const intro = 'Someone asked to reset the password for your Stakd account.';
 	const action = 'Choose a new password';
 	const note =
 		"The link works once, for one hour. If you didn't ask for this, ignore this email and your password stays the same.";
 	return {
-		subject: 'Reset your StackNote password',
+		subject: 'Reset your Stakd password',
 		text: `Hi,\n\n${intro}\n\n${action}:\n${url}\n\n${note}\n`,
 		html: `<p>Hi,</p><p>${intro}</p><p><a href="${escapeHtml(url)}">${action}</a></p><p>${note}</p>`
 	};

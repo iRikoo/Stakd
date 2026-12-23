@@ -128,7 +128,7 @@
 </script>
 
 <svelte:head>
-	<title>Profile · StackNote</title>
+	<title>Profile · Stakd</title>
 </svelte:head>
 
 {#snippet actions(row: Row, label: string, style = 'btn-primary')}
@@ -259,7 +259,7 @@
 			<p class="{term} {editing === 'password' ? 'sm:self-start' : ''}">Password</p>
 			{#if !data.hasPassword}
 				<p class="col-span-full sm:col-span-2">
-					You sign in with Google, so there's no StackNote password to change.
+					You sign in with Google, so there's no Stakd password to change.
 				</p>
 			{:else if editing === 'password'}
 				<form

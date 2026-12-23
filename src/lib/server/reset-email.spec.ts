@@ -5,7 +5,7 @@ const url = 'http://localhost:5173/api/auth/reset-password/abc?callbackURL=%2Fre
 
 it('carries the link in both versions', () => {
 	const mail = resetEmail(url);
-	expect(mail.subject).toBe('Reset your StackNote password');
+	expect(mail.subject).toBe('Reset your Stakd password');
 	expect(mail.text).toContain(url);
 	expect(mail.html).toContain(url.replaceAll('&', '&amp;'));
 	expect(mail.text).toContain('one hour');

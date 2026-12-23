@@ -38,5 +38,5 @@ export async function sendEmail(to: string, email: Email): Promise<void> {
 		return;
 	}
 	if (!transport) throw new Error('Email is not set up');
-	await transport.sendMail({ from: EMAIL_FROM ?? `StackNote <${SMTP_USER}>`, to, ...email });
+	await transport.sendMail({ from: EMAIL_FROM ?? `Stakd <${SMTP_USER}>`, to, ...email });
 }

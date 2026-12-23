@@ -4,6 +4,7 @@ import {
 	GOOGLE_CLIENT_ID,
 	GOOGLE_CLIENT_SECRET
 } from '$app/env/private';
+import { waitUntil } from '@vercel/functions';
 import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { betterAuth } from 'better-auth/minimal';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
@@ -24,6 +25,12 @@ const NEW_PASSWORD_FIELD: Record<string, string> = {
 	'/set-password': 'newPassword'
 };
 
+/** The database column's limit. Better Auth doesn't check names itself. */
+const MAX_NAME = 255;
+
+const nameOk = (name: unknown) =>
+	typeof name === 'string' && name.trim() !== '' && [...name].length <= MAX_NAME;
+
 export const auth = betterAuth({
 	baseURL: ORIGIN,
 	secret: BETTER_AUTH_SECRET,
@@ -38,6 +45,8 @@ export const auth = betterAuth({
 	},
 	// Ideas, projects and everything in them go with the user, through the foreign keys.
 	user: { deleteUser: { enabled: true } },
+	// Emails are sent after the reply, so its speed doesn't tell whether an address has an account.
+	advanced: { backgroundTasks: { handler: waitUntil } },
 	// Hashed, so a copy of the database can't be used to reset someone's password.
 	verification: { storeIdentifier: 'hashed' },
 	hooks: {
@@ -47,6 +56,13 @@ export const auth = betterAuth({
 				throw new APIError('BAD_REQUEST', {
 					code: 'PASSWORD_REQUIRED',
 					message: 'Enter your password to delete your account.'
+				});
+			}
+			const setsName = ctx.path === '/sign-up/email' || ctx.path === '/update-user';
+			if (setsName && (!nameOk(ctx.body?.name) || ctx.body.image !== undefined)) {
+				throw new APIError('BAD_REQUEST', {
+					code: 'INVALID_NAME',
+					message: `Enter a name of up to ${MAX_NAME} characters.`
 				});
 			}
 			const field = NEW_PASSWORD_FIELD[ctx.path];

@@ -21,7 +21,7 @@
 </script>
 
 <svelte:head>
-	<title>{title} · StackNote</title>
+	<title>{title} · Stakd</title>
 </svelte:head>
 
 <div class="mx-auto flex max-w-xl flex-col items-center px-5 py-16 text-center sm:py-24">

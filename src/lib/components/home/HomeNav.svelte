@@ -23,7 +23,7 @@
 		{#if back}
 			<BackLink href="/" label="Back" onclick={goBack} />
 		{:else}
-			<a class="rounded-lg text-base font-semibold" href="/">StackNote</a>
+			<a class="rounded-lg text-base font-semibold" href="/">Stakd</a>
 		{/if}
 		<div class="flex items-center gap-3">
 			<ThemeToggle stored={page.data.theme ?? null} />

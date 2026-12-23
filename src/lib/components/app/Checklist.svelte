@@ -2,6 +2,7 @@
 	import { applyAction, enhance } from '$app/forms';
 	import { invalidateAll } from '$app/navigation';
 	import { doneCount } from '#lib/steps.ts';
+	import Icon from '#lib/components/Icon.svelte';
 	import StepTick from './StepTick.svelte';
 	import type { Idea } from '#lib/types.ts';
 
@@ -86,17 +87,7 @@
 								title="Remove"
 								disabled={busy}
 							>
-								<svg
-									viewBox="0 0 24 24"
-									class="size-3.5"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2"
-									stroke-linecap="round"
-									aria-hidden="true"
-								>
-									<path d="M6 6l12 12M18 6 6 18" />
-								</svg>
+								<Icon name="close" class="size-3.5" />
 							</button>
 						</form>
 					</li>

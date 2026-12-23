@@ -22,7 +22,7 @@
 </script>
 
 <svelte:head>
-	<title>Board · StackNote</title>
+	<title>Board · Stakd</title>
 </svelte:head>
 
 <div class="mb-6 flex items-end justify-between gap-4">

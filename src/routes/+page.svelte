@@ -10,7 +10,7 @@
 </script>
 
 <svelte:head>
-	<title>StackNote</title>
+	<title>Stakd</title>
 	<meta
 		name="description"
 		content="A private workspace that moves each project idea through clear stages, so nothing good gets lost along the way."

@@ -31,7 +31,7 @@
 				<i style:background={stageColor[s.id]}></i>
 			</div>
 		{/each}
-		<div class="mark">StackNote</div>
+		<div class="mark">Stakd</div>
 	</div>
 {/if}
 

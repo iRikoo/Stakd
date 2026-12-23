@@ -1,12 +1,10 @@
-import { daysLabel } from '#lib/age.ts';
+import { DAY, daysLabel } from '#lib/age.ts';
 import type { Stage } from '#lib/stages.ts';
 
 export type Move = { from: Stage; to: Stage; at: Date };
 
 /** One stage an idea has been in. `at` is null when it moved before moves were recorded. */
 export type HistoryEntry = { stage: Stage; at: Date | null; stayed: string | null };
-
-const DAY = 24 * 60 * 60 * 1000;
 
 function stayedLabel(from: Date, to: Date): string {
 	const days = Math.floor((to.getTime() - from.getTime()) / DAY);

@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import { isActive } from '#lib/quiet-ideas.ts';
+	import { finishSave } from '#lib/save-form.ts';
 	import { doneCount, nextStep } from '#lib/steps.ts';
 	import { actionHref } from '#lib/view-query.ts';
 	import StepTick from './StepTick.svelte';
@@ -45,10 +46,10 @@
 					return;
 				}
 				saving = true;
-				return async ({ result, update }) => {
-					await update({ reset: false });
+				return async (saved) => {
+					await finishSave(saved);
 					saving = false;
-					if (result.type === 'success') close();
+					if (saved.result.type === 'success') close();
 				};
 			}).destroy}
 	>
@@ -84,10 +85,10 @@
 			{@attach (node) =>
 				enhance(node, () => {
 					saving = true;
-					return async ({ result, update }) => {
-						await update({ reset: false });
+					return async (saved) => {
+						await finishSave(saved);
 						saving = false;
-						if (result.type !== 'success' || next) return;
+						if (saved.result.type !== 'success' || next) return;
 						draft = '';
 						justDone = true;
 						editing = true;

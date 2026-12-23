@@ -1,4 +1,5 @@
-import { DAY, QUIET_DAYS, isActive, quietLabel } from '#lib/quiet-ideas.ts';
+import { DAY } from '#lib/age.ts';
+import { QUIET_DAYS, isActive, quietLabel } from '#lib/quiet-ideas.ts';
 import type { Stage } from '#lib/stages.ts';
 
 /** What the reminders need to know about an idea. */

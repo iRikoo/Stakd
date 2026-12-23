@@ -8,6 +8,7 @@
 	import ConfirmDialog from '#lib/components/app/ConfirmDialog.svelte';
 	import IdeaHistory from '#lib/components/app/IdeaHistory.svelte';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
+	import { finishSave } from '#lib/save-form.ts';
 	import { STAGES, STAGE_LABELS } from '#lib/stages.ts';
 
 	let { data, form } = $props();
@@ -50,8 +51,14 @@
 </script>
 
 <svelte:head>
-	<title>{data.idea.title} · StackNote</title>
+	<title>{data.idea.title} · Stakd</title>
 </svelte:head>
+
+{#snippet problem(field: string)}
+	{#if err?.field === field}
+		<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
+	{/if}
+{/snippet}
 
 <BackLink href="/app" label="Back to ideas" />
 <PageHeader title="Edit idea" class="mt-3 mb-6" />
@@ -63,8 +70,8 @@
 	{@attach (node) =>
 		enhance(node, () => {
 			saving = true;
-			return async ({ update }) => {
-				await update({ reset: false });
+			return async (sent) => {
+				await finishSave(sent);
 				fields = { ...v };
 				saving = false;
 			};
@@ -82,9 +89,7 @@
 				maxlength="200"
 				aria-invalid={err?.field === 'title' ? 'true' : undefined}
 			/>
-			{#if err?.field === 'title'}
-				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
-			{/if}
+			{@render problem('title')}
 		</div>
 		<div>
 			<label class="text-secondary mb-2 block text-sm" for="body">Note</label>
@@ -95,9 +100,7 @@
 				rows="9"
 				class="textarea bg-base-200 w-full rounded-2xl border-0 px-5 py-3"
 				aria-invalid={err?.field === 'body' ? 'true' : undefined}></textarea>
-			{#if err?.field === 'body'}
-				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
-			{/if}
+			{@render problem('body')}
 		</div>
 	</div>
 	<div class="flex min-w-0 flex-col gap-5">
@@ -114,9 +117,7 @@
 					<option value={p.id}>{p.name}</option>
 				{/each}
 			</select>
-			{#if err?.field === 'projectId'}
-				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
-			{/if}
+			{@render problem('projectId')}
 		</div>
 		<div>
 			<label class="text-secondary mb-2 block text-sm" for="stage">Stage</label>
@@ -130,9 +131,7 @@
 					<option value={s}>{STAGE_LABELS[s]}</option>
 				{/each}
 			</select>
-			{#if err?.field === 'stage'}
-				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
-			{/if}
+			{@render problem('stage')}
 		</div>
 		<div>
 			<label class="text-secondary mb-2 block text-sm" for="link">Link</label>
@@ -150,9 +149,7 @@
 				maxlength="500"
 				aria-invalid={err?.field === 'link' ? 'true' : undefined}
 			/>
-			{#if err?.field === 'link'}
-				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
-			{/if}
+			{@render problem('link')}
 		</div>
 		<div>
 			<label class="text-secondary mb-2 block text-sm" for="tags">Tags</label>
@@ -168,9 +165,7 @@
 				aria-invalid={err?.field === 'tags' ? 'true' : undefined}
 				aria-describedby="tags-hint"
 			/>
-			{#if err?.field === 'tags'}
-				<p role="alert" class="text-error mt-2 text-sm">{err.message}</p>
-			{/if}
+			{@render problem('tags')}
 			<p id="tags-hint" class="text-secondary mt-2 px-5 text-xs wrap-anywhere">
 				Separate with commas.
 				{#if data.tags.length > 0}In use: {data.tags.slice(0, 12).join(', ')}{/if}

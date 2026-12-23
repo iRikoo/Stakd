@@ -8,14 +8,13 @@
 
 	let { data, form } = $props();
 
-	const names = $derived(new Map(data.projects.map((p) => [p.id, p.name])));
 	const createError = $derived(form?.action === 'create' ? String(form.message) : undefined);
 	const stageError = $derived(form?.action === 'stage' ? String(form.message) : undefined);
 	const stageAction = $derived(actionHref(page.url, 'stage'));
 </script>
 
 <svelte:head>
-	<title>Inbox · StackNote</title>
+	<title>Inbox · Stakd</title>
 </svelte:head>
 
 <PageHeader title="Inbox" subtitle="Ideas not in a project yet." />
@@ -35,12 +34,7 @@
 {:else}
 	<ul class="mt-6 flex flex-col gap-2.5">
 		{#each data.ideas as idea, i (idea.id)}
-			<IdeaRow
-				{idea}
-				projectName={idea.projectId ? (names.get(idea.projectId) ?? null) : null}
-				{stageAction}
-				index={i}
-			/>
+			<IdeaRow {idea} {stageAction} index={i} />
 		{/each}
 	</ul>
 {/if}

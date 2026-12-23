@@ -9,7 +9,7 @@ test('the brand and nav stay put on every page', async ({ page }) => {
 	for (const path of ['/app', '/app/list', '/app/inbox', '/app/projects']) {
 		await page.goto(path);
 		await page.waitForLoadState('networkidle');
-		const brand = page.getByRole('link', { name: 'StackNote' });
+		const brand = page.getByRole('link', { name: 'Stakd' });
 		xs.push((await brand.boundingBox())!.x);
 		const board = page
 			.getByRole('navigation', { name: 'Main' })
@@ -51,7 +51,7 @@ test('the header stays tidy at every width', async ({ page }) => {
 	};
 	for (const width of [320, 360, 375, 639, 640, 767, 768, 900, 1023, 1024, 1279, 1280, 1440]) {
 		await page.setViewportSize({ width, height: 800 });
-		const brand = await midY(header.getByRole('link', { name: 'StackNote' }));
+		const brand = await midY(header.getByRole('link', { name: 'Stakd' }));
 		const row = [
 			header.getByRole('link', { name: 'Guide' }),
 			header.locator('summary[aria-label^="Notifications"]'),

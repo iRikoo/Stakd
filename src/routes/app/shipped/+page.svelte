@@ -3,6 +3,7 @@
 	import EmptyState from '#lib/components/app/EmptyState.svelte';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import { shortDate } from '#lib/age.ts';
+	import { plural } from '#lib/plural.ts';
 	import { byYear, tookLabel } from '#lib/shipped.ts';
 
 	let { data } = $props();
@@ -18,14 +19,14 @@
 </script>
 
 <svelte:head>
-	<title>Shipped · StackNote</title>
+	<title>Shipped · Stakd</title>
 </svelte:head>
 
 <PageHeader
 	title="Shipped"
 	subtitle={count === 0
 		? 'Everything you finish ends up here.'
-		: `${count} ${count === 1 ? 'idea' : 'ideas'} out in the world.`}
+		: `${plural(count, 'idea')} out in the world.`}
 	class="mb-8"
 />
 
@@ -50,7 +51,7 @@
 						>
 							<a class="font-medium wrap-anywhere" href="/app/ideas/{idea.id}">{idea.title}</a>
 							<p class="text-secondary mt-0.5 text-sm wrap-anywhere">
-								{idea.projectId ? (names.get(idea.projectId) ?? 'Inbox') : 'Inbox'}
+								{names.get(idea.projectId ?? '') ?? 'Inbox'}
 							</p>
 							{#if idea.body}
 								<p class="mt-3 line-clamp-2 text-sm wrap-anywhere">{idea.body}</p>

@@ -3,6 +3,7 @@
 	import { enhance } from '$app/forms';
 	import Icon from '#lib/components/Icon.svelte';
 	import { pickOther } from '#lib/pick-other.ts';
+	import { finishSave } from '#lib/save-form.ts';
 	import type { Idea } from '#lib/types.ts';
 	import IdeaTags from './IdeaTags.svelte';
 
@@ -62,7 +63,7 @@
 						enhance(node, () => {
 							// Close first, so the card can be seen moving to Exploring.
 							dialog?.close();
-							return async ({ update }) => update({ reset: false });
+							return (saved) => finishSave(saved);
 						}).destroy}
 				>
 					<input type="hidden" name="id" value={picked.id} />

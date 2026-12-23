@@ -8,6 +8,7 @@ import { charCount } from './validate.ts';
 export type Project = { id: string; name: string; createdAt: Date; updatedAt: Date };
 
 const MAX_NAME = 100;
+const MAX_PROJECTS = 200;
 
 const columns = {
 	id: projects.id,
@@ -41,6 +42,12 @@ export async function getProject(userId: string, id: string): Promise<Project | 
 
 export async function createProject(userId: string, input: { name: string }): Promise<Project> {
 	const name = cleanName(input.name);
+	if ((await db.$count(projects, eq(projects.userId, userId))) >= MAX_PROJECTS) {
+		throw new ValidationError(
+			'name',
+			`You can have at most ${MAX_PROJECTS} projects. Delete some first.`
+		);
+	}
 	const id = crypto.randomUUID();
 	const now = new Date();
 	await db.insert(projects).values({ id, userId, name, createdAt: now, updatedAt: now });

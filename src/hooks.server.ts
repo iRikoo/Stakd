@@ -46,4 +46,13 @@ const handleTheme: Handle = ({ event, resolve }) => {
 	});
 };
 
-export const handle: Handle = sequence(handleTheme, handleBetterAuth);
+// The content security policy is set in vite.config.ts.
+const handleHeaders: Handle = async ({ event, resolve }) => {
+	const response = await resolve(event);
+	response.headers.set('x-content-type-options', 'nosniff');
+	response.headers.set('x-frame-options', 'DENY');
+	response.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
+	return response;
+};
+
+export const handle: Handle = sequence(handleHeaders, handleTheme, handleBetterAuth);

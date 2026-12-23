@@ -44,7 +44,7 @@ function ideaLines(idea: Idea, moves: readonly Move[]): string[] {
 	return [idea.title, ...indent(details), ''];
 }
 
-/** Everything a person has saved, as a text file they can read without StackNote. */
+/** Everything a person has saved, as a text file they can read without Stakd. */
 export function exportText({ user, projects, ideas, moves, now }: Input): string {
 	const group = (name: string, list: readonly Idea[]) => [
 		RULE,
@@ -59,7 +59,7 @@ export function exportText({ user, projects, ideas, moves, now }: Input): string
 	const known = new Set(projects.map((p) => p.id));
 	const inbox = ideas.filter((i) => !i.projectId || !known.has(i.projectId));
 	return [
-		"StackNote: everything you've saved",
+		"Stakd: everything you've saved",
 		'',
 		`${user.name} (${user.email})`,
 		`Joined ${date(user.createdAt)}`,

@@ -1,3 +1,5 @@
+export const DAY = 24 * 60 * 60 * 1000;
+
 /** A short age for a card: "now", "5m", "3h", "2d", "4w", "6mo". */
 export function ageLabel(from: Date, now: Date = new Date()): string {
 	const mins = Math.floor((now.getTime() - from.getTime()) / 60000);

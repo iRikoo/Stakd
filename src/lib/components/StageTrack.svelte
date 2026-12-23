@@ -2,7 +2,7 @@
 	import { STAGES, type Stage } from '#lib/stages.ts';
 	import { stageColor } from '#lib/stage-colors.ts';
 
-	// StackNote's signature mark: six segments, filled up to the idea's stage.
+	// Stakd's signature mark: six segments, filled up to the idea's stage.
 	// `animate` fills them in one by one (the app); the landing page runs its own motion.
 	let {
 		stage,

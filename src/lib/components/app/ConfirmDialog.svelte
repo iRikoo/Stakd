@@ -8,16 +8,12 @@
 		title,
 		confirmLabel,
 		action,
-		triggerLabel,
-		confirmParam = 'delete',
-		children
+		triggerLabel
 	}: {
 		title: string;
 		confirmLabel: string;
 		action: string;
 		triggerLabel: string;
-		confirmParam?: string;
-		children?: Snippet;
 	} = $props();
 
 	let dialog: HTMLDialogElement | undefined = $state();
@@ -26,14 +22,13 @@
 
 	onMount(() => (ready = true));
 
-	// Without JavaScript the trigger is a link to ?confirm=<param>, which shows this inline step.
-	const inlineConfirm = $derived(!ready && page.url.searchParams.get('confirm') === confirmParam);
+	// Without JavaScript the trigger is a link to ?confirm=delete, which shows this inline step.
+	const inlineConfirm = $derived(!ready && page.url.searchParams.get('confirm') === 'delete');
 	const cancelHref = $derived(page.url.pathname);
 </script>
 
 {#snippet confirmForm(cancel: Snippet)}
 	<p class="font-medium">{title}</p>
-	{@render children?.()}
 	<form
 		method="POST"
 		{action}
@@ -80,7 +75,7 @@
 		<form method="dialog" class="modal-backdrop"><button aria-label="Close">close</button></form>
 	</dialog>
 {:else}
-	<a class="btn btn-error btn-soft rounded-full px-6" href="?confirm={confirmParam}">
+	<a class="btn btn-error btn-soft rounded-full px-6" href="?confirm=delete">
 		{triggerLabel}
 	</a>
 {/if}

@@ -79,12 +79,12 @@ test('footer links to the privacy page', async ({ page }) => {
 	await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
 	// The nav offers a way back instead of the brand.
 	const nav = page.getByRole('navigation', { name: 'Primary' });
-	await expect(nav.getByRole('link', { name: 'StackNote' })).toHaveCount(0);
+	await expect(nav.getByRole('link', { name: 'Stakd' })).toHaveCount(0);
 	await page.waitForLoadState('networkidle');
 	await page.evaluate(() => scrollTo(0, 400));
 	await nav.getByRole('link', { name: 'Back' }).click();
 	await expect(page).toHaveURL(/\/$/);
-	await expect(nav.getByRole('link', { name: 'StackNote' })).toBeVisible();
+	await expect(nav.getByRole('link', { name: 'Stakd' })).toBeVisible();
 });
 
 test('privacy opened directly goes back to the landing page', async ({ page }) => {

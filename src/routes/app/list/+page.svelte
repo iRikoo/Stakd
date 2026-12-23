@@ -25,7 +25,7 @@
 </script>
 
 <svelte:head>
-	<title>All ideas · StackNote</title>
+	<title>All ideas · Stakd</title>
 </svelte:head>
 
 <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -115,12 +115,7 @@
 {:else}
 	<ul class="flex flex-col gap-2.5">
 		{#each data.ideas as idea, i (idea.id)}
-			<IdeaRow
-				{idea}
-				projectName={idea.projectId ? (names.get(idea.projectId) ?? null) : null}
-				{stageAction}
-				index={i}
-			/>
+			<IdeaRow {idea} projectName={names.get(idea.projectId ?? '')} {stageAction} index={i} />
 		{/each}
 	</ul>
 {/if}

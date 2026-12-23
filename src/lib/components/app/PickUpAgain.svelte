@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { saveForm } from '#lib/save-form.ts';
 	import { nextStep } from '#lib/steps.ts';
 	import { stageColor } from '#lib/stage-colors.ts';
 	import { STAGE_LABELS } from '#lib/stages.ts';
@@ -54,18 +54,7 @@
 					</a>
 				{/if}
 			</div>
-			<form
-				method="POST"
-				action={stageAction}
-				class="shrink-0"
-				{@attach (node) =>
-					enhance(
-						node,
-						() =>
-							async ({ update }) =>
-								update({ reset: false })
-					).destroy}
-			>
+			<form method="POST" action={stageAction} class="shrink-0" {@attach saveForm()}>
 				<input type="hidden" name="id" value={idea.id} />
 				<input type="hidden" name="stage" value="parked" />
 				<button

@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import Icon from '#lib/components/Icon.svelte';
+	import { finishSave } from '#lib/save-form.ts';
 	import type { Idea } from '#lib/types.ts';
 	import { actionHref } from '#lib/view-query.ts';
 
@@ -59,8 +60,8 @@
 		enhance(node, () => {
 			popover?.hidePopover();
 			saving = true;
-			return async ({ update }) => {
-				await update({ reset: false });
+			return async (saved) => {
+				await finishSave(saved);
 				saving = false;
 				// Moving the card in the page drops focus, so give it back once the button is usable.
 				requestAnimationFrame(() => button?.focus());

@@ -11,13 +11,13 @@ export function str(form: FormData, name: string): string {
 }
 
 /** A project id from a select; '' and 'inbox' both mean "no project". */
-export function optionalProjectId(form: FormData, name = 'projectId'): string | null {
-	const v = str(form, name);
+export function optionalProjectId(form: FormData): string | null {
+	const v = str(form, 'projectId');
 	return v === '' || v === 'inbox' ? null : v;
 }
 
-export function stageFrom(form: FormData, name = 'stage'): Stage {
-	const v = str(form, name);
+export function stageFrom(form: FormData): Stage {
+	const v = str(form, 'stage');
 	if (!isStage(v)) throw new ValidationError('stage', 'Pick a valid stage.');
 	return v;
 }

@@ -3,27 +3,30 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import EmptyState from '#lib/components/app/EmptyState.svelte';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
+	import { plural } from '#lib/plural.ts';
+	import { finishSave } from '#lib/save-form.ts';
 	import { stageColor } from '#lib/stage-colors.ts';
-	import { STAGES, STAGE_LABELS } from '#lib/stages.ts';
+	import { STAGES, STAGE_LABELS, type Stage } from '#lib/stages.ts';
 
 	let { data, form } = $props();
 
 	let input: HTMLInputElement | undefined = $state();
 	const error = $derived(form?.action === 'create' ? String(form.message) : undefined);
 
+	type Stages = Partial<Record<Stage, number>>;
+
 	// The bar divides by its own total, so it can never pass 100% or divide by zero.
-	const total = (stages: Partial<Record<(typeof STAGES)[number], number>>) =>
-		STAGES.reduce((n, s) => n + (stages[s] ?? 0), 0);
+	const total = (stages: Stages) => STAGES.reduce((n, s) => n + (stages[s] ?? 0), 0);
 
 	// "2 Idea · 1 Building", in stage order.
-	function stageText(stages: Partial<Record<(typeof STAGES)[number], number>>): string {
+	function stageText(stages: Stages): string {
 		const parts = STAGES.filter((s) => stages[s]).map((s) => `${stages[s]} ${STAGE_LABELS[s]}`);
 		return parts.length ? parts.join(' · ') : 'No ideas yet';
 	}
 </script>
 
 <svelte:head>
-	<title>Projects · StackNote</title>
+	<title>Projects · Stakd</title>
 </svelte:head>
 
 <PageHeader title="Projects" />
@@ -34,8 +37,8 @@
 	class="flex gap-2"
 	{@attach (node) =>
 		enhance(node, () => {
-			return async ({ result, update }) => {
-				await update({ reset: result.type === 'success' });
+			return async (saved) => {
+				await finishSave(saved, { reset: true });
 				input?.focus();
 			};
 		}).destroy}
@@ -76,8 +79,7 @@
 				<div class="flex items-center gap-3">
 					<a class="min-w-0 flex-1 truncate font-medium" href="/app/projects/{p.id}">{p.name}</a>
 					<span class="text-secondary shrink-0 text-sm">
-						{p.ideaCount}
-						{p.ideaCount === 1 ? 'idea' : 'ideas'}
+						{plural(total(p.stages), 'idea')}
 					</span>
 				</div>
 				<div

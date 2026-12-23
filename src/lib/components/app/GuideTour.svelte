@@ -20,7 +20,7 @@
 	onfocusin={() => (paused = true)}
 	onfocusout={() => (paused = false)}
 	role="group"
-	aria-label="How StackNote works"
+	aria-label="How Stakd works"
 >
 	<div class="flex flex-col gap-1">
 		{#each FIRST_STEPS.map( (s, i) => ({ ...s, i, active: i === step }) ) as { id, title, text, i, active } (id)}

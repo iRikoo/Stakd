@@ -3,7 +3,7 @@ import { expect, password, signUp, test, uniqueEmail } from './helpers';
 test('a wrong link leads back home when signed out', async ({ page }) => {
 	const res = await page.goto('/nope');
 	expect(res!.status()).toBe(404);
-	await expect(page).toHaveTitle("This page isn't here · StackNote");
+	await expect(page).toHaveTitle("This page isn't here · Stakd");
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText("This page isn't here");
 	await page.getByRole('link', { name: 'Go to the home page' }).click();
 	await expect(page).toHaveURL('/');

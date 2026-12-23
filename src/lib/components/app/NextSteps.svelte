@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { saveForm } from '#lib/save-form.ts';
 	import type { UpNext } from '#lib/steps.ts';
 	import type { Idea } from '#lib/types.ts';
 	import BoardList from './BoardList.svelte';
@@ -28,14 +28,7 @@
 				method="POST"
 				action={tickAction}
 				class="flex pt-0.5"
-				{@attach (node) =>
-					enhance(node, () => {
-						savingId = step.id;
-						return async ({ update }) => {
-							await update({ reset: false });
-							savingId = null;
-						};
-					}).destroy}
+				{@attach saveForm((on) => (savingId = on ? step.id : null))}
 			>
 				<input type="hidden" name="id" value={step.id} />
 				<input type="hidden" name="done" value="1" />

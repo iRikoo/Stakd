@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import Icon from '#lib/components/Icon.svelte';
+	import { finishSave } from '#lib/save-form.ts';
 
 	let { action, error }: { action: string; error?: string } = $props();
 
@@ -14,8 +15,8 @@
 	{@attach (node) =>
 		enhance(node, () => {
 			busy = true;
-			return async ({ result, update }) => {
-				await update({ reset: result.type === 'success' });
+			return async (saved) => {
+				await finishSave(saved, { reset: true });
 				busy = false;
 				input?.focus();
 			};

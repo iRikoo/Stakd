@@ -27,6 +27,16 @@ afterEach(async () => {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 describe('projects data module', () => {
+	it('stops at 200 projects', async () => {
+		await db
+			.insert(projects)
+			.values(
+				Array.from({ length: 200 }, () => ({ id: crypto.randomUUID(), userId: a, name: 'P' }))
+			);
+		await expect(createProject(a, { name: 'One more' })).rejects.toMatchObject({ field: 'name' });
+		await expect(createProject(b, { name: 'Mine' })).resolves.toBeTruthy();
+	});
+
 	it('rejects non-string names with ValidationError', async () => {
 		for (const bad of [null, {}]) {
 			await expect(createProject(a, { name: bad as any })).rejects.toMatchObject({

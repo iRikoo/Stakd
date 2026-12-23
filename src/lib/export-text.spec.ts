@@ -43,7 +43,7 @@ it('writes everything about an idea under its project', () => {
 		moves: new Map([['i1', [{ from: 'idea', to: 'shipped', at: at(4) }]]]),
 		now
 	});
-	expect(text).toBe(`StackNote: everything you've saved
+	expect(text).toBe(`Stakd: everything you've saved
 
 Ada (ada@example.test)
 Joined Dec 1, 2026

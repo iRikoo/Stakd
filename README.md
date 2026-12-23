@@ -1,4 +1,4 @@
-# StackNote
+# Stakd
 
 A private web app for moving project ideas from first thought to shipped. Every idea sits in one of six stages: Idea, Exploring, Planned, Building, Shipped or Parked.
 

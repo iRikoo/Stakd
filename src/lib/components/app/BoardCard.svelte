@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { saveForm } from '#lib/save-form.ts';
 	import { onMount } from 'svelte';
-	import { enhance } from '$app/forms';
 	import { ageLabel } from '#lib/age.ts';
 	import IdeaTags from './IdeaTags.svelte';
 	import VisitLink from './VisitLink.svelte';
@@ -20,7 +20,8 @@
 		idea: Idea;
 		/** Every card in the same column, from the top. */
 		column: readonly Idea[];
-		projectName: string | null | undefined;
+		/** Left out where every card is in the same project. */
+		projectName?: string;
 		stageAction: string;
 		pulse?: boolean;
 	} = $props();
@@ -32,12 +33,7 @@
 		now = new Date();
 	});
 	const meta = $derived(
-		[
-			projectName === undefined ? null : (projectName ?? 'Inbox'),
-			now ? ageLabel(idea.createdAt, now) : null
-		]
-			.filter(Boolean)
-			.join(' · ')
+		[projectName, now && ageLabel(idea.createdAt, now)].filter(Boolean).join(' · ')
 	);
 </script>
 
@@ -66,14 +62,7 @@
 		method="POST"
 		action={stageAction}
 		class="flex items-center gap-2"
-		{@attach (node) =>
-			enhance(node, () => {
-				saving = true;
-				return async ({ update }) => {
-					await update({ reset: false });
-					saving = false;
-				};
-			}).destroy}
+		{@attach saveForm((on) => (saving = on))}
 	>
 		<input type="hidden" name="id" value={idea.id} />
 		<div class="min-w-0 flex-1"><StageTrack stage={idea.stage} animate /></div>

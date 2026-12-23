@@ -3,10 +3,10 @@
 </script>
 
 <svelte:head>
-	<title>Privacy Notice · StackNote</title>
+	<title>Privacy Notice · Stakd</title>
 	<meta
 		name="description"
-		content="How StackNote handles your personal data under the Data Privacy Act of 2012."
+		content="How Stakd handles your personal data under the Data Privacy Act of 2012."
 	/>
 </svelte:head>
 
@@ -24,7 +24,7 @@
 				</p>
 			</div>
 			<p class="text-secondary max-w-[640px] text-justify text-lg hyphens-auto">
-				StackNote is operated by Raiven Ramos. This notice explains how we handle your personal data
+				Stakd is operated by Raiven Ramos. This notice explains how we handle your personal data
 				under the Data Privacy Act of 2012 (RA 10173).
 			</p>
 		</header>
@@ -38,8 +38,8 @@
 					<li>Your name and email address.</li>
 					<li>Your password, stored only as a secure hash.</li>
 					<li>
-						What you save in StackNote: ideas, notes, projects, steps, tags and links, with the
-						dates you added or changed them and moved them between stages.
+						What you save in Stakd: ideas, notes, projects, steps, tags and links, with the dates
+						you added or changed them and moved them between stages.
 					</li>
 					<li>Your IP address and browser type, recorded with each sign-in session.</li>
 				</ul>
@@ -47,7 +47,7 @@
 			<section id="how-we-collect-it" aria-labelledby="how-we-collect-it-heading">
 				<h2 id="how-we-collect-it-heading">How we collect it</h2>
 				<p>
-					From the forms you fill in when you sign up and use StackNote, and automatically from your
+					From the forms you fill in when you sign up and use Stakd, and automatically from your
 					browser through cookies and requests to our server.
 				</p>
 			</section>

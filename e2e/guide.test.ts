@@ -93,7 +93,7 @@ test('hide the checklist and bring it back from the guide', async ({ page }) => 
 
 	await page.getByRole('banner').getByRole('link', { name: 'Guide', exact: true }).click();
 	await expect(page).toHaveURL(/\/app\/guide$/);
-	await expect(page.getByRole('heading', { name: 'How StackNote works' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'How Stakd works' })).toBeVisible();
 	await page.getByRole('button', { name: 'Try it on my board' }).click();
 	await expect(page).toHaveURL(/\/app$/);
 	await expect(checklist(page)).toBeVisible();

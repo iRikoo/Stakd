@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { saveForm } from '#lib/save-form.ts';
 	import { stageColor } from '#lib/stage-colors.ts';
 	import IdeaTags from './IdeaTags.svelte';
 	import VisitLink from './VisitLink.svelte';
@@ -8,10 +8,10 @@
 
 	let {
 		idea,
-		projectName,
+		projectName = 'Inbox',
 		stageAction,
 		index = 0
-	}: { idea: Idea; projectName: string | null; stageAction: string; index?: number } = $props();
+	}: { idea: Idea; projectName?: string; stageAction: string; index?: number } = $props();
 
 	let saving = $state(false);
 </script>
@@ -28,7 +28,7 @@
 	<div class="min-w-0 flex-1 basis-40">
 		<a class="block truncate font-medium" href="/app/ideas/{idea.id}">{idea.title}</a>
 		<div class="flex flex-wrap items-baseline gap-x-3">
-			<span class="text-secondary text-sm">{projectName ?? 'Inbox'}</span>
+			<span class="text-secondary text-sm">{projectName}</span>
 			<IdeaTags tags={idea.tags} />
 		</div>
 	</div>
@@ -37,14 +37,7 @@
 		method="POST"
 		action={stageAction}
 		class="flex items-center gap-2 pl-5.5 sm:pl-0"
-		{@attach (node) =>
-			enhance(node, () => {
-				saving = true;
-				return async ({ update }) => {
-					await update({ reset: false });
-					saving = false;
-				};
-			}).destroy}
+		{@attach saveForm((on) => (saving = on))}
 	>
 		<input type="hidden" name="id" value={idea.id} />
 		<StageSelect value={idea.stage} disabled={saving} />

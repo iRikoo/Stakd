@@ -7,6 +7,13 @@ export const variables = defineEnvVars({
 			'Encrypts what users write. 32 random bytes in base64url. If it is lost, their notes cannot be read.'
 	},
 	ORIGIN: {
+		// Without it, password reset links would be built from whatever address a request claims.
+		schema: (value) => {
+			if (!value || !URL.canParse(value)) {
+				throw new Error('Set ORIGIN to the address of the site, like https://example.com');
+			}
+			return new URL(value).origin;
+		},
 		description: 'The app origin (base URL), e.g. `http://localhost:5173`.'
 	},
 	BETTER_AUTH_SECRET: {
@@ -31,7 +38,7 @@ export const variables = defineEnvVars({
 	},
 	EMAIL_FROM: {
 		schema: (value) => value?.trim() || undefined,
-		description: 'Sender, e.g. `StackNote <hello@example.com>`. Defaults to SMTP_USER.'
+		description: 'Sender, e.g. `Stakd <hello@example.com>`. Defaults to SMTP_USER.'
 	},
 	GOOGLE_CLIENT_ID: {
 		schema: (value) => value?.trim() || undefined,

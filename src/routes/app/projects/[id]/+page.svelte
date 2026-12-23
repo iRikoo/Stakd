@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { saveForm } from '#lib/save-form.ts';
 	import { page } from '$app/state';
 	import BackLink from '#lib/components/BackLink.svelte';
 	import Board from '#lib/components/app/Board.svelte';
@@ -21,7 +21,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.project.name} · StackNote</title>
+	<title>{data.project.name} · Stakd</title>
 </svelte:head>
 
 <BackLink href="/app/projects" label="Back to projects" />
@@ -35,13 +35,7 @@
 			method="POST"
 			action={actionHref(page.url, 'rename')}
 			class="flex gap-2"
-			{@attach (node) =>
-				enhance(
-					node,
-					() =>
-						async ({ update }) =>
-							update({ reset: false })
-				).destroy}
+			{@attach saveForm()}
 		>
 			<input
 				class="input bg-base-200 h-10 min-w-0 flex-1 rounded-full border-0 px-4"
@@ -68,7 +62,7 @@
 	<p role="alert" class="text-error mb-3 px-5 text-sm">{cardError}</p>
 {/if}
 
-<Board ideas={data.ideas} showProject={false} />
+<Board ideas={data.ideas} />
 
 <div class="border-base-300 mt-10 border-t pt-6">
 	<ConfirmDialog

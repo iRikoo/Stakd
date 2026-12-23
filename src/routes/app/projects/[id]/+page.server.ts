@@ -27,7 +27,6 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 export const actions: Actions = {
 	rename: async ({ locals, params, request, url }) => {
 		const userId = requireUserId(locals);
-		if (!(await getProject(userId, params.id))) error(404);
 		const form = await request.formData();
 		const name = str(form, 'name');
 		if (name.trim() === '') {

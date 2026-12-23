@@ -7,7 +7,6 @@ import { createTestUser, deleteTestUser } from '#lib/server/test/users.ts';
 import {
 	ValidationError,
 	createIdea,
-	countIdeasByProject,
 	countIdeasByProjectStage,
 	countIdeasByStage,
 	createProject,
@@ -341,20 +340,14 @@ describe('ideas data module', () => {
 	});
 });
 
-describe('countIdeasByProject', () => {
-	it("counts only the caller's ideas per project", async () => {
-		const p1 = await createProject(a, { name: 'P1' });
-		const p2 = await createProject(a, { name: 'P2' });
-		const pb = await createProject(b, { name: 'PB' });
-		await createIdea(a, { title: 'x', projectId: p1.id });
-		await createIdea(a, { title: 'y', projectId: p1.id });
-		await createIdea(a, { title: 'inbox' });
-		await createIdea(b, { title: 'b1', projectId: pb.id });
-		const counts = await countIdeasByProject(a);
-		expect(counts).toEqual({ [p1.id]: 2 });
-		expect(counts[p2.id]).toBeUndefined();
-		expect(await countIdeasByProject(b)).toEqual({ [pb.id]: 1 });
-	});
+it('stops at 2000 ideas', async () => {
+	await db
+		.insert(ideas)
+		.values(
+			Array.from({ length: 2000 }, () => ({ id: crypto.randomUUID(), userId: a, title: 'x' }))
+		);
+	await expect(createIdea(a, { title: 'One more' })).rejects.toMatchObject({ field: 'title' });
+	await expect(createIdea(b, { title: 'Mine' })).resolves.toBeTruthy();
 });
 
 describe('listIdeas search and sort', () => {

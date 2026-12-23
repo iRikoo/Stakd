@@ -12,7 +12,7 @@
  *   and appends `error=account_not_linked` to `errorCallbackURL`.
  * - `INVALID_TOKEN` (HTTP 400): a used or expired reset link, from dist/api/routes/password.mjs.
  * - `INVALID_PASSWORD` (HTTP 400): wrong current password, from dist/api/routes/update-user.mjs.
- * - `PASSWORD_TOO_WEAK` is ours, from the `before` hook in src/lib/server/auth.ts.
+ * - `PASSWORD_TOO_WEAK` and `INVALID_NAME` are ours, from the `before` hook in src/lib/server/auth.ts.
  * - HTTP 429 comes from the rate limiter (node_modules/better-auth/dist/api/rate-limiter/index.mjs)
  *   and carries no code, only a status.
  */
@@ -40,6 +40,7 @@ const byCode: Record<string, string> = {
 	PASSWORD_TOO_LONG: 'Use no more than 128 characters.',
 	PASSWORD_TOO_WEAK:
 		'Use at least 8 characters, with an uppercase letter, a lowercase letter, a number and a special character.',
+	INVALID_NAME: 'Enter a name of up to 255 characters.',
 	INVALID_TOKEN: DEAD_LINK,
 	[LINKING_CONFLICT_CODE]: LINKING_CONFLICT,
 	ACCOUNT_NOT_LINKED: LINKING_CONFLICT

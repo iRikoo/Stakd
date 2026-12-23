@@ -41,7 +41,7 @@
 </script>
 
 <svelte:head>
-	<title>Reset password · StackNote</title>
+	<title>Reset password · Stakd</title>
 	<meta name="referrer" content="no-referrer" />
 </svelte:head>
 

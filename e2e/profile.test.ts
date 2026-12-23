@@ -49,7 +49,7 @@ test('open the profile from the account menu', async ({ page }) => {
 	await header.getByRole('link', { name: 'Profile' }).click();
 
 	await expect(page).toHaveURL(/\/app\/profile$/);
-	await expect(page).toHaveTitle('Profile · StackNote');
+	await expect(page).toHaveTitle('Profile · Stakd');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText(user.name);
 	const main = page.getByRole('main');
 	await expect(main.getByText(user.email)).toBeVisible();
@@ -192,7 +192,7 @@ test('someone who only uses Google has no password form', async ({ page }) => {
 	const { email } = await newUser(page);
 	await makeGoogleOnly(email);
 	await openProfile(page);
-	await expect(page.getByText("there's no StackNote password to change")).toBeVisible();
+	await expect(page.getByText("there's no Stakd password to change")).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Change password' })).toHaveCount(0);
 	await expect(page.getByRole('button', { name: 'Delete account' })).toHaveCount(0);
 	await expect(page.getByRole('link', { name: 'email us' })).toBeVisible();
@@ -209,7 +209,7 @@ test('download everything saved, and nobody else sees it', async ({ page, browse
 	const waiting = page.waitForEvent('download');
 	await page.getByRole('link', { name: 'Download your data' }).click();
 	const download = await waiting;
-	expect(download.suggestedFilename()).toMatch(/^stacknote-\d{4}-\d{2}-\d{2}\.txt$/);
+	expect(download.suggestedFilename()).toMatch(/^stakd-\d{4}-\d{2}-\d{2}\.txt$/);
 	const text = await readFile(await download.path(), 'utf8');
 	expect(text).toContain(`${user.name} (${user.email})`);
 	expect(text).toContain('1 idea, 1 project.');
