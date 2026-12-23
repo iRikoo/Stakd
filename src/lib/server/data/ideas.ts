@@ -5,6 +5,7 @@ import type { Move } from '#lib/history.ts';
 import type { Step } from '#lib/steps.ts';
 import { isStage, type Stage } from '#lib/stages.ts';
 import { ValidationError } from './errors.ts';
+import { place, type Anchor } from './place.ts';
 import { getProject } from './projects.ts';
 import { cleanLink } from './link.ts';
 import { cleanTags } from './tags.ts';
@@ -37,7 +38,8 @@ export type IdeaFilter = {
 	stage?: Stage;
 	tag?: string;
 	q?: string;
-	sort?: 'created' | 'updated' | 'shipped';
+	/** `priority` is the board's order: stage by stage, each from the top. */
+	sort?: 'created' | 'updated' | 'shipped' | 'priority';
 };
 
 const columns = {
@@ -53,6 +55,12 @@ const columns = {
 };
 
 type Row = Omit<Idea, 'steps' | 'tags'>;
+
+/** In milliseconds, like the creation time that stands in until an idea is moved. */
+const position = sql<number>`coalesce(${ideas.position}, unix_timestamp(${ideas.createdAt}) * 1000)`;
+
+/** A column from top to bottom. */
+const byPosition = [desc(position), desc(ideas.createdAt), desc(ideas.id)];
 
 /** Adds each idea's steps and tags, with one query for each however many ideas there are. */
 async function withDetails(rows: Row[]): Promise<Idea[]> {
@@ -128,16 +136,17 @@ export async function listIdeas(userId: string, filter: IdeaFilter = {}): Promis
 	if (filter.inbox) conditions.push(isNull(ideas.projectId));
 	if (filter.stage !== undefined) conditions.push(eq(ideas.stage, cleanStage(filter.stage)));
 	const q = typeof filter.q === 'string' ? filter.q.trim().slice(0, MAX_QUERY) : '';
-	const sortColumn = {
-		created: ideas.createdAt,
-		updated: ideas.updatedAt,
-		shipped: ideas.shippedAt
+	const order = {
+		created: [desc(ideas.createdAt), desc(ideas.id)],
+		updated: [desc(ideas.updatedAt), desc(ideas.id)],
+		shipped: [desc(ideas.shippedAt), desc(ideas.id)],
+		priority: [asc(ideas.stage), ...byPosition]
 	}[filter.sort ?? 'created'];
 	const rows = await db
 		.select(columns)
 		.from(ideas)
 		.where(and(...conditions))
-		.orderBy(desc(sortColumn), desc(ideas.id));
+		.orderBy(...order);
 	const list = await withDetails(rows);
 	const tag = filter.tag === undefined ? undefined : fold(filter.tag);
 	return list.filter(
@@ -238,6 +247,7 @@ export async function updateIdea(
 						toStage: set.stage,
 						movedAt: now
 					});
+					set.position = now.getTime(); // the top of its new column
 				}
 			}
 			const [result] = await tx
@@ -260,6 +270,35 @@ export async function updateIdea(
 	return getIdea(userId, id);
 }
 
+/**
+ * Puts an idea at a place in a stage's column, moving it to that stage if needed. Only its place
+ * changing doesn't count as an edit. False when the idea isn't the user's.
+ */
+export async function placeIdea(
+	userId: string,
+	id: string,
+	stage: Stage,
+	anchor: Anchor
+): Promise<boolean> {
+	const idea = await getIdea(userId, id);
+	if (!idea) return false;
+	if (idea.stage !== stage && !(await updateIdea(userId, id, { stage }))) return false;
+	return db.transaction(async (tx) => {
+		// Locked, so two moves at once can't work from the same order.
+		const column = await tx
+			.select({ id: ideas.id, position: position.mapWith(Number) })
+			.from(ideas)
+			.where(and(eq(ideas.userId, userId), eq(ideas.stage, stage)))
+			.orderBy(...byPosition)
+			.for('update');
+		if (!column.some((c) => c.id === id)) return false;
+		for (const [each, to] of place(column, id, anchor, Date.now())) {
+			await tx.update(ideas).set({ position: to }).where(eq(ideas.id, each));
+		}
+		return true;
+	});
+}
+
 /** An idea's stage changes, oldest first. Empty when the idea isn't the user's. */
 export async function listMoves(userId: string, ideaId: string): Promise<Move[]> {
 	return db
@@ -268,6 +307,28 @@ export async function listMoves(userId: string, ideaId: string): Promise<Move[]>
 		.innerJoin(ideas, eq(ideas.id, stageMoves.ideaId))
 		.where(and(eq(stageMoves.ideaId, ideaId), eq(ideas.userId, userId)))
 		.orderBy(asc(stageMoves.movedAt), asc(stageMoves.id));
+}
+
+/** Every stage change of the user's ideas, oldest first, by idea id. Ideas that never moved are not listed. */
+export async function listMovesByIdea(userId: string): Promise<Map<string, Move[]>> {
+	const rows = await db
+		.select({
+			ideaId: stageMoves.ideaId,
+			from: stageMoves.fromStage,
+			to: stageMoves.toStage,
+			at: stageMoves.movedAt
+		})
+		.from(stageMoves)
+		.innerJoin(ideas, eq(ideas.id, stageMoves.ideaId))
+		.where(eq(ideas.userId, userId))
+		.orderBy(asc(stageMoves.movedAt), asc(stageMoves.id));
+	const out = new Map<string, Move[]>();
+	for (const { ideaId, ...move } of rows) {
+		const list = out.get(ideaId);
+		if (list) list.push(move);
+		else out.set(ideaId, [move]);
+	}
+	return out;
 }
 
 export async function deleteIdea(userId: string, id: string): Promise<boolean> {

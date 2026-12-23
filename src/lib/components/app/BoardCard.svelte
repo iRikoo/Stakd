@@ -4,6 +4,7 @@
 	import { ageLabel } from '#lib/age.ts';
 	import IdeaTags from './IdeaTags.svelte';
 	import VisitLink from './VisitLink.svelte';
+	import MoveMenu from './MoveMenu.svelte';
 	import NextStep from './NextStep.svelte';
 	import StageSelect from './StageSelect.svelte';
 	import StageTrack from '#lib/components/StageTrack.svelte';
@@ -11,11 +12,14 @@
 
 	let {
 		idea,
+		column,
 		projectName,
 		stageAction,
 		pulse = false
 	}: {
 		idea: Idea;
+		/** Every card in the same column, from the top. */
+		column: readonly Idea[];
 		projectName: string | null | undefined;
 		stageAction: string;
 		pulse?: boolean;
@@ -54,6 +58,7 @@
 			{meta}
 		</span>
 		{#if idea.link}<VisitLink title={idea.title} link={idea.link} />{/if}
+		{#if column.length > 1}<MoveMenu {idea} {column} />{/if}
 	</div>
 	<NextStep {idea} />
 	<IdeaTags tags={idea.tags} />

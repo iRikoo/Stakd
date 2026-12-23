@@ -53,7 +53,9 @@ test('move to inbox', async ({ page }) => {
 	await page.getByRole('button', { name: 'Save changes' }).click();
 	await expect(page.getByLabel('Project')).toHaveValue('inbox');
 	await page.getByRole('link', { name: 'Back to ideas' }).click();
-	await expect(page.getByRole('listitem').first().getByText('Inbox')).toBeVisible();
+	await expect(
+		page.getByTestId('board-strip').getByRole('listitem').first().getByText('Inbox')
+	).toBeVisible();
 });
 
 test('validation', async ({ page }) => {
@@ -78,7 +80,7 @@ test('delete confirm', async ({ page }) => {
 	await expect(
 		page.getByRole('region', { name: 'Idea', exact: true }).getByText('Nothing here')
 	).toBeVisible();
-	await expect(page.getByRole('listitem')).toHaveCount(0);
+	await expect(page.getByTestId('board-strip').getByRole('listitem')).toHaveCount(0);
 });
 
 test.describe('no JS', () => {
@@ -105,7 +107,7 @@ test.describe('no JS', () => {
 		await expect(
 			page.getByRole('region', { name: 'Idea', exact: true }).getByText('Nothing here')
 		).toBeVisible();
-		await expect(page.getByRole('listitem')).toHaveCount(0);
+		await expect(page.getByTestId('board-strip').getByRole('listitem')).toHaveCount(0);
 	});
 });
 

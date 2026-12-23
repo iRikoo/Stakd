@@ -50,7 +50,9 @@ test('quick-add on project page', async ({ page }) => {
 	await input.press('Enter');
 	await expect(page.getByRole('listitem').getByRole('link', { name: 'Seed swap' })).toBeVisible();
 	await page.goto('/app');
-	await expect(page.getByRole('listitem').first()).toContainText('Garden');
+	await expect(page.getByTestId('board-strip').getByRole('listitem').first()).toContainText(
+		'Garden'
+	);
 	await page.goto('/app/projects');
 	await expect(page.getByRole('listitem').filter({ hasText: 'Garden' })).toContainText('1');
 });
@@ -70,8 +72,12 @@ test('delete project moves ideas to inbox', async ({ page }) => {
 	await expect(page).toHaveURL(/\/app\/projects$/);
 	await expect(page.getByText('No projects yet.')).toBeVisible();
 	await page.goto('/app');
-	await expect(page.getByRole('listitem').first()).toContainText('Survivor');
-	await expect(page.getByRole('listitem').first()).toContainText('Inbox');
+	await expect(page.getByTestId('board-strip').getByRole('listitem').first()).toContainText(
+		'Survivor'
+	);
+	await expect(page.getByTestId('board-strip').getByRole('listitem').first()).toContainText(
+		'Inbox'
+	);
 });
 
 test('foreign id', async ({ page, browser }) => {

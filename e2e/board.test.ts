@@ -44,7 +44,7 @@ test('empty title', async ({ page }) => {
 	await input.fill('   ');
 	await input.press('Enter');
 	await expect(page.getByRole('alert').filter({ hasText: 'Enter a title.' })).toBeVisible();
-	await expect(page.getByRole('listitem')).toHaveCount(0);
+	await expect(page.getByTestId('board-strip').getByRole('listitem')).toHaveCount(0);
 });
 
 test('stage change moves card', async ({ page }) => {

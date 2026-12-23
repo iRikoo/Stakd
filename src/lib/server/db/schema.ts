@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import {
 	boolean,
+	double,
 	index,
 	int,
 	mysqlEnum,
@@ -47,6 +48,8 @@ export const ideas = mysqlTable(
 		shippedAt: timestamp('shipped_at', { fsp: 3 }),
 		/** Reminders about this idea from before this moment stay hidden. */
 		noticesDismissedAt: timestamp('notices_dismissed_at', { fsp: 3 }),
+		/** Its place in the stage's column, highest first. Null until moved: its creation time counts. */
+		position: double('position'),
 		createdAt: timestamp('created_at', { fsp: 3 })
 			.default(sql`(now(3))`)
 			.notNull(),

@@ -14,10 +14,8 @@ export const load: PageServerLoad = async ({ locals, request }) => {
 		joined: locals.user!.createdAt,
 		// People who only use Google have no password here to change.
 		hasPassword: accounts.some((a) => a.providerId === 'credential'),
-		counts: {
-			ideas: Object.values(stages).reduce((sum, n) => sum + n, 0),
-			projects: projects.length,
-			shipped: stages.shipped ?? 0
-		}
+		stages,
+		ideaCount: Object.values(stages).reduce((sum, n) => sum + n, 0),
+		projectCount: projects.length
 	};
 };

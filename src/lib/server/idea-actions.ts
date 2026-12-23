@@ -1,6 +1,6 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Action } from '@sveltejs/kit';
-import { createIdea, getProject, updateIdea } from '#lib/server/data/index.ts';
+import { createIdea, getProject, placeIdea, updateIdea } from '#lib/server/data/index.ts';
 import { isEnhanced, requireUserId, scopedError, stageFrom, str } from '#lib/server/forms.ts';
 import { queryWithoutActions } from '#lib/view-query.ts';
 
@@ -42,6 +42,20 @@ export const stageAction: Action = async ({ locals, request, url }) => {
 	try {
 		const idea = await updateIdea(userId, str(form, 'id'), { stage: stageFrom(form) });
 		if (!idea) error(404);
+	} catch (e) {
+		return scopedError(e, 'stage');
+	}
+	if (!isEnhanced(request)) redirect(303, returnTo(url));
+	return { ok: true };
+};
+
+/** Puts a card right above the `before` idea or right below the `after` one, else on top. */
+export const moveAction: Action = async ({ locals, request, url }) => {
+	const userId = requireUserId(locals);
+	const form = await request.formData();
+	const anchor = { before: str(form, 'before'), after: str(form, 'after') };
+	try {
+		if (!(await placeIdea(userId, str(form, 'id'), stageFrom(form), anchor))) error(404);
 	} catch (e) {
 		return scopedError(e, 'stage');
 	}

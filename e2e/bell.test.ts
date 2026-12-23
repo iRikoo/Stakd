@@ -84,6 +84,7 @@ test('dismissing keeps a name being typed on the profile', async ({ page }) => {
 	await open(page);
 	await building(page, 'Stuck', 9);
 	await open(page, '/app/profile');
+	await page.getByRole('button', { name: 'Edit name' }).click();
 	const name = page.getByLabel('Name', { exact: true });
 	await name.fill('Half typed');
 	await bell(page).click();

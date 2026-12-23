@@ -8,7 +8,7 @@ export type ViewQuery = {
 	project: '' | 'inbox' | string;
 	stage: '' | Stage;
 	tag: string;
-	sort: 'created' | 'updated';
+	sort: 'created' | 'updated' | 'priority';
 };
 
 /** Reads the view state from the URL; anything unknown falls back to the default. */
@@ -21,12 +21,13 @@ export function parseViewQuery(
 	const project = p.get('project') ?? '';
 	const stage = p.get('stage') ?? '';
 	const tag = p.get('tag') ?? '';
+	const sort = p.get('sort');
 	return {
 		q: (p.get('q') ?? '').trim().slice(0, MAX_Q),
 		project: project === 'inbox' || projectIds.includes(project) ? project : '',
 		stage: isStage(stage) ? stage : '',
 		tag: tags.includes(tag) ? tag : '',
-		sort: p.get('sort') === 'updated' ? 'updated' : 'created'
+		sort: sort === 'updated' || sort === 'priority' ? sort : 'created'
 	};
 }
 
@@ -37,7 +38,7 @@ export function toFilter(v: ViewQuery): IdeaFilter {
 	else if (v.project) f.projectId = v.project;
 	if (v.stage) f.stage = v.stage;
 	if (v.tag) f.tag = v.tag;
-	if (v.sort === 'updated') f.sort = 'updated';
+	if (v.sort !== 'created') f.sort = v.sort;
 	return f;
 }
 

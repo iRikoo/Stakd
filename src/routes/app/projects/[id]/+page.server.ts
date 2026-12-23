@@ -8,7 +8,7 @@ import {
 	renameProject
 } from '#lib/server/data/index.ts';
 import { isEnhanced, requireUserId, scopedError, str } from '#lib/server/forms.ts';
-import { createAction, returnTo, stageAction } from '#lib/server/idea-actions.ts';
+import { createAction, moveAction, returnTo, stageAction } from '#lib/server/idea-actions.ts';
 import { stepActions } from '#lib/server/step-actions.ts';
 import { parseViewQuery } from '#lib/view-query.ts';
 
@@ -18,7 +18,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 	if (!project) error(404);
 	const { q } = parseViewQuery(url, []);
 	const [ideas, projects] = await Promise.all([
-		listIdeas(userId, { projectId: project.id, q }),
+		listIdeas(userId, { projectId: project.id, q, sort: 'priority' }),
 		listProjects(userId)
 	]);
 	return { project, ideas, projects, q };
@@ -54,5 +54,6 @@ export const actions: Actions = {
 	},
 	create: createAction((p) => p.id),
 	stage: stageAction,
+	move: moveAction,
 	...stepActions
 };

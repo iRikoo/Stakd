@@ -43,13 +43,28 @@
 	});
 
 	const stageAction = $derived(actionHref(page.url, 'stage'));
-	// Dragging a card to another column does the same as its stage menu, which stays the way to
-	// do it by keyboard or touch.
+	// Dragging a card does the same as its stage and move menus, which stay the way to do it by
+	// keyboard or touch.
 	let dragged = $state<Idea | null>(null);
-	let over = $state<Stage | null>(null);
+	/** Where the dragged card would land: how many of the column's other cards stay above it. */
+	let over = $state<{ stage: Stage; index: number } | null>(null);
 	let moving = $state<string | null>(null);
 	let moveForm: HTMLFormElement;
-	const droppable = (stage: Stage) => dragged !== null && dragged.stage !== stage;
+	const inColumn = (stage: Stage) => ideas.filter((i) => i.stage === stage);
+	const others = (stage: Stage) => inColumn(stage).filter((i) => i.id !== dragged?.id);
+
+	/** The place under the pointer, or null when the card is already there. */
+	function placeAt(e: DragEvent, stage: Stage) {
+		if (!dragged) return null;
+		const cards = [...(e.currentTarget as Element).querySelectorAll<HTMLElement>('[data-card]')];
+		const index = cards.filter((card) => {
+			const { top, height } = card.getBoundingClientRect();
+			return card.dataset.card !== dragged?.id && top + height / 2 < e.clientY;
+		}).length;
+		const same =
+			dragged.stage === stage && inColumn(stage).findIndex((i) => i.id === dragged?.id) === index;
+		return same ? null : { stage, index };
+	}
 
 	function dragStart(e: DragEvent, idea: Idea) {
 		const card = e.currentTarget as HTMLElement;
@@ -63,10 +78,19 @@
 		dragged = idea;
 	}
 
+	/** The side of this card to draw the drop line on, if any. Only the last card has one below. */
+	function lineAt(idea: Idea): 'above' | 'below' | null {
+		if (over?.stage !== idea.stage || idea.id === dragged?.id) return null;
+		const rest = others(idea.stage);
+		const index = rest.findIndex((i) => i.id === idea.id);
+		if (index === over.index) return 'above';
+		return index === rest.length - 1 && over.index === rest.length ? 'below' : null;
+	}
+
 	// Runs on enter as well as over, so a quick drop right after entering a column still counts.
 	function dragOver(e: DragEvent, stage: Stage) {
 		if (!dragged) return;
-		over = droppable(stage) ? stage : null;
+		over = placeAt(e, stage);
 		if (over) e.preventDefault();
 	}
 
@@ -80,17 +104,25 @@
 	}
 
 	function drop(e: DragEvent, stage: Stage) {
-		if (!dragged || !droppable(stage)) return;
+		const to = placeAt(e, stage);
+		if (!dragged || !to) return;
 		e.preventDefault();
-		(moveForm.elements.namedItem('id') as HTMLInputElement).value = dragged.id;
-		(moveForm.elements.namedItem('stage') as HTMLInputElement).value = stage;
+		const rest = others(stage);
+		const above = rest[to.index - 1];
+		const fields = {
+			id: dragged.id,
+			stage,
+			after: above?.id ?? '',
+			before: above ? '' : (rest[0]?.id ?? '')
+		};
+		for (const [name, value] of Object.entries(fields)) {
+			(moveForm.elements.namedItem(name) as HTMLInputElement).value = value;
+		}
 		moveForm.requestSubmit();
 		dragEnd();
 	}
 
-	const columns = $derived(
-		STAGES.map((stage) => ({ stage, items: ideas.filter((i) => i.stage === stage) }))
-	);
+	const columns = $derived(STAGES.map((stage) => ({ stage, items: inColumn(stage) })));
 
 	// Cards glide to their new column when the stage changes; reduced motion (read live) turns it off.
 	const reduced = new MediaQuery('prefers-reduced-motion: reduce');
@@ -103,7 +135,7 @@
 <form
 	bind:this={moveForm}
 	method="POST"
-	action={stageAction}
+	action={actionHref(page.url, 'move')}
 	hidden
 	{@attach (node) =>
 		enhance(node, ({ formData }) => {
@@ -117,6 +149,8 @@
 >
 	<input type="hidden" name="id" />
 	<input type="hidden" name="stage" />
+	<input type="hidden" name="before" />
+	<input type="hidden" name="after" />
 </form>
 
 <div
@@ -126,7 +160,8 @@
 	{#each columns as col, c (col.stage)}
 		<section
 			style:--i={c}
-			class="rise snap-start rounded-2xl border p-3 transition-colors {over === col.stage
+			class="rise snap-start rounded-2xl border p-3 transition-colors {over?.stage === col.stage &&
+			dragged?.stage !== col.stage
 				? 'border-primary bg-primary/10'
 				: 'bg-base-200/60 border-base-content/10'}"
 			ondragover={(e) => dragOver(e, col.stage)}
@@ -164,10 +199,11 @@
 				<ul class="flex flex-col gap-2 {col.stage === 'parked' ? 'opacity-70' : ''}">
 					{#each col.items as idea, i (idea.id)}
 						<li
+							data-card={idea.id}
 							draggable="true"
 							ondragstart={(e) => dragStart(e, idea)}
 							ondragend={dragEnd}
-							class="transition-opacity lg:cursor-grab {dragged?.id === idea.id ||
+							class="relative transition-opacity lg:cursor-grab {dragged?.id === idea.id ||
 							moving === idea.id
 								? 'opacity-40'
 								: ''}"
@@ -175,10 +211,21 @@
 							out:send={{ key: idea.id }}
 							animate:flip={{ duration }}
 						>
+							{#if lineAt(idea)}
+								<span
+									class="bg-primary pointer-events-none absolute inset-x-1 z-10 h-0.5 rounded-full {lineAt(
+										idea
+									) === 'above'
+										? '-top-[5px]'
+										: '-bottom-[5px]'}"
+									data-testid="drop-line"
+								></span>
+							{/if}
 							<div class={firstLoad ? 'card-in' : ''} style:--i={i} style:--c={c}>
 								<BoardCard
 									pulse={pulsing.has(idea.id)}
 									{idea}
+									column={col.items}
 									projectName={showProject
 										? idea.projectId
 											? (projectNames.get(idea.projectId) ?? null)

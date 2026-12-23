@@ -83,6 +83,7 @@
 		>
 			<option value="created" selected={data.view.sort === 'created'}>Newest</option>
 			<option value="updated" selected={data.view.sort === 'updated'}>Recently updated</option>
+			<option value="priority" selected={data.view.sort === 'priority'}>Priority</option>
 		</select>
 		<noscript>
 			<button class="btn btn-sm col-span-2 rounded-full" type="submit">Apply</button>

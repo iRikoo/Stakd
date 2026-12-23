@@ -15,6 +15,10 @@ async function newUser(page: Page) {
 	await page.waitForLoadState('networkidle');
 }
 
+const noSteps = 'Add a step to an idea in Building and it shows up here.';
+const noneQuiet =
+	"Ideas you're exploring, planning or building show up here after a week without changes.";
+
 /** Adds an idea, moves it to a stage and returns its id. */
 async function addAt(page: Page, title: string, stage: string, column_: string): Promise<string> {
 	await addIdeaUi(page, title);
@@ -27,7 +31,7 @@ async function addAt(page: Page, title: string, stage: string, column_: string):
 test('add a next step on the card, tick it off and add the following one', async ({ page }) => {
 	await newUser(page);
 	await addIdeaUi(page, 'Quiet by default');
-	await expect(page.getByText('Add a next step')).toHaveCount(0);
+	await expect(column(page, 'Idea').getByText('Add a next step')).toHaveCount(0);
 
 	await column(page, 'Idea').getByRole('combobox').selectOption('building');
 	const card = column(page, 'Building').getByRole('listitem');
@@ -109,12 +113,21 @@ test('ticking a step on the card brings up the following one', async ({ page }) 
 	await expect(card.getByPlaceholder("What's next?")).toBeFocused();
 });
 
+test('the lists under the board wait for the first idea', async ({ page }) => {
+	await newUser(page);
+	await expect(column(page, 'Next steps')).toHaveCount(0);
+	await expect(column(page, 'Pick up again')).toHaveCount(0);
+	await addIdeaUi(page, 'First');
+	await expect(column(page, 'Next steps').getByText(noSteps)).toBeVisible();
+	await expect(column(page, 'Pick up again').getByText(noneQuiet)).toBeVisible();
+});
+
 test('quiet ideas show under the board and can be parked', async ({ page }) => {
 	await newUser(page);
 	const old = await addAt(page, 'Forgotten', 'building', 'Building');
 	await addAt(page, 'Fresh', 'planned', 'Planned');
 	const section = column(page, 'Pick up again');
-	await expect(section).toHaveCount(0);
+	await expect(section.getByText(noneQuiet)).toBeVisible();
 
 	await backdateIdea(old, 12);
 	await page.goto('/app?q=forgotten');
@@ -124,10 +137,11 @@ test('quiet ideas show under the board and can be parked', async ({ page }) => {
 	await page.goto('/app');
 	await page.waitForLoadState('networkidle');
 	await expect(section.getByRole('listitem')).toHaveCount(1);
+	await expect(section.getByText(noneQuiet)).toHaveCount(0);
 	await expect(section.getByText('Building · Quiet for 12 days')).toBeVisible();
 	await section.getByRole('button', { name: 'Park it: Forgotten' }).click();
 	await expect(column(page, 'Parked').getByText('Forgotten')).toBeVisible();
-	await expect(section).toHaveCount(0);
+	await expect(section.getByText(noneQuiet)).toBeVisible();
 });
 
 test('next steps lists one step per building idea and ticks through them', async ({ page }) => {
@@ -143,7 +157,7 @@ test('next steps lists one step per building idea and ticks through them', async
 	const game = await addAt(page, 'Game', 'building', 'Building');
 	const old = await addAt(page, 'Old blog', 'building', 'Building');
 	const trip = await addAt(page, 'Trip', 'planned', 'Planned');
-	await expect(section).toHaveCount(0);
+	await expect(section.getByText(noSteps)).toBeVisible();
 	await add(game, 'Draw sprites');
 	await add(game, 'Add sound');
 	await add(old, 'Pick a theme');
@@ -153,6 +167,7 @@ test('next steps lists one step per building idea and ticks through them', async
 	await page.waitForLoadState('networkidle');
 	const rows = section.getByRole('listitem');
 	await expect(rows).toHaveCount(2);
+	await expect(section.getByText(noSteps)).toHaveCount(0);
 	await expect(section.getByText('Book a train')).toHaveCount(0);
 
 	// Once an idea goes quiet it is under Pick up again only.
@@ -166,7 +181,7 @@ test('next steps lists one step per building idea and ticks through them', async
 	await expect(section.getByText('Add sound')).toBeVisible();
 	await expect(column(page, 'Building').getByText('Add sound')).toBeVisible();
 	await section.getByRole('button', { name: 'Mark done: Add sound' }).click();
-	await expect(section).toHaveCount(0);
+	await expect(section.getByText(noSteps)).toBeVisible();
 
 	await page.goto('/app?q=game');
 	await expect(section).toHaveCount(0);

@@ -70,8 +70,8 @@
 				<h2 id="cookies-and-analytics-heading">Cookies and analytics</h2>
 				<p>
 					We use a sign-in cookie to keep you signed in, a theme cookie to remember light or dark
-					mode, and a guide cookie to remember that you closed the welcome tour. We do not use ads,
-					analytics or tracking cookies.
+					mode, and a guide cookie to remember whether you started, finished or hid the “Get
+					started” checklist. We do not use ads, analytics or tracking cookies.
 				</p>
 			</section>
 			<section id="who-we-share-it-with" aria-labelledby="who-we-share-it-with-heading">
@@ -89,10 +89,10 @@
 				<h2 id="storage-and-retention-heading">Storage and retention</h2>
 				<p>
 					Our database is in Singapore, so your data is stored outside the Philippines. We keep it
-					while your account exists. You can delete ideas and projects yourself at any time. To
-					delete your account, email us and we will delete it and everything saved in it within 30
-					days. Sign-in attempt counts are kept by IP address, separately from your account, so they
-					are not removed with it.
+					while your account exists. You can delete ideas, projects or your whole account yourself
+					at any time. Deleting your account, from your profile, removes it and everything saved in
+					it from our database right away. Sign-in attempt counts are kept by IP address, separately
+					from your account, so they are not removed with it.
 				</p>
 			</section>
 			<section id="security" aria-labelledby="security-heading">
@@ -108,8 +108,11 @@
 				<h2 id="your-rights-heading">Your rights</h2>
 				<p>
 					You may ask to be informed about, access, correct, erase, block, or receive a copy of your
-					data, or object to its processing. You may also claim damages where the law allows and
-					file a complaint with the National Privacy Commission (<a href="https://privacy.gov.ph">
+					data, or object to its processing. You can download what you have saved, correct your name
+					and delete your account from your profile. For anything else, email us. You may also claim
+					damages where the law allows and file a complaint with the National Privacy Commission (<a
+						href="https://privacy.gov.ph"
+					>
 						privacy.gov.ph
 					</a>).
 				</p>

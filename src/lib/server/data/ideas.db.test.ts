@@ -16,7 +16,9 @@ import {
 	getIdea,
 	listIdeas,
 	listMoves,
+	listMovesByIdea,
 	listTags,
+	placeIdea,
 	updateIdea
 } from './index.ts';
 
@@ -124,6 +126,8 @@ describe('ideas data module', () => {
 		]);
 		expect(moves[1].at).toEqual(shipped.shippedAt);
 		expect(await listMoves(b, idea.id)).toEqual([]);
+		expect(await listMovesByIdea(a)).toEqual(new Map([[idea.id, moves]]));
+		expect(await listMovesByIdea(b)).toEqual(new Map());
 	});
 
 	it('records moves made at the same moment as one chain', async () => {
@@ -457,5 +461,79 @@ describe('countIdeasByProjectStage', () => {
 		expect(counts).toEqual({ [p1.id]: { idea: 2, building: 1 } });
 		expect(counts[p2.id]).toBeUndefined();
 		expect(await countIdeasByProjectStage(b)).toEqual({ [pb.id]: { idea: 1, shipped: 1 } });
+	});
+});
+
+describe('priority', () => {
+	const add = async (user: string, title: string, projectId?: string) => {
+		const idea = (await createIdea(user, { title, projectId }))!;
+		await sleep(5);
+		return idea;
+	};
+	const order = async (user: string, filter: Parameters<typeof listIdeas>[1] = {}) =>
+		(await listIdeas(user, { ...filter, sort: 'priority' })).map((i) => i.title);
+
+	it('starts newest first, then follows the moves', async () => {
+		const [one, two, three] = [await add(a, 'One'), await add(a, 'Two'), await add(a, 'Three')];
+		expect(await order(a)).toEqual(['Three', 'Two', 'One']);
+
+		expect(await placeIdea(a, one.id, 'idea', { before: two.id })).toBe(true);
+		expect(await order(a)).toEqual(['Three', 'One', 'Two']);
+		await placeIdea(a, three.id, 'idea', { after: two.id });
+		expect(await order(a)).toEqual(['One', 'Two', 'Three']);
+		await placeIdea(a, three.id, 'idea', {});
+		expect(await order(a)).toEqual(['Three', 'One', 'Two']);
+
+		await add(a, 'Four');
+		expect(await order(a)).toEqual(['Four', 'Three', 'One', 'Two']);
+		// The other sorts don't change.
+		expect((await listIdeas(a)).map((i) => i.title)).toEqual(['Four', 'Three', 'Two', 'One']);
+	});
+
+	it('reordering is not an edit and not a stage move', async () => {
+		const [one] = [await add(a, 'One'), await add(a, 'Two')];
+		await placeIdea(a, one.id, 'idea', {});
+		expect(await getIdea(a, one.id)).toEqual(one);
+		expect(await listMoves(a, one.id)).toEqual([]);
+	});
+
+	it('moves to a place in another stage, and records it', async () => {
+		const [x, y, z] = [await add(a, 'X'), await add(a, 'Y'), await add(a, 'Z')];
+		await updateIdea(a, x.id, { stage: 'shipped' });
+		await sleep(5);
+		await updateIdea(a, y.id, { stage: 'shipped' });
+		// A stage change without a place goes to the top.
+		expect(await order(a, { stage: 'shipped' })).toEqual(['Y', 'X']);
+		await placeIdea(a, z.id, 'shipped', { after: y.id });
+		expect(await order(a, { stage: 'shipped' })).toEqual(['Y', 'Z', 'X']);
+		expect(await listMoves(a, z.id)).toMatchObject([{ from: 'idea', to: 'shipped' }]);
+		expect((await getIdea(a, z.id))!.shippedAt).toBeInstanceOf(Date);
+	});
+
+	it('saving an idea without changing its stage keeps its place', async () => {
+		const [one] = [await add(a, 'One'), await add(a, 'Two')];
+		await updateIdea(a, one.id, { title: 'One again', stage: 'idea' });
+		expect(await order(a)).toEqual(['Two', 'One again']);
+	});
+
+	it('goes stage by stage, and a project keeps the same order', async () => {
+		const project = await createProject(a, { name: 'P' });
+		const one = await add(a, 'One', project.id);
+		await add(a, 'Loose');
+		const two = await add(a, 'Two', project.id);
+		const built = await add(a, 'Built');
+		await updateIdea(a, built.id, { stage: 'building' });
+		await placeIdea(a, one.id, 'idea', { before: two.id });
+		expect(await order(a)).toEqual(['One', 'Two', 'Loose', 'Built']);
+		expect(await order(a, { projectId: project.id })).toEqual(['One', 'Two']);
+	});
+
+	it("leaves other people's ideas alone", async () => {
+		const [mine, theirs] = [await add(a, 'Mine'), await add(b, 'Theirs')];
+		expect(await placeIdea(a, theirs.id, 'building', {})).toBe(false);
+		expect((await getIdea(b, theirs.id))!.stage).toBe('idea');
+		// Someone else's idea is no neighbour, so the move still works and goes to the top.
+		expect(await placeIdea(a, mine.id, 'idea', { after: theirs.id })).toBe(true);
+		expect(await placeIdea(a, 'missing', 'idea', {})).toBe(false);
 	});
 });

@@ -27,6 +27,7 @@ describe('parseViewQuery', () => {
 			stage: 'planned',
 			sort: 'updated'
 		});
+		expect(parseViewQuery(u('?sort=priority'), ids).sort).toBe('priority');
 		expect(parseViewQuery(u('?sort=weird'), ids).sort).toBe('created');
 	});
 	it('keeps only a tag that is in use', () => {
@@ -49,6 +50,7 @@ describe('toFilter', () => {
 		expect(toFilter({ ...base, project: 'p1' })).toEqual({ projectId: 'p1' });
 	});
 	it('passes q, stage and sort', () => {
+		expect(toFilter({ ...base, sort: 'priority' })).toEqual({ sort: 'priority' });
 		expect(toFilter({ q: 'a', project: '', stage: 'idea', tag: 'web', sort: 'updated' })).toEqual({
 			q: 'a',
 			stage: 'idea',

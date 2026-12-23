@@ -11,7 +11,10 @@ declare global {
 
 		// interface Error {}
 		// interface PageData {}
-		// interface PageState {}
+		interface PageState {
+			/** Set when arriving on the landing page right after deleting an account. */
+			accountDeleted?: boolean;
+		}
 		// interface Platform {}
 	}
 }

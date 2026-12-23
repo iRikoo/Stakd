@@ -36,10 +36,19 @@ export const auth = betterAuth({
 			? ({ user, url }) => sendEmail(user.email, resetEmail(url))
 			: undefined
 	},
+	// Ideas, projects and everything in them go with the user, through the foreign keys.
+	user: { deleteUser: { enabled: true } },
 	// Hashed, so a copy of the database can't be used to reset someone's password.
 	verification: { storeIdentifier: 'hashed' },
 	hooks: {
 		before: createAuthMiddleware(async (ctx) => {
+			// Better Auth alone would also accept any session less than a day old.
+			if (ctx.path === '/delete-user' && !ctx.body?.password) {
+				throw new APIError('BAD_REQUEST', {
+					code: 'PASSWORD_REQUIRED',
+					message: 'Enter your password to delete your account.'
+				});
+			}
 			const field = NEW_PASSWORD_FIELD[ctx.path];
 			if (!field) return;
 			const password = ctx.body?.[field];
@@ -54,7 +63,12 @@ export const auth = betterAuth({
 		? { google: { clientId: GOOGLE_CLIENT_ID!, clientSecret: GOOGLE_CLIENT_SECRET! } }
 		: {},
 	account: { accountLinking: { enabled: false } },
-	rateLimit: { enabled: true, storage: 'database' },
+	rateLimit: {
+		enabled: true,
+		storage: 'database',
+		// It checks a password, so it gets the same limit as signing in.
+		customRules: { '/delete-user': { window: 10, max: 3 } }
+	},
 	plugins: [
 		sveltekitCookies(getRequestEvent) // make sure this is the last plugin in the array
 	]
