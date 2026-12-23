@@ -62,3 +62,14 @@ describe('googleErrorMessage', () => {
 		expect(googleErrorMessage([])).toBeNull();
 	});
 });
+
+it('explains weak passwords and dead reset links', () => {
+	expect(authErrorMessage({ status: 400, code: 'PASSWORD_TOO_WEAK' })).toContain('uppercase');
+	expect(authErrorMessage({ status: 400, code: 'INVALID_TOKEN' })).toContain('Ask for a new one');
+});
+
+it('explains a wrong current password', () => {
+	expect(authErrorMessage({ status: 400, code: 'INVALID_PASSWORD' })).toBe(
+		'Your current password is wrong.'
+	);
+});

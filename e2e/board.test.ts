@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
 import { addIdeaUi } from './ui';
 
-const password = 'correct-horse-battery';
+const password = 'Correct-horse-7';
 
 test.beforeEach(async ({ context }) => {
 	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
@@ -87,8 +87,8 @@ test.describe('phone', () => {
 		}));
 		expect(widths.doc).toBeLessThanOrEqual(375);
 		// The root clips overflow, so scrollWidth alone can't fail: check the header controls fit.
-		const signOut = await page.getByRole('button', { name: 'Sign out' }).boundingBox();
-		expect(signOut!.x + signOut!.width).toBeLessThanOrEqual(375);
+		const account = await page.locator('summary[aria-label^="Account:"]').boundingBox();
+		expect(account!.x + account!.width).toBeLessThanOrEqual(375);
 		const navFits = await page
 			.getByRole('navigation', { name: 'Main' })
 			.evaluate((el) => el.scrollWidth <= el.clientWidth);

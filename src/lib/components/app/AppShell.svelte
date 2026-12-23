@@ -9,16 +9,22 @@
 	import Icon, { type IconName } from '#lib/components/Icon.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import type { Notice } from '#lib/notices.ts';
+	import AccountMenu from './AccountMenu.svelte';
 	import Bell from './Bell.svelte';
 	import SearchBox from './SearchBox.svelte';
 	import AppFooter from './AppFooter.svelte';
 
 	let {
-		userName,
+		user,
 		theme,
 		notices,
 		children
-	}: { userName: string; theme: Theme | null; notices: Notice[]; children: Snippet } = $props();
+	}: {
+		user: { name: string; email: string };
+		theme: Theme | null;
+		notices: Notice[];
+		children: Snippet;
+	} = $props();
 
 	let busy = $state(false);
 	let ready = $state(false);
@@ -77,7 +83,7 @@
 	<header class="header-in border-base-300 border-b">
 		<!--
 			The row fills up as the window widens: tabs join it at md, the search box replaces its
-			icon and the tabs gain icons at lg, and the name shows at xl. Below md the tabs take their own row.
+			icon and the tabs gain icons at lg. Below md the tabs take their own row.
 		-->
 		<div
 			class="relative flex min-h-14 flex-wrap items-center gap-x-1 gap-y-1 px-5 py-2 max-[359px]:gap-x-0 sm:gap-x-2 lg:gap-x-4"
@@ -157,17 +163,13 @@
 					</svg>
 				</a>
 				<ThemeToggle stored={theme} />
-				<span class="text-secondary hidden max-w-[10rem] truncate text-sm xl:inline">
-					{userName}
-				</span>
-				<button
-					class="btn btn-sm rounded-full px-3 whitespace-nowrap max-[359px]:px-2 sm:px-4"
-					type="button"
-					onclick={signOut}
+				<AccountMenu
+					name={user.name}
+					email={user.email}
+					current={path === '/app/profile'}
 					disabled={!ready || busy}
-				>
-					Sign out
-				</button>
+					onsignout={signOut}
+				/>
 			</div>
 		</div>
 		{#if signOutError}

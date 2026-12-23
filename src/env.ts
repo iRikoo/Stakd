@@ -13,6 +13,26 @@ export const variables = defineEnvVars({
 		description:
 			'Secret used to sign tokens. For production use 32 characters generated with high entropy. See [Better Auth installation](https://www.better-auth.com/docs/installation).'
 	},
+	SMTP_USER: {
+		schema: (value) => value?.trim() || undefined,
+		description: 'Account that sends emails. Email is on only when this and SMTP_PASSWORD are set.'
+	},
+	SMTP_PASSWORD: {
+		schema: (value) => value?.trim() || undefined,
+		description: 'Password for SMTP_USER. For Gmail, an app password.'
+	},
+	SMTP_HOST: {
+		schema: (value) => value?.trim() || undefined,
+		description: 'Email server. Defaults to Gmail.'
+	},
+	SMTP_PORT: {
+		schema: (value) => value?.trim() || undefined,
+		description: 'Email server port. Defaults to 465.'
+	},
+	EMAIL_FROM: {
+		schema: (value) => value?.trim() || undefined,
+		description: 'Sender, e.g. `StackNote <hello@example.com>`. Defaults to SMTP_USER.'
+	},
 	GOOGLE_CLIENT_ID: {
 		schema: (value) => value?.trim() || undefined,
 		description:

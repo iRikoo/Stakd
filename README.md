@@ -17,6 +17,10 @@ You need Node 22.17+ and Docker Desktop running.
 
 Google sign-in is optional. The button appears once `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are both set.
 
+## Email
+
+Password reset links are the only emails. Set `SMTP_USER` and `SMTP_PASSWORD` in `.env` to send them; the defaults suit a Gmail app password. Without them, development saves each email in `.mail/`, and production hides "Forgot password?". Emails to `.test` addresses are never sent in development.
+
 ## Encryption
 
 Ideas, notes, links, tags, steps and project names are encrypted with `NOTES_KEY` before they are saved, using AES-256-GCM. Stages, dates, and account names and emails are not. Keep a copy of the key somewhere safe: without it the notes can't be read, and changing it makes existing notes unreadable. Use a different key for each database, and set it on the host too. Anything saved before encryption was added must be converted first, or the app will refuse to load it.

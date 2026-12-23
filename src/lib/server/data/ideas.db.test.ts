@@ -9,6 +9,7 @@ import {
 	createIdea,
 	countIdeasByProject,
 	countIdeasByProjectStage,
+	countIdeasByStage,
 	createProject,
 	deleteIdea,
 	deleteProject,
@@ -420,6 +421,22 @@ describe('listIdeas search and sort', () => {
 		const err = await listIdeas(a, { inbox: true, projectId: p.id }).catch((e) => e);
 		expect(err).toBeInstanceOf(ValidationError);
 		expect(err.field).toBe('filter');
+	});
+});
+
+describe('countIdeasByStage', () => {
+	it("counts all of the caller's ideas, Inbox included", async () => {
+		const p = await createProject(a, { name: 'P' });
+		await createIdea(a, { title: 'x', projectId: p.id });
+		await createIdea(a, { title: 'inbox' });
+		const done = (await createIdea(a, { title: 'done' }))!;
+		await updateIdea(a, done.id, { stage: 'shipped' });
+		await createIdea(b, { title: 'theirs' });
+		expect(await countIdeasByStage(a)).toEqual({ idea: 2, shipped: 1 });
+	});
+
+	it('is empty for a new user', async () => {
+		expect(await countIdeasByStage(a)).toEqual({});
 	});
 });
 

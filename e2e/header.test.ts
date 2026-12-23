@@ -8,7 +8,7 @@ test.beforeEach(async ({ context }) => {
 test.use({ viewport: { width: 1440, height: 900 } });
 
 test('the brand and nav stay put on every page', async ({ page }) => {
-	await signUp(page, { name: 'Header', email: uniqueEmail(), password: 'correct-horse-battery' });
+	await signUp(page, { name: 'Header', email: uniqueEmail(), password: 'Correct-horse-7' });
 	const xs: number[] = [];
 	const navXs: number[] = [];
 	for (const path of ['/app', '/app/list', '/app/inbox', '/app/projects']) {
@@ -29,7 +29,7 @@ test('the brand and nav stay put on every page', async ({ page }) => {
 });
 
 test('the active link is marked', async ({ page }) => {
-	await signUp(page, { name: 'Header', email: uniqueEmail(), password: 'correct-horse-battery' });
+	await signUp(page, { name: 'Header', email: uniqueEmail(), password: 'Correct-horse-7' });
 	await page.goto('/app/list');
 	await page.waitForLoadState('networkidle');
 	const nav = page.getByRole('navigation', { name: 'Main' });
@@ -44,7 +44,7 @@ test('the header stays tidy at every width', async ({ page }) => {
 	await signUp(page, {
 		name: 'Bartholomew Featherstonehaugh',
 		email: uniqueEmail(),
-		password: 'correct-horse-battery'
+		password: 'Correct-horse-7'
 	});
 	await page.goto('/app/list');
 	await page.waitForLoadState('networkidle');
@@ -61,7 +61,7 @@ test('the header stays tidy at every width', async ({ page }) => {
 			header.getByRole('link', { name: 'Guide' }),
 			header.locator('summary[aria-label^="Notifications"]'),
 			header.locator('summary[aria-label^="Theme:"]'),
-			header.getByRole('button', { name: 'Sign out' })
+			header.locator('summary[aria-label^="Account:"]')
 		];
 		if (width >= 768) row.push(nav);
 		row.push(
@@ -72,9 +72,9 @@ test('the header stays tidy at every width', async ({ page }) => {
 		for (const item of row) {
 			expect(Math.abs((await midY(item)) - brand), `${item} at ${width}px`).toBeLessThan(4);
 		}
-		const signOut = (await row[3].boundingBox())!;
+		const account = (await row[3].boundingBox())!;
 		expect(
-			Math.abs(signOut.x + signOut.width - (width - 20)),
+			Math.abs(account.x + account.width - (width - 20)),
 			`right edge at ${width}px`
 		).toBeLessThan(2);
 		// Every tab fits without scrolling sideways.

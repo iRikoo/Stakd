@@ -287,6 +287,16 @@ export async function countIdeasByProject(userId: string): Promise<Record<string
 	return out;
 }
 
+/** Idea counts per stage for one user, Inbox included. Empty stages are not listed. */
+export async function countIdeasByStage(userId: string): Promise<Partial<Record<Stage, number>>> {
+	const rows = await db
+		.select({ stage: ideas.stage, n: count() })
+		.from(ideas)
+		.where(eq(ideas.userId, userId))
+		.groupBy(ideas.stage);
+	return Object.fromEntries(rows.map((r) => [r.stage, Number(r.n)]));
+}
+
 /** Idea counts per project and stage for one user. Empty projects, empty stages and the Inbox are not listed. */
 export async function countIdeasByProjectStage(
 	userId: string

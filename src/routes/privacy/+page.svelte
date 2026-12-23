@@ -62,6 +62,7 @@
 						To keep accounts secure, including counting sign-in attempts per IP address to slow down
 						password guessing (legitimate interest).
 					</li>
+					<li>To email you a password reset link when you ask for one (contract).</li>
 					<li>To answer your privacy requests (legal obligation).</li>
 				</ul>
 			</section>
@@ -79,7 +80,9 @@
 					What you save is not shown to other users. It is encrypted in our database, so it cannot
 					be read there directly. As the operator, we hold the key, so we could technically unlock
 					it. We cannot see your password. Our database provider, TiDB Cloud by PingCAP, stores your
-					data for us on Amazon Web Services servers. We do not sell your personal data.
+					data for us on Amazon Web Services servers. Password reset emails are sent through Gmail
+					by Google, which receives your email address and the message. We do not sell your personal
+					data.
 				</p>
 			</section>
 			<section id="storage-and-retention" aria-labelledby="storage-and-retention-heading">

@@ -19,6 +19,9 @@ Thumbs.db
 !.env.example
 !.env.test
 
+# Emails saved in development
+.mail
+
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*

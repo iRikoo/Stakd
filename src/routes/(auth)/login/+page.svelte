@@ -19,6 +19,8 @@
 	let pending = $state(false);
 	let ready = $state(false);
 	let formError = $state<string | null>(null);
+	// Arriving from the reset page, until they try to sign in.
+	const justReset = $derived(page.url.searchParams.has('reset') && !formError);
 	const errorMessage = $derived(
 		formError ?? googleErrorMessage(page.url.searchParams.getAll('error'))
 	);
@@ -55,6 +57,14 @@
 		<div class="divider text-secondary my-6 text-sm">or</div>
 	{/if}
 
+	<div role="status" class="empty:hidden">
+		{#if justReset}
+			<p class="bg-base-100 mb-5 rounded-2xl px-4 py-3 text-[15px] leading-snug">
+				Password changed. Sign in with your new password.
+			</p>
+		{/if}
+	</div>
+
 	<form class="flex flex-col gap-5" method="post" onsubmit={submit}>
 		<div class="flex flex-col gap-2">
 			<label class="px-1 text-sm font-medium" for="email">Email</label>
@@ -69,7 +79,14 @@
 			/>
 		</div>
 		<div class="flex flex-col gap-2">
-			<label class="px-1 text-sm font-medium" for="password">Password</label>
+			<div class="flex items-baseline justify-between px-1">
+				<label class="text-sm font-medium" for="password">Password</label>
+				{#if data.emailEnabled}
+					<a class="text-primary rounded text-[13px] hover:underline" href="/forgot-password">
+						Forgot password?
+					</a>
+				{/if}
+			</div>
 			<input
 				id="password"
 				class="input bg-base-100 h-12 w-full px-5 text-[17px]"

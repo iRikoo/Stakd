@@ -5,6 +5,8 @@
 	import { authErrorMessage, type AuthError } from '#lib/auth-errors.ts';
 	import AuthCard from '#lib/components/auth/AuthCard.svelte';
 	import GoogleButton from '#lib/components/auth/GoogleButton.svelte';
+	import PasswordRules from '#lib/components/auth/PasswordRules.svelte';
+	import { passwordProblem } from '#lib/password.ts';
 	import { goAfterAuth } from '#lib/components/auth/go-after-auth.ts';
 
 	let { data } = $props();
@@ -25,8 +27,9 @@
 
 	async function submit(event: SubmitEvent) {
 		event.preventDefault();
+		errorMessage = passwordProblem(password);
+		if (errorMessage) return;
 		pending = true;
-		errorMessage = null;
 		let error: AuthError = null;
 		try {
 			({ error } = await authClient.signUp.email({ name, email, password }));
@@ -87,12 +90,11 @@
 				type="password"
 				name="password"
 				autocomplete="new-password"
-				minlength="8"
 				required
-				aria-describedby="password-hint"
+				aria-describedby="password-rules"
 				bind:value={password}
 			/>
-			<p id="password-hint" class="text-secondary px-1 text-[13px]">At least 8 characters</p>
+			<PasswordRules id="password-rules" {password} />
 		</div>
 
 		<div role="alert" class="empty:hidden">

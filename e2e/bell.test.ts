@@ -35,7 +35,7 @@ async function building(page: Page, title: string, days: number, step?: string):
 }
 
 test('the bell counts reminders, opens ideas and dismisses them', async ({ page }) => {
-	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'correct-horse-battery' });
+	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'Correct-horse-7' });
 	await open(page);
 	await expect(page.getByTestId('bell-count')).toHaveCount(0);
 	await bell(page).click();
@@ -79,8 +79,21 @@ test('the bell counts reminders, opens ideas and dismisses them', async ({ page 
 	await expect(page.getByTestId('bell-count')).toHaveCount(0);
 });
 
+test('dismissing keeps a name being typed on the profile', async ({ page }) => {
+	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'Correct-horse-7' });
+	await open(page);
+	await building(page, 'Stuck', 9);
+	await open(page, '/app/profile');
+	const name = page.getByLabel('Name', { exact: true });
+	await name.fill('Half typed');
+	await bell(page).click();
+	await panel(page).getByRole('button', { name: 'Dismiss: Stuck' }).click();
+	await expect(page.getByTestId('bell-count')).toHaveCount(0);
+	await expect(name).toHaveValue('Half typed');
+});
+
 test('a failed dismiss says so and keeps the reminder', async ({ page }) => {
-	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'correct-horse-battery' });
+	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'Correct-horse-7' });
 	await open(page);
 	await building(page, 'Stuck', 9);
 	await open(page);
@@ -93,7 +106,7 @@ test('a failed dismiss says so and keeps the reminder', async ({ page }) => {
 
 test('the list fits a small phone', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 640 });
-	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'correct-horse-battery' });
+	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'Correct-horse-7' });
 	await open(page, '/app/list');
 	await bell(page).click();
 	const box = (await panel(page).boundingBox())!;
@@ -102,7 +115,7 @@ test('the list fits a small phone', async ({ page }) => {
 });
 
 test('without JavaScript the bell still opens and dismisses', async ({ page, browser }) => {
-	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'correct-horse-battery' });
+	await signUp(page, { name: 'Ringer', email: uniqueEmail(), password: 'Correct-horse-7' });
 	await open(page);
 	await building(page, 'Plain', 9);
 	const context = await browser.newContext({

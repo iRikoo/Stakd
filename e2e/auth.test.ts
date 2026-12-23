@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { signUp, uniqueClientIp, uniqueEmail } from './helpers';
 
-const password = 'correct-horse-battery';
+const password = 'Correct-horse-7';
 
 test.beforeEach(async ({ context }) => {
 	await context.setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
@@ -29,7 +29,7 @@ test('sign up', async ({ page }) => {
 	await page.getByLabel('Password').fill(password);
 	await page.getByRole('button', { name: 'Create account' }).click();
 	await expect(page).toHaveURL(/\/app$/);
-	await expect(page.getByText('Ada Lovelace')).toBeVisible();
+	await expect(page.getByLabel('Account: Ada Lovelace')).toBeVisible();
 });
 
 test('sign in', async ({ page }) => {
@@ -37,7 +37,7 @@ test('sign in', async ({ page }) => {
 	await page.goto('/login');
 	await signInWith(page, user.email, password);
 	await expect(page).toHaveURL(/\/app$/);
-	await expect(page.getByText(user.name)).toBeVisible();
+	await expect(page.getByLabel(`Account: ${user.name}`)).toBeVisible();
 });
 
 test('wrong password', async ({ page }) => {

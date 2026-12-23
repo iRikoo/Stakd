@@ -10,7 +10,7 @@ test.beforeEach(async ({ context }) => {
 const column = (page: Page, name: string) => page.getByRole('region', { name, exact: true });
 
 async function newUser(page: Page) {
-	await signUp(page, { name: 'Stepper', email: uniqueEmail(), password: 'correct-horse-battery' });
+	await signUp(page, { name: 'Stepper', email: uniqueEmail(), password: 'Correct-horse-7' });
 	await page.goto('/app');
 	await page.waitForLoadState('networkidle');
 }
@@ -193,7 +193,7 @@ test("another user's idea can't be given a next step", async ({ page, browser })
 test.describe('no JS', () => {
 	test.use({ javaScriptEnabled: false });
 	test('ticking off works, and the add link opens the edit page', async ({ page }) => {
-		await signUp(page, { name: 'Plain', email: uniqueEmail(), password: 'correct-horse-battery' });
+		await signUp(page, { name: 'Plain', email: uniqueEmail(), password: 'Correct-horse-7' });
 		await page.goto('/app');
 		await page.getByPlaceholder('Add an idea…').fill('Plain idea');
 		await page.getByPlaceholder('Add an idea…').press('Enter');

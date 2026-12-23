@@ -62,7 +62,7 @@ test('signed-in home shows Open app', async ({ page }) => {
 	await signUp(page, {
 		name: 'Ada Lovelace',
 		email: uniqueEmail(),
-		password: 'correct-horse-battery'
+		password: 'Correct-horse-7'
 	});
 	await page.goto('/');
 	const nav = page.getByRole('navigation', { name: 'Primary' });
@@ -104,7 +104,7 @@ test('privacy opened directly goes back to the landing page', async ({ page }) =
 });
 
 test('privacy from the app goes back to the app', async ({ page }) => {
-	await signUp(page, { name: 'Back', email: uniqueEmail(), password: 'correct-horse-battery' });
+	await signUp(page, { name: 'Back', email: uniqueEmail(), password: 'Correct-horse-7' });
 	await page.goto('/app/list');
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy' }).click();

@@ -9,7 +9,7 @@ test.beforeEach(async ({ context }) => {
 const column = (page: Page, name: string) => page.getByRole('region', { name, exact: true });
 
 async function newUser(page: Page) {
-	await signUp(page, { name: 'Shipper', email: uniqueEmail(), password: 'correct-horse-battery' });
+	await signUp(page, { name: 'Shipper', email: uniqueEmail(), password: 'Correct-horse-7' });
 	await page.goto('/app');
 	await page.waitForLoadState('networkidle');
 }
